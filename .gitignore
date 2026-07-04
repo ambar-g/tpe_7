@@ -1,0 +1,5 @@
+#Ignora los archivos .csv
+*.csv
+
+#Ignora los ejecutables terminados con .out
+*.out
