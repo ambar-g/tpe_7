@@ -105,6 +105,7 @@ int main(void)
 
     //ya por fuera no queda nada para leer.  Se termina el ciclo
     //también es cuando las funciones princiáles deberían cerrar sus archivos correspondientes
+    
     fclose(archivo);
     free(info);
 
