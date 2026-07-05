@@ -25,8 +25,8 @@ int main(void)
     fputs("Salida;Entrada\n",archivo);
     for (size_t i=0;i<cant_filas;i++)
     {
-        num1=num_min+rand()%(num_max-num_min);  //el caracter de salida
-        num2=num_min+rand()%(num_max-num_min);  //el caracter de llegada
+        num1=num_min+rand()%(num_max-num_min+1);  //el caracter de salida
+        num2=num_min+rand()%(num_max-num_min+1);  //el caracter de llegada
         fprintf(archivo,"%d;%d\n",num1,num2);  //exribe ambos en el formtado deseado
     }
     fclose(archivo);
