@@ -6,10 +6,8 @@
 typedef struct {
 
     int id;
-
-    char * borough;
-
-    char * zone;
+    char borough[14];
+    char zone[46];
 
 } Zone;
 
@@ -23,28 +21,27 @@ typedef struct {
 
     /* hora */
 
-    int hour;
+    int hour: 5;
     int minute;
     int second;
 
-    int duration;
+    /* info del viaje */
 
+    int duration;
     double miles;
 
     int pickup;
-
     int dropoff;
 
-    char * payment;
+    /* info del pago */
 
-    int hasTips;
+    char payment[15];
 
-    int hasTolls;
-
-    int hasExtra;
+    int hasTips: 1;
+    int hasTolls: 1;
+    int hasExtra: 1;
 
     double fare;
-
     double total;
 
 } Trip;
@@ -54,17 +51,13 @@ struct taxiCDT {
     /* zonas */
 
     Zone * zones;
-
     size_t zoneDim;
-
     size_t zoneCap;
 
     /* viajes */
 
     Trip * trips;
-
     size_t tripDim;
-
     size_t tripCap;
 
 };
