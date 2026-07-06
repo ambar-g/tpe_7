@@ -31,6 +31,17 @@ int main(int argc, char *argv[]) {
 
     fclose(zonesFile);
 
+    /* Procesamiento del archivo trips */
+
+    FILE *tripsFile = fopen(argv[1], "r");
+
+    if (tripsFile == NULL) {
+        fprintf(stderr, "No se pudo abrir el archivo de viajes.\n");
+        return ERROR;
+    }
+
+    processTrips(tripsFile, taxi);
+
     /* Liberación */
 
     freeSystem(taxi);

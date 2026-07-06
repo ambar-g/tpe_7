@@ -34,3 +34,7 @@ void loadZones(FILE *fp, taxiADT taxi){
         }
     }
 }
+
+void processTrips(FILE *fp, taxiADT taxi){
+    /* Lee línea por línea el archivo .csv de viajes */
+}

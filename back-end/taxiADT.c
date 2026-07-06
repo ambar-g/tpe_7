@@ -68,6 +68,8 @@ struct taxiCDT {
     // size_t tripDim;
     // size_t tripCap;
 
+    
+
 };
 
 taxiADT createSystem(void){

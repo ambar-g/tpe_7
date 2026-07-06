@@ -18,13 +18,11 @@ void freeSystem(taxiADT ts);
 
 // Agrega una zona al sistema (se lee desde zonesNYC.csv y zonesCHI.csv)
 // Retorna un código de error si falló el realloc interno
-int addZone(taxiADT ts, size_t id, const char * name, const char * borough);
+int addZone(taxiADT ts, size_t id, const char * name, const char * borough, const char * outside);
 
-// // Agrega un viaje al sistema (se lee desde tripsNYC.csv y tripsCHI.csv)
-// // Si la zona de inicio o fin no existe en el sistema, debe ignorar el viaje
-// int addTrip(taxiADT ts, int hour, double distance, size_t puId, size_t doId, 
-//             int hasTips, int hasTolls, int hasExtra, double totalAmount, 
-//             const char * dateStr);
+// Agrega un viaje al sistema (se lee desde tripsNYC.csv y tripsCHI.csv)
+// Si la zona de inicio o fin no existe en el sistema, debe ignorar el viaje
+int processTrip(taxiADT ts, int hour, double distance, size_t puId, size_t doId, int hasTips, int hasTolls, int hasExtra, double totalAmount, const char * dateStr);
 
 
 /* Funciones de iteración */
