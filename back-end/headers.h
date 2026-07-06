@@ -1,8 +1,5 @@
 //simplemente para simplificar el código, que con poner #include "headers.h" ya tengas todas las funciones a mano
 
-
-
-
 //   SOLO AGREGAR, NUNCA BORRAR 
 #ifndef HEADER
 #define HEADER
@@ -12,7 +9,5 @@
 #include <string.h>
 #include <ctype.h>
 #include <assert.h>
-
-
 
 #endif
