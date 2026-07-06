@@ -19,8 +19,14 @@ typedef struct supernodo
 {
     struct nodo* primero;
     struct nodo* ultimo;
-    size_t cant_elem;
+    int cant_elem;
 }supernodo;
+
+
+supernodo* crear_supernodo(void)
+{
+    return calloc(1,sizeof(supernodo));  //todo inicializado en 0/NULL
+}
 
 
 void añadir_elem(supernodo* super,elemType elem)  //añade el elemto y suma la cantidad de elementos independientes
@@ -133,18 +139,57 @@ void añadir_elem(supernodo* super,elemType elem)  //añade el elemto y suma la 
 
 }
 
-
-
-
-
-
-
-
-int cant_elem_unicos(FILE* archivo)
+void visualizador_supernodo(supernodo super)
 {
-    //devuelve la cantidad de elementos únicos que hay
+    //imprime todos los contenidos del supernodo;
+    puts("");
+    printf("Hay %d elementos distintos",super->cant_elementos);
+    puts("De izquierda a derecha son:");
+
+    nodo* actual=super->primero;
+    while(actual!=NULL)
+    {
+        fprintf("%c\n",actual->elem);
+        actual=actual->der;  //lo avanza
+    }
+
+}
+
+
+
+
+//se llama la función añadir_elem linea por linea (se le pasa la primera columna como "elem"),  así se consigue que supernodo te diga tanto la cantidad
+//de elementos únicos como los "captura" en forma de lista para después acceder a ellos y crear nuevos archivos
+
+void leer_archivo(FILE* archivo,char* nom_archivo)
+{
+    //extrae la información del archivo y la carga en el supernodo
+    supernodo* super=crear_supernodo();
+    archivo=fopen(nom_archivo,"r");
+
+    if (super==NULL || archivo==NULL)
+    {
+        puts("ERROR");
+        return;
+    }
+    //ambos pudieron ser abiertos ahora a extraer información
     char buffer[100];
-    fgets(archivo,)
+    fgets(buffer,sizeof(buffer),archivo);  //se salta los nombres
+    //ahora ya archivo está en el primer renglón de data pura
+
+    char c1,c2;
+
+    while( fscanf(archivo,"%c;%c\n",&c1,&c2)==2 )
+    {
+        añadir_elem(super,c1);  //se fija la cantidad de elementos distintos
+    }
+
+    //ya salidos solo queda cerrar y observar la lista
+    fclose(archivo);
 
 
+
+
+
+    return;
 }
