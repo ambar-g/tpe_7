@@ -7,7 +7,7 @@
 
 //lista doblemente enlazada    NULL<--A <-->B<-->C<-->D....-->NULL
 
-typedef char elemType;  //en este caso
+typedef int elemType;  //en este caso
 typedef struct nodo
 {   
     elemType elem;
@@ -34,11 +34,45 @@ void añadir_elem(supernodo* super,elemType elem)  //añade el elemto y suma la 
     if (super->cant_elementos==0)
     {   
         nodo* temp=malloc(sizeof(nodo));
+        if (temp==NULL)
+          {
+            exit(1);  //error
+          }
         temp->elem=elem;
         temp->der=NULL;
         temp->izq=NULL;   //nodo único, el primero
         super->primero=temp;
         super->ultimo=temp;
+        super->cant_elementos++;
+        return;
+    }
+    if (elem < super->primero->elem)
+    {
+        nodo* temp=malloc(sizeof(nodo));
+        if (temp==NULL)
+            {
+            exit(1);  //error
+            }
+        temp->elem=elem;
+        temp->izq=NULL;
+        temp->der=super->primero;
+        super->primero->izq=temp;
+        super->primero=temp;          // <- clave, actualizar la cabeza
+        super->cant_elementos++;
+        return;
+    }
+    if (elem > super->ultimo->elem)
+    {
+        nodo* temp=malloc(sizeof(nodo));
+        if (temp==NULL)
+        {
+            exit(1);  //error
+        }
+        temp->elem=elem;
+        temp->der=NULL;
+        temp->izq=super->ultimo;
+        super->ultimo->der=temp;
+        super->ultimo=temp;           // <- clave, actualizar la cola
         super->cant_elementos++;
         return;
     }
@@ -68,6 +102,10 @@ void añadir_elem(supernodo* super,elemType elem)  //añade el elemto y suma la 
             {
                 //hay que sumarlo y aumentar la cantida de elementos (es menor y se inserta por izquiera de actual y der de previo)
                 nodo* temp=malloc(sizeof(nodo));
+                if (temp==NULL)
+                {
+                    exit(1);  //error
+                }
                 temp->elem=elem;
                 temp->der=actual;  
                 temp->izq=previo;
@@ -80,16 +118,6 @@ void añadir_elem(supernodo* super,elemType elem)  //añade el elemto y suma la 
             previo=actual;
             actual=actual->der;
         }  
-        //está al final de todo.
-        nodo* temp=malloc(sizeof(nodo));
-        temp->elem=elem;
-        temp->izq=super->ultimo;
-        temp->der=NULL;
-        super->ultimo->der=temp;  //ya está conectado
-        super->ultimo=temp;
-        super->cant_elementos++;
-        return;
-
     }
     else    //está mas cerca de la derecha
     {
@@ -108,6 +136,10 @@ void añadir_elem(supernodo* super,elemType elem)  //añade el elemto y suma la 
             if (elem > actual->elem)  //hay que insertarlo a la dercha de actual e izquiera de previo
             {
               nodo* temp=malloc(sizeof(nodo));
+              if (temp==NULL)
+              {
+                exit(1);  //error
+              }
               temp->elem=elem;
               temp->der=previo;
               temp->izq=actual;
@@ -121,18 +153,9 @@ void añadir_elem(supernodo* super,elemType elem)  //añade el elemto y suma la 
             previo=actual;
             actual=actual->izq;
         }  
-        //si sale es porque está a la izquierda de todo
-        nodo* temp=malloc(sizeof(nodo));
-        temp->elem=elem;
-        temp->der=super->primero;
-        temp->izq=NULL;
-        super->primero->izq=temp;  //conectado y actualizado super
-        super->cant_elementos++;
-        return;
     }
 
     return; // aunque nunca debería llegar hasya este punto
-
 }
 
 void visualizar_supernodo(supernodo* super)  //visualiza el nodo
@@ -178,19 +201,21 @@ void leer_archivo(char* nom_archivo)
     supernodo* super=crear_supernodo();
     FILE* archivo=fopen(nom_archivo,"r");
 
-    if (super==NULL || archivo==NULL)
+   if (super==NULL || archivo==NULL)
     {
-        puts("ERROR");
-        return;
+    puts("ERROR");
+    if (archivo!=NULL) fclose(archivo);
+    if (super!=NULL) liberar_supernodo(super);
+    return;
     }
     //ambos pudieron ser abiertos ahora a extraer información
     char buffer[100];
     fgets(buffer,sizeof(buffer),archivo);  //se salta los nombres
     //ahora ya archivo está en el primer renglón de data pura
 
-    char c1,c2;
+    int c1,c2;
 
-    while( fscanf(archivo,"%c;%c\n",&c1,&c2)==2 )
+    while( fscanf(archivo,"%d;%d\n",&c1,&c2)==2 )
     {
         añadir_elem(super,c1);  //se fija la cantidad de elementos distintos
     }

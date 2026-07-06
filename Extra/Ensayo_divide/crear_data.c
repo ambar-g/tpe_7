@@ -6,7 +6,7 @@
 int main(void)
 {
     srand(time(NULL)); 
-    size_t cant_filas=10000;  //arbitrario
+    size_t cant_filas=100;  //arbitrario
 
    
 
