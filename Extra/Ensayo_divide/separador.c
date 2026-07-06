@@ -7,7 +7,7 @@
 
 //lista doblemente enlazada    NULL<--A <-->B<-->C<-->D....-->NULL
 
-typedef elemType char;  //en este caso
+typedef char elemType;  //en este caso
 typedef struct nodo
 {   
     elemType elem;
@@ -19,7 +19,7 @@ typedef struct supernodo
 {
     struct nodo* primero;
     struct nodo* ultimo;
-    int cant_elem;
+    int cant_elementos;
 }supernodo;
 
 
@@ -31,7 +31,7 @@ supernodo* crear_supernodo(void)
 
 void añadir_elem(supernodo* super,elemType elem)  //añade el elemto y suma la cantidad de elementos independientes
 {
-    if (super->cant_elem==0)
+    if (super->cant_elementos==0)
     {   
         nodo* temp=malloc(sizeof(nodo));
         temp->elem=elem;
@@ -39,7 +39,7 @@ void añadir_elem(supernodo* super,elemType elem)  //añade el elemto y suma la 
         temp->izq=NULL;   //nodo único, el primero
         super->primero=temp;
         super->ultimo=temp;
-        super->cant_elem++;
+        super->cant_elementos++;
         return;
     }
     //ahora hay que buscarlo,  veo por si es mas rápido hacer por derecha o izquierda
@@ -73,7 +73,7 @@ void añadir_elem(supernodo* super,elemType elem)  //añade el elemto y suma la 
                 temp->izq=previo;
                 previo->der=temp;
                 actual->izq=temp;  //se hizo la conexión
-                super->cant_elem++;  //se actualiza la cantidad
+                super->cant_elementos++;  //se actualiza la cantidad
                 return;
             }
             // avanazo
@@ -95,12 +95,10 @@ void añadir_elem(supernodo* super,elemType elem)  //añade el elemto y suma la 
     {
         if (der==0)
         {
-            return 0; //ya estaba, era el último
+            return; //ya estaba, era el último
         }
         nodo* previo=super->ultimo;
         nodo* actual=previo->izq;  //el nodo actual y el anterior.   Busco el primer elemento que sea o igual o menor super actual
-
-
         while(actual!=NULL) 
         {
             if (actual->elem==elem)  //ya estaba en la lista.  
@@ -131,41 +129,54 @@ void añadir_elem(supernodo* super,elemType elem)  //añade el elemto y suma la 
         super->primero->izq=temp;  //conectado y actualizado super
         super->cant_elementos++;
         return;
-
-
     }
 
     return; // aunque nunca debería llegar hasya este punto
 
 }
 
-void visualizador_supernodo(supernodo super)
+void visualizar_supernodo(supernodo* super)  //visualiza el nodo
 {
     //imprime todos los contenidos del supernodo;
     puts("");
-    printf("Hay %d elementos distintos",super->cant_elementos);
+    printf("Hay %d elementos distintos\n",super->cant_elementos);
     puts("De izquierda a derecha son:");
 
     nodo* actual=super->primero;
     while(actual!=NULL)
     {
-        fprintf("%c\n",actual->elem);
+        printf("%c\n",actual->elem);
         actual=actual->der;  //lo avanza
     }
-
 }
 
 
+void liberar_supernodo(supernodo* super)
+{
+    if (super==NULL)
+    {
+        return;
+    }
+    nodo* actual=super->primero;
+    while(actual!=NULL)
+    {
+        nodo* temp=actual;
+        actual=actual->der;
+        free(temp);
+    }
 
+    free(super);
+    return;
+}
 
 //se llama la función añadir_elem linea por linea (se le pasa la primera columna como "elem"),  así se consigue que supernodo te diga tanto la cantidad
 //de elementos únicos como los "captura" en forma de lista para después acceder a ellos y crear nuevos archivos
 
-void leer_archivo(FILE* archivo,char* nom_archivo)
+void leer_archivo(char* nom_archivo)
 {
     //extrae la información del archivo y la carga en el supernodo
     supernodo* super=crear_supernodo();
-    archivo=fopen(nom_archivo,"r");
+    FILE* archivo=fopen(nom_archivo,"r");
 
     if (super==NULL || archivo==NULL)
     {
@@ -186,10 +197,14 @@ void leer_archivo(FILE* archivo,char* nom_archivo)
 
     //ya salidos solo queda cerrar y observar la lista
     fclose(archivo);
-
-
-
-
+    visualizar_supernodo(super);
+    liberar_supernodo(super);
 
     return;
+}
+
+int main(void)
+{
+   leer_archivo("data.csv");
+    return 0;
 }
