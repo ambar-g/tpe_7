@@ -1,16 +1,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <string.h>
+#include <ctype.h>
 //Primero una función para ver cuantos elementos únicos hay y devolver 
 //la cantidad total que hay
 
 
 //lista doblemente enlazada    NULL<--A <-->B<-->C<-->D....-->NULL
 
-typedef int elemType;  //en este caso
+// typedef char elemType;  //en este caso
 typedef struct nodo
 {   
-    elemType elem;
+    char* elem;  //string de hasta 10 caracteres
     struct nodo* der;
     struct nodo* izq;
 }nodo;
@@ -29,16 +31,17 @@ supernodo* crear_supernodo(void)
 }
 
 
-void añadir_elem(supernodo* super,elemType elem)  //añade el elemto y suma la cantidad de elementos independientes
+void añadir_elem(supernodo* super,char* elem)  //añade el elemto y suma la cantidad de elementos independientes
 {
     if (super->cant_elementos==0)
     {   
-        nodo* temp=malloc(sizeof(nodo));
+        nodo* temp=malloc(sizeof(nodo));  //reserva el espacio, ahora a copiarlos
         if (temp==NULL)
           {
             exit(1);  //error
           }
-        temp->elem=elem;
+        // temp->elem=elem; 
+        temp->elem=strdup(elem);
         temp->der=NULL;
         temp->izq=NULL;   //nodo único, el primero
         super->primero=temp;
@@ -46,41 +49,43 @@ void añadir_elem(supernodo* super,elemType elem)  //añade el elemto y suma la 
         super->cant_elementos++;
         return;
     }
-    if (elem < super->primero->elem)
+    if (strcmp(elem,super->primero->elem) < 0)   //elem < super->primero->elem
     {
         nodo* temp=malloc(sizeof(nodo));
         if (temp==NULL)
             {
             exit(1);  //error
             }
-        temp->elem=elem;
+        // temp->elem=elem;  
+        temp->elem=strdup(elem);
         temp->izq=NULL;
         temp->der=super->primero;
         super->primero->izq=temp;
-        super->primero=temp;          // <- clave, actualizar la cabeza
+        super->primero=temp;          //  actualizar la cabeza
         super->cant_elementos++;
         return;
     }
-    if (elem > super->ultimo->elem)
+    if (strcmp(elem,super->ultimo->elem)>0)  //elem > super->ultimo->elem
     {
         nodo* temp=malloc(sizeof(nodo));
         if (temp==NULL)
         {
             exit(1);  //error
         }
-        temp->elem=elem;
+        // temp->elem=elem;  
+        temp->elem=strdup(elem);
         temp->der=NULL;
         temp->izq=super->ultimo;
         super->ultimo->der=temp;
-        super->ultimo=temp;           // <- clave, actualizar la cola
+        super->ultimo=temp;           // actualizar la cola
         super->cant_elementos++;
         return;
     }
     //ahora hay que buscarlo,  veo por si es mas rápido hacer por derecha o izquierda
 
     //se presume que son aproximadamente continuos los datos entre su menor y mayor
-    int izq=abs(elem- super->primero->elem);
-    int der=abs(elem- super->ultimo->elem);
+    int izq=abs(strcmp(elem,super->primero->elem));  //elem- super->primero->elem
+    int der=abs(strcmp(elem,super->ultimo->elem));  //elem- super->ultimo->elem
 
     if (izq <= der)  //está mas cerca de la izquierda
     {
@@ -94,11 +99,12 @@ void añadir_elem(supernodo* super,elemType elem)  //añade el elemto y suma la 
 
         while(actual!=NULL) 
         {
-            if (actual->elem==elem)  //ya estaba en la lista.  
+            int num=strcmp(elem,actual->elem);
+            if (num==0)  //ya estaba en la lista.  
             {
                 return;
             }
-            if (elem < actual->elem)
+            if (num< 0)  //elem < actual->elem
             {
                 //hay que sumarlo y aumentar la cantida de elementos (es menor y se inserta por izquiera de actual y der de previo)
                 nodo* temp=malloc(sizeof(nodo));
@@ -106,7 +112,8 @@ void añadir_elem(supernodo* super,elemType elem)  //añade el elemto y suma la 
                 {
                     exit(1);  //error
                 }
-                temp->elem=elem;
+                // temp->elem=elem;  
+                temp->elem=strdup(elem);
                 temp->der=actual;  
                 temp->izq=previo;
                 previo->der=temp;
@@ -129,18 +136,20 @@ void añadir_elem(supernodo* super,elemType elem)  //añade el elemto y suma la 
         nodo* actual=previo->izq;  //el nodo actual y el anterior.   Busco el primer elemento que sea o igual o menor super actual
         while(actual!=NULL) 
         {
-            if (actual->elem==elem)  //ya estaba en la lista.  
+            int num=strcmp(elem,actual->elem);
+            if (num==0)  //ya estaba en la lista.  
             {
                 return;
             }
-            if (elem > actual->elem)  //hay que insertarlo a la dercha de actual e izquiera de previo
+            if (num>0)  //elem > actual->elem  hay que insertarlo a la dercha de actual e izquiera de previo
             {
               nodo* temp=malloc(sizeof(nodo));
               if (temp==NULL)
               {
                 exit(1);  //error
               }
-              temp->elem=elem;
+              // temp->elem=elem;  
+              temp->elem=strdup(elem);
               temp->der=previo;
               temp->izq=actual;
               actual->der=temp;
@@ -168,7 +177,7 @@ void visualizar_supernodo(supernodo* super)  //visualiza el nodo
     nodo* actual=super->primero;
     while(actual!=NULL)
     {
-        printf("%c\n",actual->elem);
+        printf("%s\n",actual->elem);
         actual=actual->der;  //lo avanza
     }
 }
@@ -185,6 +194,7 @@ void liberar_supernodo(supernodo* super)
     {
         nodo* temp=actual;
         actual=actual->der;
+        free(temp->elem);
         free(temp);
     }
 
@@ -213,9 +223,10 @@ void leer_archivo(char* nom_archivo)
     fgets(buffer,sizeof(buffer),archivo);  //se salta los nombres
     //ahora ya archivo está en el primer renglón de data pura
 
-    int c1,c2;
+    char c1[20];
+    char c2[20];
 
-    while( fscanf(archivo,"%d;%d\n",&c1,&c2)==2 )
+    while( fscanf(archivo," %19[^;];%19[^\n]",c1,c2)==2 )
     {
         añadir_elem(super,c1);  //se fija la cantidad de elementos distintos
     }
@@ -230,6 +241,6 @@ void leer_archivo(char* nom_archivo)
 
 int main(void)
 {
-   leer_archivo("data.csv");
+   leer_archivo("data.csv");  //carga al supernodo con toda la info de los primeros
     return 0;
 }
