@@ -1,0 +1,2 @@
+Practica acer de como usar busqueda binaria en strings.
+Principalmente encarado al Query 1 pero probablemente sirva para otros.

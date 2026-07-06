@@ -44,7 +44,6 @@ typedef struct {
 
 int get_line_NYC(Trip* info,FILE* archivo)  //devuelve 1 si pudo leer el contenido, 0 si no
 {
-    
     //para leer la data del archivo con scanf, acordarse de quitale las palabras descriptivas y los espacios entre las variables.
     // fscanf(archivo,"
     //     %d; day 
@@ -62,7 +61,7 @@ int get_line_NYC(Trip* info,FILE* archivo)  //devuelve 1 si pudo leer el conteni
     //     %d; tolls
     //     %d; extra charges
     //     %f; fare
-    //     %f;total
+    //     %f; total
     //     "
     //     ,info->day,info->month,info->year,info->hour,info->minute,info->second,info->duration,info->miles,info->pickup,info->dropoff,info->payment,info->hasTips,info->hasTolls,info->hasExtra,info->fare,info->total);
     return fscanf(archivo,"%d;%d;%d;%d;%d;%d;%d; %lf; %d; %d; %14s; %d; %d; %d;  %lf; %lf;"
@@ -84,11 +83,7 @@ int main(void)
         return 0;
     }
 
-
-
     //serían tres acciones:
-
-
     //acá al inicio se harían las inicializaciones de los TADS para guardas cada una el tipo de dato que requise
 
 
@@ -100,6 +95,7 @@ int main(void)
         //porque se puede guardar todo en una lista (supongamos) pero no se puede simplemente esperar que en la memoria entren tres cadenas distintas
         // (acordarse que se presume que NO ENTRA TODO EL CSV EN MEMORIA, mucho menos tres aunque sean mas flacos)
         //también una vez están subidos 
+
 
     }
 
