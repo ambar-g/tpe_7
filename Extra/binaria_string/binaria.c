@@ -42,7 +42,7 @@ super_vec_strings* crear_super_vec_strings(void)
 }  //todo en 0 y NULL
 
 
-nodo_vec_string* crear_super_vec_strings(super_vec_string* super,char* elem,int* indice)  //devuelve el indice donde se encontró o si no lo hizo devuelve -1 y por indice donde debería estar 
+int busqueda_bin_principal(super_vec_strings* super,char* elem,int* indice)  //devuelve el indice donde se encontró o si no lo hizo devuelve -1 y por indice donde debería estar 
 {   //de forma binaria busca a elem en el string
     int izq=0, der=super->cant_elem_principal -1;
     while (izq <= der)
@@ -59,11 +59,102 @@ nodo_vec_string* crear_super_vec_strings(super_vec_string* super,char* elem,int*
         }
         else //comp > 0
         {
-            izq=medio;
+            izq=medio+1;
         }
     }
-    //esto es que ffaló y dbería ir en una posición "intermedia",  indice devuelve donde debería estar
+    //esto es que faló y dbería ir en una posición "intermedia",  indice devuelve donde debería estar
     //  y por extensión determina que los indices que siguen deben desplazarse uno a la deracha
     *indice=izq;
-    return -1;  //hay que che
+    return -1; 
+} //fijarse si devuelve o no -1, en base a eso llamar a insertar_principal
+
+void insertar_principal(super_vec_strings* super,char* elem,int indice)
+{
+    //en caso de ser nescesario amplia el vector (duplica su tamaño actual)
+    // deplaza todos los elementos un nodo a la derecha y inserta al elemento
+    if (super->cant_elem_principal==super->dim_elem_principal) //hay que ampliar, lo duplico
+    {
+        if (super->dim_elem_principal==0)
+        {
+            super->dim_elem_principal=1;  //le da su primer valor
+        }
+        else
+        {
+            super->dim_elem_principal*=2;
+        }
+        
+        super->vec_principal=realloc(super->vec_principal,super->dim_elem_principal*sizeof(nodo_vec_strings));//ya se actualizo la dim,duplica el tamaño alocado
+    }
+
+    for (int i=super->cant_elem_principal; i > indice; i--)
+    {
+        super->vec_principal[i]=super->vec_principal[i-1];  //mueve todo un lugar a la derecha
+    }
+    super->vec_principal[indice].nombre=strdup(elem);  //pone en la posición prescisa
+    super->vec_principal[indice].sub_estructura=NULL;
+    super->vec_principal[indice].cant_elem_secundaria=0;
+    super->vec_principal[indice].dim_secundaria=0;
+    
+    super->cant_elem_principal++;
+    return;
+
 } 
+
+int busqueda_bin_secundaria(nodo_vec_strings* nodo, char* elem, int* indice) //devuelve 1 si lo encontró (y suma al contador),  -1 si no y por indice donde lo debería encontrar
+{
+    int izq=0, der=nodo->cant_elem_secundaria-1;
+
+    while (izq <= der)
+    {
+        int medio=(izq+der)/2;
+        int comp=strcmp(elem,nodo->sub_estructura[medio].nombre);
+
+        if (comp==0)  //se encontró, hay que sumarle al contador
+        {
+            nodo->sub_estructura[medio].contador++;
+            return 1;   
+        }
+
+        if (comp < 0 )  //esta en la primera mitad 
+        {
+            der=medio-1;  //ajusto limite superior
+        }
+        else  //comp > 0
+        {
+            izq=medio+1;
+        }
+    }
+    //significa que no lo encontró.  hay que pasar por argumento donde debería de estar
+    *indice=izq;  //donde debería de estar
+    return -1;
+} 
+
+void insertar_secundario(nodo_vec_strings* nodo,char* elem,size_t indice)
+{   //funcionalmente indéntica al de la inserción principal
+
+    if (nodo->cant_elem_secundaria==nodo->dim_secundaria)
+    {
+        if (nodo->dim_secundaria==0)  //hay que inicializarlo
+        {
+            nodo->dim_secundaria=1; 
+        }
+        else
+        {
+            nodo->dim_secundaria*=2;  //la multiplico por dos
+        }
+        nodo->sub_estructura=realloc(nodo->sub_estructura,nodo->dim_secundaria*sizeof(vec_strings));  //recién ahora caigo en lo tonto que es el nombre vec_strings, sorry, lo corrijo después
+
+    }  //ya ahora si puedo insertar tranquilo
+
+    
+    for (size_t i=nodo->cant_elem_secundaria; i> indice;i--)
+    {
+        nodo->sub_estructura[i]=nodo->sub_estructura[i-1];
+    }  //ya ahora se copio la información, falta insertar al nuevo elemento
+
+    //falta copiar la info nomás
+    nodo->sub_estructura[indice].nombre=strdup(elem);
+    nodo->sub_estructura[indice].contador=1;  //es el primer viaje
+    nodo->cant_elem_secundaria++;
+    return;  //copiado hecho
+}
