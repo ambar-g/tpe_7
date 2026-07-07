@@ -35,12 +35,16 @@ typedef struct super_vec_strings
 super_vec_strings* crear_super_vec_strings(void)
 {
     super_vec_strings* temp=malloc(sizeof(super_vec_strings));
+    if (temp==NULL)
+    {
+        puts("NO ENCONTRÓ MEMORIA PARA CREAR EL SUPER_VEC_STRINGS");
+        exit(1);
+    }
     temp->vec_principal=NULL;
     temp->cant_elem_principal=0;
     temp->dim_elem_principal=0;
     return temp;
 }  //todo en 0 y NULL
-
 
 int busqueda_bin_principal(super_vec_strings* super,char* elem,int* indice)  //devuelve el indice donde se encontró o si no lo hizo devuelve -1 y por indice donde debería estar 
 {   //de forma binaria busca a elem en el string
@@ -82,8 +86,12 @@ void insertar_principal(super_vec_strings* super,char* elem,int indice)
         {
             super->dim_elem_principal*=2;
         }
-        
         super->vec_principal=realloc(super->vec_principal,super->dim_elem_principal*sizeof(nodo_vec_strings));//ya se actualizo la dim,duplica el tamaño alocado
+        if (super->vec_principal==NULL)
+        {
+            puts("ERROR AL AGRANDAR EL VECTOR PRINCIPAL");
+            exit(1);
+        }
     }
 
     for (int i=super->cant_elem_principal; i > indice; i--)
@@ -143,7 +151,11 @@ void insertar_secundario(nodo_vec_strings* nodo,char* elem,size_t indice)
             nodo->dim_secundaria*=2;  //la multiplico por dos
         }
         nodo->sub_estructura=realloc(nodo->sub_estructura,nodo->dim_secundaria*sizeof(vec_strings));  //recién ahora caigo en lo tonto que es el nombre vec_strings, sorry, lo corrijo después
-
+        if (nodo->sub_estructura==NULL)
+        {
+            puts("ERROR AL AMPLIAR EL VECTOR SECUNDARIO");
+            exit(1);
+        }
     }  //ya ahora si puedo insertar tranquilo
 
     
@@ -157,4 +169,25 @@ void insertar_secundario(nodo_vec_strings* nodo,char* elem,size_t indice)
     nodo->sub_estructura[indice].contador=1;  //es el primer viaje
     nodo->cant_elem_secundaria++;
     return;  //copiado hecho
+}
+
+void añadir_par(super_vec_strings* super, char* salida,char* llegada)  //le llegan el lugar de salida y de llegada y lo guarda en un super_vec_string
+{
+    int indice;
+    int num1=busqueda_bin_principal(super,salida,&indice);
+    if (num1==-1)  //hay que crear un nodo nuevo si es ==-1
+    {
+        insertar_principal(super,salida,indice);  //inserta al elemento
+        num1=indice; 
+    }
+    //ya ahora num1 me dice a que celda principal pertenece
+
+    //ahora hay que sumarlo a la estructura secundaria
+    int num2=busqueda_bin_secundaria( &super->vec_principal[num1],llegada,&indice);  //ya acá o le suma o crea a la vec_string nuevo (nueva combinación)
+    if (num2==-1)  //hay que ampliar la sub_:estructura
+    {
+        insertar_secundario(&super->vec_principal[num1],llegada,indice);
+    }
+
+    return;
 }
