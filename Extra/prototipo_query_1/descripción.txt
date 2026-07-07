@@ -1,2 +1,5 @@
 Practica acer de como usar busqueda binaria en strings.
 Principalmente encarado al Query 1 pero probablemente sirva para otros.
+
+
+YA ESTÁ TERMINADO,  en todo caso hay que adaptar algunas cosas al formato específico del get_line()

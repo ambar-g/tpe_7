@@ -191,3 +191,106 @@ void añadir_par(super_vec_strings* super, char* salida,char* llegada)  //le lle
 
     return;
 }
+
+//ya es por el "main" que se le va a pasar la información un renglon a la vez.
+//hago una función para poder ver los resultados
+
+void visualizar( super_vec_strings* super)
+{
+    if (super==NULL||super->vec_principal==NULL)
+    {
+        puts("Está vacío");
+        return;
+    }
+    //ahora si empieza a imprimir
+    puts("SALIDA;LLEGADA;CANT_VIAJES");
+    for (size_t i=0;i < super->cant_elem_principal;i++)
+    {
+        //ahora por el bucle secundatrio
+
+        for (size_t j=0;j < super->vec_principal[i].cant_elem_secundaria;j++)
+        {
+            printf("%s;%s;%zu\n",super->vec_principal[i].nombre,super->vec_principal[i].sub_estructura[j].nombre,super->vec_principal[i].sub_estructura[j].contador);  //%zu es para size_t
+        }
+    }
+
+    return;
+}
+
+void liberar_super(super_vec_strings* super)
+{
+    if (super==NULL){
+        return;
+    }
+
+    for(size_t i=0; i< super->cant_elem_principal;i++)
+    {
+        for (size_t j=0;j < super->vec_principal[i].cant_elem_secundaria;j++)
+        {
+            free(super->vec_principal[i].sub_estructura[j].nombre);  //libera todos los nombres
+
+        }
+        free(super->vec_principal[i].sub_estructura);  //libera al sub_vector
+        free(super->vec_principal[i].nombre);  //Libera el espacio del nombre
+
+
+    }
+    free(super->vec_principal);
+    free(super);
+}
+
+void leer_archivo(super_vec_strings* super,char* nom_archivo)  //función testeo integradora para actuar sobre el dataset ejemplo
+{
+    FILE* archivo=fopen(nom_archivo,"r");
+    if (archivo==NULL)
+    {
+        puts("ARCHIVO NO ENCOTNRADO");
+        exit(1);
+    }
+    char buffer1[1024];
+    char buffer2[1024];
+    fgets(buffer1,sizeof(buffer1),archivo);  //limpia la primera linea, ahora estamos en data pura
+
+    while ( fscanf(archivo," %1023[^;];%1023[^\n]",buffer1,buffer2)==2)
+    {
+        //significa eque ahora en buffer1 esta la salida y en buffer 2 está la llegada
+        añadir_par(super,buffer1,buffer2);  //los añade o aumenta el contador
+    }
+
+    visualizar(super);
+    return;
+
+}
+
+//ahora solo falta nomas una función que gaurde en el almacenamiento todos los datos,  es practicente identica a la de visualización
+void guardar_datos(super_vec_strings* super,char* nom_archivo)
+{
+    FILE* archivo=fopen(nom_archivo,"w");
+    if (archivo==NULL)
+    {
+        puts("ERROR AL ESCRIBIR AL ARCHIVO");
+        exit(1);
+    }
+
+    fputs("SALIDA;LLEGADA;CANT_VIAJES\n",archivo); //el nombre de las columnas
+
+    for (size_t i=0; i< super->cant_elem_principal;i++)
+    {
+        for (size_t j=0; j <super->vec_principal[i].cant_elem_secundaria;j++)
+        {
+            fprintf(archivo,"%s;%s;%zu\n",super->vec_principal[i].nombre,super->vec_principal[i].sub_estructura[j].nombre,super->vec_principal[i].sub_estructura[j].contador);
+        }
+    }
+    fclose(archivo);
+}
+
+int main(void)
+{
+    super_vec_strings* super=crear_super_vec_strings();
+    leer_archivo(super,"rutas_aleatorias.csv");
+    visualizar(super);
+    guardar_datos(super,"DATOS_ORDENADOS.csv");
+    liberar_super(super);
+    return 0;
+
+}
