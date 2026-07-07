@@ -11,7 +11,7 @@
 typedef struct {
 
     int id;
-    char borough[14];
+    char borough[23];
     char name[46];
     int insideCity;
 
@@ -52,6 +52,61 @@ typedef struct {
 
 } Trip;
 
+typedef struct{
+
+    char pickUpZone[46];
+    char dropOffZone[46];
+    size_t totalTrips;
+
+} Q1Data;
+
+struct q1Node{
+    Q1Data line;
+    struct q1Node * next;
+}
+
+typedef struct q1Node * Q1List;
+
+typedef struct{
+
+   char pickUpZone[46];
+   char longestDropOffZone[46];
+
+    int day;
+    int month;
+    int year;
+    int hour;
+    int minute;
+    int second;
+
+   double longestTripMiles;
+
+} Q2Data;
+
+struct q2Node{
+    Q2Data line;
+    struct q2Node * next;
+}
+
+typedef struct q2Node * Q2List;
+
+typedef struct{
+
+    char pickUpBorough[23];
+    int pickUpHour;
+    double avgTotalWithTips;
+    double avgTotalWithTolls;
+    double avgTotalWithExtraCharges;
+
+} Q3Data;
+
+struct q3Node{
+    Q3Data line;
+    struct q3Node * next;
+} 
+
+typedef struct q3Node * Q3List;
+
 struct taxiCDT {
 
     /* zonas */
@@ -60,15 +115,11 @@ struct taxiCDT {
     size_t zoneDim;
     size_t zoneCap;
 
-    // No sé si conviene guardar todos los registros de viajes
+    /* queries */
 
-    // /* viajes */
-
-    // Trip * trips;
-    // size_t tripDim;
-    // size_t tripCap;
-
-    
+    Q1List q1;
+    Q2List q2;
+    Q3List q3;
 
 };
 
@@ -86,7 +137,7 @@ void freeSystem(taxiADT ts){
     free(ts);
 }
 
-int addZone(taxiADT ts, size_t id, const char * name, const char * borough, const char * outside){
+int addZone(taxiADT ts, int id, const char * name, const char * borough, const char * outside){
     // Primero verifico si necesitamos más espacio
     if(ts->zoneDim == ts->zoneCap){
         ts->zoneCap += BLOCK;
