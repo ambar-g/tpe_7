@@ -227,9 +227,9 @@ void guardar_csv(vec_barrios* barrios, char* nom_guardado)
             {  //me rompia la cabeza con como hacerlo limpio (dado que uno es %d y el otro %s) pero me acordé que printf (y fprintf) solo graban 
                //el final de linea cuando yo lo digo asó que puedo correr tres condicionales y recién al final poner el salto de linea
                fprintf(archivo,"%s;%d;",barrios->vec_principal[i].nombre,j);
-               (temp->propina.viajes_total) ?  (fprintf(archivo,"%f;",temp->propina.monto_total/temp->propina.viajes_total)) : (fprintf(archivo,"N/A;"));  //hay propina
-               (temp->aduana.viajes_total) ?  (fprintf(archivo,"%f;",temp->aduana.monto_total/temp->aduana.viajes_total)) : (fprintf(archivo,"N/A;"));  //hay aduana 
-               (temp->extra.viajes_total) ?  (fprintf(archivo,"%f\n",temp->extra.monto_total/temp->extra.viajes_total)) : (fprintf(archivo,"N/A\n"));  //hay extra y el espacio final
+               (temp->propina.viajes_total) ?  (fprintf(archivo,"%.2f;",temp->propina.monto_total/temp->propina.viajes_total)) : (fprintf(archivo,"N/A;"));  //hay propina
+               (temp->aduana.viajes_total) ?  (fprintf(archivo,"%.2f;",temp->aduana.monto_total/temp->aduana.viajes_total)) : (fprintf(archivo,"N/A;"));  //hay aduana 
+               (temp->extra.viajes_total) ?  (fprintf(archivo,"%.2f\n",temp->extra.monto_total/temp->extra.viajes_total)) : (fprintf(archivo,"N/A\n"));  //hay extra y el espacio final
             }
             //else, hay que saltear la linea
         }
