@@ -206,6 +206,38 @@ void leer_archivo(vec_barrios* barrios,char* nom_archivo)
     return;
 } 
 
+void guardar_csv(vec_barrios* barrios, char* nom_guardado)
+{
+    FILE* archivo=fopen(nom_guardado,"w");
+    if (archivo==NULL)
+    {
+        puts("ERROR AL ABRIR ARCHIVO DE GUARDADO");
+        exit(1);
+    }
+
+    fputs("SALIDA;HORA_SALIDA;PROM_TIPS;PROM_TOLLS;PROM_EXTRA_CHARGES\n",archivo);  //el encabezado
+
+    for (size_t i=0; i<barrios->cant_elem_principal;i++)  //copiado del visualizador
+    {   //para iterar por la principal,  
+
+        for (int j=0; j < 24; j++)  //una por cada hora
+        {
+            par_horario_barrio* temp=&( barrios->vec_principal[i].franjas_horarias[j]);  //la dirección de memoria de la celda actual a inspeccionar
+            if (temp->propina.viajes_total!=0  || temp->aduana.viajes_total!=0 || temp->extra.viajes_total!=0)   //no está vacío así que hay que escribir aunque sea un campo
+            {  //me rompia la cabeza con como hacerlo limpio (dado que uno es %d y el otro %s) pero me acordé que printf (y fprintf) solo graban 
+               //el final de linea cuando yo lo digo asó que puedo correr tres condicionales y recién al final poner el salto de linea
+               fprintf(archivo,"%s;%d;",barrios->vec_principal[i].nombre,j);
+               (temp->propina.viajes_total) ?  (fprintf(archivo,"%f;",temp->propina.monto_total/temp->propina.viajes_total)) : (fprintf(archivo,"N/A;"));  //hay propina
+               (temp->aduana.viajes_total) ?  (fprintf(archivo,"%f;",temp->aduana.monto_total/temp->aduana.viajes_total)) : (fprintf(archivo,"N/A;"));  //hay aduana 
+               (temp->extra.viajes_total) ?  (fprintf(archivo,"%f\n",temp->extra.monto_total/temp->extra.viajes_total)) : (fprintf(archivo,"N/A\n"));  //hay extra y el espacio final
+            }
+            //else, hay que saltear la linea
+        }
+
+    }
+    fclose(archivo);
+}
+
 int main(void)
 {
     vec_barrios* barrios=crear_vec_barrios();
@@ -214,6 +246,7 @@ int main(void)
 
     
     visualizador(barrios);
+    guardar_csv(barrios,"ordenado.csv");
     liberar_vec_barrios(barrios);
 
 

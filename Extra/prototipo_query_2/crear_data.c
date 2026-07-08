@@ -12,13 +12,13 @@ int main(void)
     fputs("SALIDA;HORA_SALIDA;MINUTOS_SALIDA;SEGUNDOS_SALIDA;HAS_TIPS;HAS_TOLLS;HAS_EXTRA_CHARGES;TOTAL_AMOUNT\n",archivo);  //los nombres de la columnas y el formato
 
     char lugares[10][40]={"Buenos aires","Ushuaia","La pampa","Ituzaingo","Ezeiza","Rosario","Tigre","Bahia blanca","Posadas","Bariloche"};
-    int num_filas=100000;
+    int num_filas=2000;
 
     for (int i=0;i < num_filas;i++)
     {
         int num=rand()%(10);  //entre 0 y 9 inclusive
         char* lugar=strdup(lugares[num]);
-        int hora=rand()%(25);
+        int hora=rand()%(24);
         int minutos=rand()%(61);
         int segundos=rand()%(61);
         int has_tips=rand()%2;  //1 o 0
