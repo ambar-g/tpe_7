@@ -251,7 +251,7 @@ void leer_archivo(super_vec_strings* super,char* nom_archivo)  //función testeo
     char buffer2[1024];
     fgets(buffer1,sizeof(buffer1),archivo);  //limpia la primera linea, ahora estamos en data pura
 
-    while ( fscanf(archivo," %1023[^;];%1023[^\n]",buffer1,buffer2)==2)
+    while ( fscanf(archivo,"%1023[^;];%1023[^\n]",buffer1,buffer2)==2)
     {
         //significa eque ahora en buffer1 esta la salida y en buffer 2 está la llegada
         añadir_par(super,buffer1,buffer2);  //los añade o aumenta el contador

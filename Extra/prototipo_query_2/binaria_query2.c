@@ -1,3 +1,8 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+
 typedef struct par_viajes_monto
 {
     double monto_total;
@@ -21,7 +26,7 @@ typedef struct vec_horarios
 typedef struct vec_barrios
 {
     vec_horarios* vec_principal;  //vector de pares barrio / vec_horarios
-    size_t cant_elem_principal;
+    int cant_elem_principal;  //me havía un underflow cuando usaba size_t
     size_t dim_elem_principal;
 }vec_barrios;
 
@@ -133,7 +138,6 @@ void registrar_viaje(vec_barrios* barrios, char* elem, int hora,int propina,int 
 }
 
 //ahora una última para visualizar, es casi idéntica a la que se usaría para guardar el csv (solo cambiar printf por fprintf y todo lo de abrir y cerrar el archivo)
-
 void visualizador(vec_barrios* barrios)
 {
     for (size_t i=0; i<barrios->cant_elem_principal;i++)
@@ -148,7 +152,7 @@ void visualizador(vec_barrios* barrios)
                printf("%s;%d;",barrios->vec_principal[i].nombre,j);
                (temp->propina.viajes_total) ?  (printf("%f;",temp->propina.monto_total/temp->propina.viajes_total)) : (printf("N/A;"));  //hay propina
                (temp->aduana.viajes_total) ?  (printf("%f;",temp->aduana.monto_total/temp->aduana.viajes_total)) : (printf("N/A;"));  //hay aduana 
-               (temp->extra.viajes_total) ?  (printf("%f;\n",temp->extra.monto_total/temp->extra.viajes_total)) : (printf("N/A\n"));  //hay extra y el espacio final
+               (temp->extra.viajes_total) ?  (printf("%f\n",temp->extra.monto_total/temp->extra.viajes_total)) : (printf("N/A\n"));  //hay extra y el espacio final
             }
             //else, hay que saltear la linea
         }
@@ -156,4 +160,62 @@ void visualizador(vec_barrios* barrios)
     }
 
     return;
+}
+
+void liberar_vec_barrios(vec_barrios* barrios)
+{
+    if (barrios==NULL)
+    {
+        return;
+    }
+
+    for (size_t i=0; i < barrios->cant_elem_principal;i++)
+    {
+        free(barrios->vec_principal[i].nombre);
+    }
+    free(barrios->vec_principal);
+    free(barrios);
+    return;
+}
+
+
+void leer_archivo(vec_barrios* barrios,char* nom_archivo)
+{
+    FILE* archivo=fopen(nom_archivo,"r");
+    if (archivo==NULL)
+    {
+        puts("ERROR AL ABIR EL ARCHIVO");
+        exit(1);
+    }
+    char buffer[1024];  //mucho mas de lo hipoteticamente requerido
+
+    fgets(buffer,sizeof(buffer),archivo);  //tira la primera linea a la basura
+
+    //SALIDA;HORA_SALIDA;MINUTOS_SALIDA;SEGUNDOS_SALIDA;HAS_TIPS;HAS_TOLLS;HAS_EXTRA_CHARGES;TOTAL_AMOUNT
+    char salida[1024];
+    int hora_salida,minutos_salida,segundos_salida;
+    int has_tips,has_tolls,has_extra;
+    double total_amount;
+    //mientras se lea data la paso y la almaceno
+    while ( 8 == fscanf(archivo, "%1023[^;];%d;%d;%d;%d;%d;%d;%lf\n", salida, &hora_salida, &minutos_salida, &segundos_salida, &has_tips, &has_tolls, &has_extra, &total_amount) )       
+    { 
+        registrar_viaje(barrios,salida,hora_salida,has_tips,has_tolls,has_extra,total_amount);
+    }
+    fclose(archivo);
+
+    return;
+} 
+
+int main(void)
+{
+    vec_barrios* barrios=crear_vec_barrios();
+
+    leer_archivo(barrios,"data.csv");
+
+    
+    visualizador(barrios);
+    liberar_vec_barrios(barrios);
+
+
+    return 0;
 }
