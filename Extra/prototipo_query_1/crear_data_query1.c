@@ -3,11 +3,11 @@
 #include <time.h>
 
 #define MAX_CARACTERES 100
-#define CANT_LUGARES 15
+
 
 int main() {
     int lineas_totales = 100000;
-    const char lugares[15][100] = {
+    const char lugares[][100] = {
         "Buenos Aires", "Mendoza", "Bariloche", "Cordoba", "Salta",
         "Rosario", "Ushuaia", "Mar del Plata", "San Juan", "Neuquen",
         "Tucuman", "Jujuy", "Puerto Madryn", "El Calafate", "Posadas"
@@ -34,7 +34,6 @@ int main() {
     }
 
     fclose(archivo);
-    printf("Archivo 'rutas_aleatorias.csv' generado con %d lineas aleatorias.\n", lineas_totales);
 
-    return EXIT_SUCCESS;
+    return 1;
 }
