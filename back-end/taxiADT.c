@@ -4,15 +4,18 @@
 #include "taxiADT.h"
 
 #define BLOCK   50
-
 #define ERROR   0
 #define OK   1
+
+#define DIM_BOROUGH 23
+#define ZONES_COUNT 46
+#define DIM_PAYMENT 15
 
 typedef struct {
 
     int id;
-    char borough[23];
-    char name[46];
+    char borough[DIM_BOROUGH];
+    char name[ZONES_COUNT];
     int insideCity;
 
 } Zone;
@@ -41,7 +44,7 @@ typedef struct {
 
     /* info del pago */
 
-    char payment[15];
+    char payment[DIM_PAYMENT];
 
     int hasTips;
     int hasTolls;
@@ -54,8 +57,8 @@ typedef struct {
 
 typedef struct{
 
-    char pickUpZone[46];
-    char dropOffZone[46];
+    char pickUpZone[ZONES_COUNT];
+    char dropOffZone[ZONES_COUNT];
     size_t totalTrips;
 
 } Q1Data;
@@ -69,8 +72,8 @@ typedef struct q1Node * Q1List;
 
 typedef struct{
 
-   char pickUpZone[46];
-   char longestDropOffZone[46];
+   char pickUpZone[ZONES_COUNT];
+   char longestDropOffZone[ZONES_COUNT];
 
     int day;
     int month;
@@ -86,13 +89,13 @@ typedef struct{
 struct q2Node{
     Q2Data line;
     struct q2Node * next;
-}
+};
 
 typedef struct q2Node * Q2List;
 
 typedef struct{
 
-    char pickUpBorough[23];
+    char pickUpBorough[DIM_BOROUGH];
     int pickUpHour;
     double avgTotalWithTips;
     double avgTotalWithTolls;
@@ -103,7 +106,7 @@ typedef struct{
 struct q3Node{
     Q3Data line;
     struct q3Node * next;
-} 
+};
 
 typedef struct q3Node * Q3List;
 
