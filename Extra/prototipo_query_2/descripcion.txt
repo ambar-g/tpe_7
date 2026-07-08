@@ -1,0 +1,6 @@
+Intento de solucionar el query2.  busca utilizar la misma estructura de vector dinámico con un algoritmo binário de busqueda/expansión
+Va a usar un data set simplificado para acelerar las cosas pero la función final debería  
+Archivo modelo
+SALIDA;HORA_SALIDA;PROMEDIO_PROPINA;PROMEDIO_PEAJES;PROMEDIO_EXTRA
+
+solo barrios ubicados dentro de la ciudad
