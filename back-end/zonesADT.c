@@ -66,3 +66,19 @@ int addZone(zonesADT ts, int id, const char * name, const char * borough){
 
     return OK;
 }
+
+static void sortZones(zonesADT zones){
+    
+}
+
+void finalizeZones(zonesADT zones){
+
+}
+
+static findZone(zonesADT zones, int id){
+
+}
+
+ZoneData getZoneData(zonesADT zones, int id){
+
+}
