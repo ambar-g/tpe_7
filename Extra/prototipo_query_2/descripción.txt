@@ -1,0 +1,20 @@
+Identico al prototipo 1 y 3.  Busco ver si se puede resolver ordenando con busqueda binaria de strings
+La idea sigue siendo eventualmente modularizar para usaruna estructura común que mas o menos sea
+
+struct comun
+{
+    struct particular data;
+    char* nombre;
+}
+struct vector
+{
+    comun* vec_principal;
+    size_t dim_vec_principal;
+    int cant_elem_principal;
+    int (*comparador)(elemType,elemType);  //para la subestructura (si es que la tiene)
+}
+
+dado que los tres queries se tienen que ordenar principalmente por strings (nombre de barrios)
+y después (si es que lo nescesitan) por su subestructura.
+
+este va a ser un test como los otros dos.  Hago un archivo idealizado para testear que todo funciones.
