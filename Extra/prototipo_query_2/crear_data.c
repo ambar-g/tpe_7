@@ -18,7 +18,7 @@ int main(void)
     {
         int num=rand()%(10);  //entre 0 y 9 inclusive
         char* lugar=strdup(lugares[num]);
-        int hora=rand()%(61);
+        int hora=rand()%(25);
         int minutos=rand()%(61);
         int segundos=rand()%(61);
         int has_tips=rand()%2;  //1 o 0
