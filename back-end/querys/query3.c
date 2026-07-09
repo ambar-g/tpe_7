@@ -131,28 +131,6 @@ void registrar_viaje(vec_barrios* barrios, char* elem, int hora,int propina,int 
     return;
 }
 
-//ahora una última para visualizar, es casi idéntica a la que se usaría para guardar el csv (solo cambiar printf por fprintf y todo lo de abrir y cerrar el archivo)
-// void visualizador(vec_barrios* barrios)
-// {
-//     for (size_t i=0; i<barrios->cant_elem_principal;i++)
-//     {   //para iterar por la principal,  
-//         for (int j=0; j < 24; j++)  //una por cada hora
-//         {
-//             par_horario_barrio* temp=&( barrios->vec_principal[i].franjas_horarias[j]);  //la dirección de memoria de la celda actual a inspeccionar
-//             if (temp->propina.viajes_total!=0  || temp->aduana.viajes_total!=0 || temp->extra.viajes_total!=0)   //no está vacío así que hay que escribir aunque sea un campo
-//             {  //me rompia la cabeza con como hacerlo limpio (dado que uno es %d y el otro %s) pero me acordé que printf (y fprintf) solo graban 
-//                //el final de linea cuando yo lo digo asó que puedo correr tres condicionales y recién al final poner el salto de linea
-//                printf("%s;%d;",barrios->vec_principal[i].nombre,j);
-//                (temp->propina.viajes_total) ?  (printf("%f;",temp->propina.monto_total/temp->propina.viajes_total)) : (printf("N/A;"));  //hay propina
-//                (temp->aduana.viajes_total) ?  (printf("%f;",temp->aduana.monto_total/temp->aduana.viajes_total)) : (printf("N/A;"));  //hay aduana 
-//                (temp->extra.viajes_total) ?  (printf("%f\n",temp->extra.monto_total/temp->extra.viajes_total)) : (printf("N/A\n"));  //hay extra y el espacio final
-//             }
-//             //else, hay que saltear la linea
-//         }
-//     }
-//     return;
-// }
-
 void liberar_vec_barrios(vec_barrios* barrios)
 {
     if (barrios==NULL)
@@ -167,32 +145,6 @@ void liberar_vec_barrios(vec_barrios* barrios)
     free(barrios);
     return;
 }
-
-
-// void leer_archivo(vec_barrios* barrios,char* nom_archivo)
-// {
-//     FILE* archivo=fopen(nom_archivo,"r");
-//     if (archivo==NULL)
-//     {
-//         puts("ERROR AL ABIR EL ARCHIVO");
-//         exit(1);
-//     }
-//     char buffer[1024];  //mucho mas de lo hipoteticamente requerido
-//     fgets(buffer,sizeof(buffer),archivo);  //tira la primera linea a la basura
-
-//     //SALIDA;HORA_SALIDA;MINUTOS_SALIDA;SEGUNDOS_SALIDA;HAS_TIPS;HAS_TOLLS;HAS_EXTRA_CHARGES;TOTAL_AMOUNT
-//     char salida[1024];
-//     int hora_salida,minutos_salida,segundos_salida;
-//     int has_tips,has_tolls,has_extra;
-//     double total_amount;
-//     //mientras se lea data la paso y la almaceno
-//     while ( 8 == fscanf(archivo, "%1023[^;];%d;%d;%d;%d;%d;%d;%lf\n", salida, &hora_salida, &minutos_salida, &segundos_salida, &has_tips, &has_tolls, &has_extra, &total_amount) )       
-//     { 
-//         registrar_viaje(barrios,salida,hora_salida,has_tips,has_tolls,has_extra,total_amount);
-//     }
-//     fclose(archivo);
-//     return;
-// } 
 
 void guardar_csv(vec_barrios* barrios, char* nom_guardado)
 {
@@ -224,12 +176,5 @@ void guardar_csv(vec_barrios* barrios, char* nom_guardado)
     fclose(archivo);
 }
 
-// int main(void)
-// {
-//     vec_barrios* barrios=crear_vec_barrios();
-//     leer_archivo(barrios,"data.csv");  
-//     visualizador(barrios);
-//     guardar_csv(barrios,"ordenado.csv");
-//     liberar_vec_barrios(barrios);
-//     return 0;
-// }
+
+//unicas 4 funciones de acceso por fuera:  Inicializar, añadir, guardar en csv y liberar
