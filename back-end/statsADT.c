@@ -19,16 +19,42 @@ struct statsCDT{
 
 };
 
-statsADT newStats(zonesADT zones);
+statsADT newStats(zonesADT zones)
+{
+    statsADT temp=malloc(sizeof(struct statsCDT));
+    if (temp==NULL)
+    {
+        puts("ERROR AL ASIGNAR MEMORIA AL newStats");
+        exit(1);
+    }
+    temp->q1=crear_super_vec_strings();  //inicializa un puntero a las tres estructuras que van a ir en paralelo
+    temp->q2=crear_vec_max_dist();
+    temp->q3=crear_vec_barrios();
+    temp->zones=zones;
+    return temp;
+}
 
 void freeStats(statsADT stats)
 {
     liberar_super(stats->q1);  //el puntero a la estructura del query 1
     liberar_vec_max_dist(stats->q2);  //el puntero a la estructura del query 2
     liberar_vec_barrios(stats->q3);  //libera la estructura del query 3
-    free(zones);  //que se libere a si mismo
+    free(stats);  //que se libere a si mismo
 }
 
+
+
+
+
+// struct statsCDT{
+    
+//     zonesADT zones;
+
+//     super_vec_strings* q1;  //la estructura del query 1
+//     vec_max_dist* q2;  //la estructura del query 2
+//     vec_barrios* q3;  //la estructura del query 3
+
+// };
 
 // typedef struct{
 
@@ -48,9 +74,42 @@ void freeStats(statsADT stats)
 //     double total;
 
 // } TripData;
+
+
+
 int addTrip(statsADT stats, TripData trip){
-    /* Recibe la información de un viaje y llama a las tres queries para agregarlo */
-    añadir_par(stats->q1, char* salida,char* llegada)
+ 
+    ZoneData* pickupPoint=malloc(ZoneData);  //donde se almacenará la información de la zona de salida
+    ZoneData* dropOffPoint=malloc(ZoneData)
+    getZoneData(stats->zone, trip.pickup,pickupPoint);
+    getZoneData(stats->zone, trip.dropoff,dropOffPoint);  //ahora ya pickup point y drop of point tienen los char* y trip tiene el resto
+
+    añadir_par(stats->q1, pickupPoint->borough,dropOffPoint->borough);  //para el query 1
+    
+    //hay que armarse un info*
+    info* temp=malloc(sizeof(info));  //está definido en query 2
+  
+    //esta debería ser toda la info que nescesita
+    temp->llegada=dropOppPoint->borough; temp->dia=trip->day;temp->mes=trip->month;temp->años=trip->year;temp->hora=trip->hour;temp->minuto=trip->minute;temp->segundo=trip->second;
+    
+    if (pickupPoint->insideCity && dropOffPoint->insideCity)  //ambos puntos están adentro de la ciudad
+    {
+        registrar_dist(stats->q2,pickupPoint->borough,temp,trip.miles);  //ya está el query 2
+        registrar_viaje(stats->q3,pickupPoint->name,trip.hour,trip.hasTips,trip.hasTolls,trip.hasExtra,trip.total) //ya está el query 3
+    }
+    
+
+    
+    //registrar_viaje(vec_barrios* barrios, char* elem, int hora,int propina,int aduana,int extra,double monto)
+
+//     typedef struct{
+
+//     char borough[BOROUGH_DIM];
+//     char name[ZONE_DIM];
+//     int insideCity;
+
+// } ZoneData;
+
 
 
 
@@ -60,8 +119,3 @@ int addTrip(statsADT stats, TripData trip){
     // doQuery3(stats, ...);
 }
 
-static int doQuery1(statsADT stats, int pickUpId, int dropOffId);
-
-static int doQuery2(statsADT stats, int pickUpId, int dropOffId, int day, int month, int year, int hour, int minute, int second, double miles);
-
-static int doQuery3(statsADT stats, int pickUpId, int hour, double total, int hasTips, int hasTolls, int hasExtraCharges);

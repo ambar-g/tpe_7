@@ -67,9 +67,9 @@ static int bin_search(super_vec_strings* super,char* elem,int* indice)  //devuel
     //  y por extensión determina que los indices que siguen deben desplazarse uno a la deracha
     *indice=izq;
     return -1; 
-} //fijarse si devuelve o no -1, en base a eso llamar a insertar_principal
+} //fijarse si devuelve o no -1, en base a eso llamar a add_principal
 
-static void insertar_principal(super_vec_strings* super,char* elem,int indice)
+static void add_principal(super_vec_strings* super,char* elem,int indice)
 {
     //en caso de ser nescesario amplia el vector (duplica su tamaño actual)
     // deplaza todos los elementos un nodo a la derecha y inserta al elemento
@@ -174,7 +174,7 @@ void add_query1(super_vec_strings* super, char* salida,char* llegada)  //le lleg
     int num1=bin_search(super,salida,&indice);
     if (num1==-1)  //hay que crear un nodo nuevo si es ==-1
     {
-        insertar_principal(super,salida,indice);  //inserta al elemento
+        add_principal(super,salida,indice);  //inserta al elemento
         num1=indice; 
     }
     //ya ahora num1 me dice a que celda principal pertenece
@@ -190,7 +190,7 @@ void add_query1(super_vec_strings* super, char* salida,char* llegada)  //le lleg
 }
 
 
-void liberar_super(super_vec_strings* super)
+void free_super(super_vec_strings* super)
 {
     if (super==NULL){
         return;
@@ -215,7 +215,7 @@ void liberar_super(super_vec_strings* super)
 
 
 //ahora solo falta nomas una función que gaurde en el almacenamiento todos los datos,  es practicente identica a la de visualización
-void guardar_query1(super_vec_strings* super,char* nom_archivo)
+void save_query1(super_vec_strings* super,char* nom_archivo)
 {
     FILE* archivo=fopen(nom_archivo,"w");
     if (archivo==NULL)
