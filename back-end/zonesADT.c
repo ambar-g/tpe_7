@@ -1,17 +1,18 @@
 #include <headers.h>
 
 #define BLOCK   50
-#define ERROR   0
-#define OK   1
 
-#define DIM_BOROUGH 23
-#define ZONES_COUNT 46
+#define TRUE    1
+#define FALSE   0
+
+#define OK   1
+#define ERROR   0
 
 typedef struct {
 
     int id;
-    char borough[DIM_BOROUGH];
-    char name[ZONES_COUNT];
+    char borough[BOROUGH_DIM];
+    char name[ZONE_DIM];
 
 } Zone;
 
@@ -20,11 +21,12 @@ struct zonesCDT {
     Zone * zones;
     size_t zoneDim;
     size_t zoneCap;
-    char * isOutside;
+    char * outside;
+    int finalized;
 
 };
 
-zonesADT newZones(const char * isOutside){
+zonesADT newZones(const char * outside){
     zonesADT new = malloc(sizeof(struct zonesCDT));
     if(new == NULL){
         return NULL;
@@ -32,18 +34,22 @@ zonesADT newZones(const char * isOutside){
     new->zones = NULL;
     new->zoneDim = 0;
     new->zoneCap = 0;
-    new->isOutside = strdup(isOutside);
+    new->outside = strdup(outside);
+    new->finalized = FALSE;
     return new;
 }
 
 void freeZones(zonesADT z){
     if(z == NULL) return;
     free(z->zones);
-    free(z->isOutside);
+    free(z->outside);
     free(z);
 }
 
 int addZone(zonesADT z, int id, const char * name, const char * borough){
+    if(z->finalized){
+        return ERROR;
+    }
     // Primero verifico si necesitamos más espacio
     if(z->zoneDim == z->zoneCap){
         z->zoneCap += BLOCK;
@@ -64,18 +70,34 @@ int addZone(zonesADT z, int id, const char * name, const char * borough){
     return OK;
 }
 
-// static void sortZones(zonesADT z){
-    
-// }
+static int cmpZoneById(const Zone z1, const Zone z2){
+    return z1.id - z2.id;
+}
 
-// void finalizeZones(zonesADT z){
+void finalizeZones(zonesADT z){
+    z->finalized = TRUE;
+    qsort(z->zones, z->zoneDim, sizeof(Zone), (int (*)(const void *, const void *))cmpZoneById);
+}
 
-// }
+/* Usa búsqueda binaria para encontrar la zona con el id dado. Si lo encuentra, retorna 1 y deja la dirección de la zona en dest. Si ese id no es válido, retorna 0 */
+static int findZone(zonesADT z, int id, Zone * dest){
+    void * aux;
+    aux = bsearch(&id, z->zones, z->zoneDim, sizeof(Zone), (int (*)(const void *, const void *))cmpZoneById);
+    if(aux == NULL){
+        return ERROR;
+    }
+    dest = (Zone *)aux;
+    return OK;
+}
 
-// static findZone(zonesADT z, int id){
-
-// }
-
-// ZoneData getZoneData(zonesADT z, int id){
-
-// }
+int getZoneData(zonesADT z, int id, ZoneData * target){
+    Zone * dest;
+    if(!findZone(z, id, dest)){
+        return ERROR;
+    } else{
+        strcpy(target->name, dest->name);
+        strcpy(target->borough, dest->borough);
+        target->insideCity = (strcmp(target->name, z->outside) != 0);
+    }
+    return OK;
+}

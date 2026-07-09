@@ -3,7 +3,7 @@
 
 #include <headers.h>
 
-#define DIM_PAYMENT 15
+#define PAYMENT_DIM 15
 
 typedef struct statsCDT * statsADT;
 
@@ -27,7 +27,7 @@ typedef struct{
     int pickup;
     int dropoff;
 
-    char payment[DIM_PAYMENT];
+    char payment[PAYMENT_DIM];
     int hasTips;
     int hasTolls;
     int hasExtra;

@@ -34,6 +34,9 @@ int loadZones(FILE *fp, zonesADT zones, Idx cols[])
             if(!ok) return ERROR; // error de memoria
         }
     }
+
+    finalizeZones(zones);
+
     return OK;
 }
 
