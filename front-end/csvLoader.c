@@ -139,7 +139,7 @@ void loadTrips(FILE *fp, statsADT stats, int tripCols[]){
 
                 int tripFeet = atoi(fields[tripCols[DISTANCE_COL]]);
                 // Conversión a millas
-                double miles = tripFeet/5280;
+                double miles = tripFeet/5280.0;  //cuidado que hay que hacer división de float para no perder los datos
                 int pickupCensusTract = atoi(fields[tripCols[PU_LOCATION_COL]]);
                 int dropoffCensusTract = atoi(fields[tripCols[DO_LOCATION_COL]]);
                 double fare = atof(fields[tripCols[FARE_COL]]);

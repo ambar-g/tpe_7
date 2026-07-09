@@ -1,0 +1,64 @@
+
+// para poder alimentar bien las funciones del query SE DEBE llenar este struct (o extraer la información equivalente).  Es la información NESCESARIA para las
+// funciones de añadido.  es decir se debe hacer una traducción de los datos de la linea (Sea NYC o CHI) a ESTE tipo de dato
+//para poder mandarselo a las funciones
+
+
+typedef struct información_normalizada
+{
+    char* zona_salida;  //zone query 1 y 2
+    char* zona_llegada;  //zone query 1 y 2 
+    char* barrio_salida;  //borough del query 3
+
+
+    int dia,mes,año,hora,minuto,segundo;  //para el querie 2 y 3
+
+    float distancia;  //para el query 2
+
+    int bandera_tips,bandera_tolls,bandera_extra;  //para el query 3
+
+    double monto_total;  //para el query 3
+
+}información_normalizada
+
+// todas las funciones fueron hechas en base a NYC así que se deben traducir a ese "formato" 
+
+// la traducción de datos de CHI a NYC son:
+// -  Pasar de pies a millas,   trip_feet/5280.0  para pasarlo al flotante de millas
+// -  Traducir las basnderas de las bandera (tips,tolls y extra) de 'Y' o 'N' a 1 o 0 (respectivamente)
+// -  Segundo debe ser colocado y pasado como 0 (Chicago no aclara segundos) para que funciones el codigo de forma esperada y correcta.
+
+
+//Por fuera de la conversión al  formato común previamente se debe haber hecho la busqueda de ID zonas a los chars de lugares.
+//debería ser facil,  simplemente llenar un vector dinámico (se puede volver a usar la busqueda binaria) con el char* correspondiente antes
+//del while y que durante el while se llame y busque la información
+
+//aunque sean 1 por tipo (sin repetidos, siempre inserción) sigue conveniendo vector después por velocidad de busqueda.
+//se presume que van a haber muchas mas busquedas después (una por fila) que cantidad total de pares ID/zonas durante el agregado 
+//así que se justifica inserción lenta por busqueda rápida 
+
+typedef struct zona
+{
+    int id;
+    char* borough;   //para el query 1 y 2
+    char* zone;    //para el query 3
+
+}zona;
+
+typedef struct vec_zonas
+{
+    zona* vec_principal;  //organizada de forma ascendente por ID
+    int dim_vec_principal;
+    int cant_vec_principal;
+}vec_zonas
+
+
+//osea.  deben haber dos funciones extras. Una se ejecuta antes del main (crear_vec_zonas) que lee todo el archivo zonesNYC.csv y se arma la tabla 
+//para traducir de ID a los strings que se usan.  También hay que ver bien como se hace para leer los dos tipos distintos de lineas,  supongo que con
+//dos funciones distintas que se pasan por puntero a función dentro del while
+
+//IMPORTANTE:  Si hay una zona (ID) que se lee en el cdv principal pero no estaba en el zonesNYC entonces se saltea 
+//También importante.  No es 100% modularizable dado que el query 1 y el 2 se ordenan por borough pero el 3 es por zone 
+//así que una estructura de ordenamiento prinipal única se descarta :(
+
+

@@ -3,10 +3,7 @@
 #include <string.h>
 #include <ctype.h>
 
-
-
 //se va a hacer la expansión multiplicando por 2
-
 typedef struct vec_strings
 {
     char* nombre;   //nombre de cada celda
@@ -294,3 +291,4 @@ int main(void)
     return 0;
 
 }
+

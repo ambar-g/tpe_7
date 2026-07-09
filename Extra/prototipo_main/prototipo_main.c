@@ -1,0 +1,1 @@
+//leer el rachivo linea por linea.  Traducir las lineas al formato que deseo y por último guardar el archivo

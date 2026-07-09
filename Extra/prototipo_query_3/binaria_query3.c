@@ -87,28 +87,23 @@ void expandir_vec_barrios(vec_barrios* barrios,char* elem,int indice)
             exit(1);
         }
     }  //ya hay memoria, ahora hay que deplazar todo uno a la derecha
-    
     for (size_t i=barrios->cant_elem_principal; i>indice;i--)
     {
         barrios->vec_principal[i]=barrios->vec_principal[i-1];  //deplazo todo uno a la derecha abriendo el espacio "indice"
     }
-   
     barrios->vec_principal[indice].nombre=strdup(elem);   
     par_horario_barrio vacio={0};  //trucaso que encontré para evitar hacer todo manualmente y hacer un quilombo de código,  setea todo en cero
     for (int j=0; j < 24 ;j++)  // 24 celdas horarias con todo inicializado en 0
     {
         barrios->vec_principal[indice].franjas_horarias[j]=vacio;
     }
-
     barrios->cant_elem_principal++;
     return;
-    
 }
 
 void registrar_viaje(vec_barrios* barrios, char* elem, int hora,int propina,int aduana,int extra,double monto)  //el contenido a buscar/añadir y las tres banderas
 {
     //viaje ya está registrado,  hay que sumarle nomas ahora
-
     int indice, num;  
     num=busqueda_bin_vec_barrios(barrios,elem,&indice);
     if (num==-1)
@@ -116,7 +111,6 @@ void registrar_viaje(vec_barrios* barrios, char* elem, int hora,int propina,int 
         expandir_vec_barrios(barrios,elem,indice);
         num=indice;
     }
-
 
     //ahora vienen las sumas
     if (propina)
@@ -142,7 +136,6 @@ void visualizador(vec_barrios* barrios)
 {
     for (size_t i=0; i<barrios->cant_elem_principal;i++)
     {   //para iterar por la principal,  
-
         for (int j=0; j < 24; j++)  //una por cada hora
         {
             par_horario_barrio* temp=&( barrios->vec_principal[i].franjas_horarias[j]);  //la dirección de memoria de la celda actual a inspeccionar
@@ -156,9 +149,7 @@ void visualizador(vec_barrios* barrios)
             }
             //else, hay que saltear la linea
         }
-
     }
-
     return;
 }
 
@@ -168,7 +159,6 @@ void liberar_vec_barrios(vec_barrios* barrios)
     {
         return;
     }
-
     for (size_t i=0; i < barrios->cant_elem_principal;i++)
     {
         free(barrios->vec_principal[i].nombre);
@@ -188,7 +178,6 @@ void leer_archivo(vec_barrios* barrios,char* nom_archivo)
         exit(1);
     }
     char buffer[1024];  //mucho mas de lo hipoteticamente requerido
-
     fgets(buffer,sizeof(buffer),archivo);  //tira la primera linea a la basura
 
     //SALIDA;HORA_SALIDA;MINUTOS_SALIDA;SEGUNDOS_SALIDA;HAS_TIPS;HAS_TOLLS;HAS_EXTRA_CHARGES;TOTAL_AMOUNT
@@ -202,7 +191,6 @@ void leer_archivo(vec_barrios* barrios,char* nom_archivo)
         registrar_viaje(barrios,salida,hora_salida,has_tips,has_tolls,has_extra,total_amount);
     }
     fclose(archivo);
-
     return;
 } 
 
@@ -214,7 +202,6 @@ void guardar_csv(vec_barrios* barrios, char* nom_guardado)
         puts("ERROR AL ABRIR ARCHIVO DE GUARDADO");
         exit(1);
     }
-
     fputs("SALIDA;HORA_SALIDA;PROM_TIPS;PROM_TOLLS;PROM_EXTRA_CHARGES\n",archivo);  //el encabezado
 
     for (size_t i=0; i<barrios->cant_elem_principal;i++)  //copiado del visualizador
@@ -227,13 +214,12 @@ void guardar_csv(vec_barrios* barrios, char* nom_guardado)
             {  //me rompia la cabeza con como hacerlo limpio (dado que uno es %d y el otro %s) pero me acordé que printf (y fprintf) solo graban 
                //el final de linea cuando yo lo digo asó que puedo correr tres condicionales y recién al final poner el salto de linea
                fprintf(archivo,"%s;%d;",barrios->vec_principal[i].nombre,j);
-               (temp->propina.viajes_total) ?  (fprintf(archivo,"%.2f;",temp->propina.monto_total/temp->propina.viajes_total)) : (fprintf(archivo,"N/A;"));  //hay propina
-               (temp->aduana.viajes_total) ?  (fprintf(archivo,"%.2f;",temp->aduana.monto_total/temp->aduana.viajes_total)) : (fprintf(archivo,"N/A;"));  //hay aduana 
-               (temp->extra.viajes_total) ?  (fprintf(archivo,"%.2f\n",temp->extra.monto_total/temp->extra.viajes_total)) : (fprintf(archivo,"N/A\n"));  //hay extra y el espacio final
+               (temp->propina.viajes_total) ?  (fprintf(archivo,"%.2f;",floor(100*temp->propina.monto_total/temp->propina.viajes_total)/100)) : (fprintf(archivo,"N/A;"));  //hay propina
+               (temp->aduana.viajes_total) ?  (fprintf(archivo,"%.2f;",floor(100*temp->aduana.monto_total/temp->aduana.viajes_total)/100)) : (fprintf(archivo,"N/A;"));  //hay aduana 
+               (temp->extra.viajes_total) ?  (fprintf(archivo,"%.2f\n",floor(100*temp->extra.monto_total/temp->extra.viajes_total)/100)) : (fprintf(archivo,"N/A\n"));  //hay extra y el espacio final
             }
             //else, hay que saltear la linea
         }
-
     }
     fclose(archivo);
 }
@@ -241,14 +227,9 @@ void guardar_csv(vec_barrios* barrios, char* nom_guardado)
 int main(void)
 {
     vec_barrios* barrios=crear_vec_barrios();
-
-    leer_archivo(barrios,"data.csv");
-
-    
+    leer_archivo(barrios,"data.csv");  
     visualizador(barrios);
     guardar_csv(barrios,"ordenado.csv");
     liberar_vec_barrios(barrios);
-
-
     return 0;
 }
