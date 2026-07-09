@@ -99,22 +99,22 @@ tripCols[TOTAL_COL] = 15;
 
     fclose(zonesFile);
 
-    // /* Procesamiento del archivo trips */
+    /* Procesamiento del archivo trips */
 
-    // FILE *tripsFile = fopen(argv[1], "r");
+    FILE *tripsFile = fopen(argv[1], "r");
 
-    // if (tripsFile == NULL) {
-    //     fprintf(stderr, "No se pudo abrir el archivo de viajes.\n");
-    //     return ERROR;
-    // }
+    if (tripsFile == NULL) {
+         fprintf(stderr, "No se pudo abrir el archivo de viajes.\n");
+         return ERROR;
+    }
 
-    // loadTrips(tripsFile, zones);
+    loadTrips(tripsFile, zones, tripCols);
 
     /* Liberación */
 
     freeZones(zones);
 
-    puts("OK!");
+    // puts("OK!");
 
     return OK;
 }
