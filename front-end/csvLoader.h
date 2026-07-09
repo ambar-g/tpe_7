@@ -6,6 +6,25 @@
 
 typedef enum {ID_COL = 0, BOROUGH_COL = 1, NAME_COL = 2} Idx;
 
+enum {
+    PICKUP_DAY_COL = 0,
+    PICKUP_MONTH_COL,
+    PICKUP_YEAR_COL,
+    PICKUP_HOUR_COL,
+    PICKUP_MINUTE_COL,
+    PICKUP_SECOND_COL,
+    DURATION_COL,
+    DISTANCE_COL,
+    PU_LOCATION_COL,
+    DO_LOCATION_COL,
+    PAYMENT_COL,
+    TIPS_COL,
+    TOLLS_COL,
+    EXTRA_CHARGES_COL,
+    FARE_COL,
+    TOTAL_COL
+};
+
 /* Carga de datos */
 
 int loadZones(FILE *fp, zonesADT zones, Idx cols[]);
