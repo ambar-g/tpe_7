@@ -43,7 +43,7 @@ super_vec_strings* crear_super_vec_strings(void)
     return temp;
 }  //todo en 0 y NULL
 
-static int busqueda_bin_principal(super_vec_strings* super,char* elem,int* indice)  //devuelve el indice donde se encontró o si no lo hizo devuelve -1 y por indice donde debería estar 
+static int bin_search(super_vec_strings* super,char* elem,int* indice)  //devuelve el indice donde se encontró o si no lo hizo devuelve -1 y por indice donde debería estar 
 {   //de forma binaria busca a elem en el string
     int izq=0, der=super->cant_elem_principal -1;
     while (izq <= der)
@@ -105,7 +105,7 @@ static void insertar_principal(super_vec_strings* super,char* elem,int indice)
 
 } 
 
-static int busqueda_bin_secundaria(nodo_vec_strings* nodo, char* elem, int* indice) //devuelve 1 si lo encontró (y suma al contador),  -1 si no y por indice donde lo debería encontrar
+static int secondary_bin_search(nodo_vec_strings* nodo, char* elem, int* indice) //devuelve 1 si lo encontró (y suma al contador),  -1 si no y por indice donde lo debería encontrar
 {
     int izq=0, der=nodo->cant_elem_secundaria-1;
 
@@ -134,7 +134,7 @@ static int busqueda_bin_secundaria(nodo_vec_strings* nodo, char* elem, int* indi
     return -1;
 } 
 
-static void insertar_secundario(nodo_vec_strings* nodo,char* elem,size_t indice)
+static void add_secondary(nodo_vec_strings* nodo,char* elem,size_t indice)
 {   //funcionalmente indéntica al de la inserción principal
 
     if (nodo->cant_elem_secundaria==nodo->dim_secundaria)
@@ -168,10 +168,10 @@ static void insertar_secundario(nodo_vec_strings* nodo,char* elem,size_t indice)
     return;  //copiado hecho
 }
 
-void añadir_par(super_vec_strings* super, char* salida,char* llegada)  //le llegan el lugar de salida y de llegada y lo guarda en un super_vec_string
+void add_query1(super_vec_strings* super, char* salida,char* llegada)  //le llegan el lugar de salida y de llegada y lo guarda en un super_vec_string
 {
     int indice;
-    int num1=busqueda_bin_principal(super,salida,&indice);
+    int num1=bin_search(super,salida,&indice);
     if (num1==-1)  //hay que crear un nodo nuevo si es ==-1
     {
         insertar_principal(super,salida,indice);  //inserta al elemento
@@ -180,10 +180,10 @@ void añadir_par(super_vec_strings* super, char* salida,char* llegada)  //le lle
     //ya ahora num1 me dice a que celda principal pertenece
 
     //ahora hay que sumarlo a la estructura secundaria
-    int num2=busqueda_bin_secundaria( &super->vec_principal[num1],llegada,&indice);  //ya acá o le suma o crea a la vec_string nuevo (nueva combinación)
+    int num2=secondary_bin_search( &super->vec_principal[num1],llegada,&indice);  //ya acá o le suma o crea a la vec_string nuevo (nueva combinación)
     if (num2==-1)  //hay que ampliar la sub_:estructura
     {
-        insertar_secundario(&super->vec_principal[num1],llegada,indice);
+        add_secondary(&super->vec_principal[num1],llegada,indice);
     }
 
     return;
@@ -215,7 +215,7 @@ void liberar_super(super_vec_strings* super)
 
 
 //ahora solo falta nomas una función que gaurde en el almacenamiento todos los datos,  es practicente identica a la de visualización
-void guardar_datos(super_vec_strings* super,char* nom_archivo)
+void guardar_query1(super_vec_strings* super,char* nom_archivo)
 {
     FILE* archivo=fopen(nom_archivo,"w");
     if (archivo==NULL)
