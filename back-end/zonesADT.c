@@ -14,16 +14,6 @@ typedef struct {
 
 } Zone;
 
-struct zonesCDT {
-
-    Zone * zones;
-    size_t zoneDim;
-    size_t zoneCap;
-    char * outside;
-    int finalized;
-
-};
-
 zonesADT newZones(const char * outside){
     zonesADT new = malloc(sizeof(struct zonesCDT));
     if(new == NULL){
