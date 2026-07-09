@@ -60,9 +60,7 @@ void loadTrips(FILE *fp, statsADT stats, int tripCols[]){
     /* Leer cada línea */
     while (fgets(line, sizeof(line), fp) != NULL) {
         bool valid = true;
-        /* Deberíamos verificar que los datos del csv sean válidos? */
-        
-            /* Separar campos */
+        /* Separar campos */
         char *token = strtok(line, ";");
 
         int i = 0;

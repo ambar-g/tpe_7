@@ -1,7 +1,8 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -pedantic -std=c23 -fsanitize=address -g -I./front-end -I./back-end
-FRONT = front-end/main.c front-end/csvLoader.c
-BACK = back-end/zonesADT.c
+FRONT = front-end/main.c front-end/csvLoader.c front-end/csvWriter.c
+BACK = back-end/zonesADT.c back-end/statsADT.c
+QUERIES = back-end/querys/common_functions/bin_search.c back-end/querys/query1.c back-end/querys/query2.c back-end/querys/query3.c
 
 ARGS_NYC = back-end/csv/tripsNYC_1m.csv back-end/csv/zonesNYCv2.csv
 ARGS_CHI = back-end/csv/tripsCHI_1m.csv back-end/csv/zonesCHI.csv
@@ -13,10 +14,10 @@ all: taxiNYC taxiCHI
 # Compilación
 
 taxiNYC:
-	$(CC) $(CFLAGS) -DNYC -o taxiNYC $(FRONT) $(BACK)
+	$(CC) $(CFLAGS) -DNYC -o taxiNYC $(FRONT) $(BACK) $(QUERIES)
 
 taxiCHI:
-	$(CC) $(CFLAGS) -DCHI -o taxiCHI $(FRONT) $(BACK)
+	$(CC) $(CFLAGS) -DCHI -o taxiCHI $(FRONT) $(BACK) $(QUERIES)
 
 # Ejecución
 
