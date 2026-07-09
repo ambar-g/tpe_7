@@ -13,5 +13,8 @@
 #include <stddef.h>
 #include "csvLoader.h"
 #include "taxiADT.h"
+#include "zonesADT.h"
+#include "statsADT.h"
+#include "csvWriter.h"
 
 #endif

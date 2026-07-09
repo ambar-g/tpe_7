@@ -1,4 +1,4 @@
-#include "statsADT.h"
+#include <headers.h>
 
 // Inserte las estructruras para las queries aquí
 

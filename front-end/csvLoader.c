@@ -70,6 +70,23 @@ void loadTrips(FILE *fp, taxiADT taxi){
 
         /* Faltan las transformaciones de datos, que varían de acuerdo a la ciudad (ya estoy trabajando en eso) */
 
+        bool valid = pickup_day && pickup_month && pickup_hour &&
+             pickup_year && pickup_second && pickup_minute &&
+             duration_minutes && trip_distance &&
+             pu_location_id && do_location_id &&
+             payment_type && has_tips &&
+             has_tolls && has_extra_charges &&
+             fare_amount && total_amount;
+
+        /* Faltan las transformaciones de datos, que varían de acuerdo a la ciudad (ya estoy trabajando en eso) */
+        
+        int p_day = atoi(pickup_day);
+        int p_month = atoi(pickup_month);
+        int p_year = atoi(pickup_year);
+        int p_hour = atoi(pickup_hour);
+        int p_min = atoi(pickup_minute);
+        int d_minutes = atoi(duration_minutes);
+
         if (valid){
             // falta pasar los argumentos a addTrip para NY y para CHI
 
