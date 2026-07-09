@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -8,6 +9,9 @@
 #include "statsADT.h"
 #include "csvLoader.h"
 #include "csvWriter.h"
+=======
+#include <headers.h>
+>>>>>>> refs/remotes/origin/main
 
 #define EXPECTED_ARGS   3
 

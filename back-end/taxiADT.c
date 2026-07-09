@@ -1,7 +1,4 @@
-#include <stdlib.h>
-#include <string.h>
-#include <assert.h>
-#include "taxiADT.h"
+#include <headers.h>
 
 #define BLOCK   50
 #define ERROR   0
@@ -66,7 +63,7 @@ typedef struct{
 struct q1Node{
     Q1Data line;
     struct q1Node * next;
-}
+};
 
 typedef struct q1Node * Q1List;
 
@@ -126,6 +123,8 @@ struct taxiCDT {
 
 };
 
+typedef struct taxiCDT * taxiADT;
+
 taxiADT createSystem(void){
     taxiADT new = calloc(1, sizeof(struct taxiCDT));
     if(new == NULL){
@@ -159,5 +158,10 @@ int addZone(taxiADT ts, int id, const char * name, const char * borough, const c
     ts->zones[ts->zoneDim].insideCity = (strcmp(borough, outside) != 0);
     ts->zoneDim++;
 
+    return OK;
+}
+
+int addTrip(taxiADT ts, int month, double hour, int year, int pickup_minute, int pickup_second, double distance, int trip_distance, float puId, int doId, bool hasTips, bool hasTolls, bool hasExtra, double fare_amount, double totalAmount){
+    //
     return OK;
 }
