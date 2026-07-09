@@ -3,8 +3,8 @@ CFLAGS = -Wall -Wextra -pedantic -std=c23 -fsanitize=address -g -I./front-end -I
 FRONT = front-end/main.c front-end/csvLoader.c
 BACK = back-end/zonesADT.c
 
-ARGS_NYC = back-end/tripsNYC_1m.csv back-end/zonesNYCv2.csv
-ARGS_CHI = back-end/tripsCHI_1m.csv back-end/zonesCHI.csv
+ARGS_NYC = back-end/csv/tripsNYC_1m.csv back-end/csv/zonesNYCv2.csv
+ARGS_CHI = back-end/csv/tripsCHI_1m.csv back-end/csv/zonesCHI.csv
 
 .PHONY: all
 
