@@ -9,14 +9,14 @@ void loadZones(FILE *fp, taxiADT taxi){
 
     /* Leer cada línea */
     while (fgets(line, sizeof(line), fp) != NULL) {
-        int valid = 1;
+        bool valid = true;
 
         char *idStr = strtok(line, ";");
         char *name1 = strtok(NULL, ";");
         char *name2 = strtok(NULL, ";\n");
         
         if (!idStr || !name1 || !name2){
-            valid = 0;
+            valid = false;
         }
 
         if (valid) {
