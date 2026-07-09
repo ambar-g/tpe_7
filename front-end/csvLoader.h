@@ -22,7 +22,8 @@ enum {
     TOLLS_COL,
     EXTRA_CHARGES_COL,
     FARE_COL,
-    TOTAL_COL
+    TOTAL_COL,
+    MAX
 };
 
 /* Carga de datos */
