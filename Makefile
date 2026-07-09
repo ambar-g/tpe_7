@@ -3,8 +3,25 @@ CFLAGS = -Wall -Wextra -pedantic -std=c23 -fsanitize=address -g -I./front-end -I
 FRONT = front-end/main.c front-end/csvLoader.c
 BACK = back-end/zonesADT.c
 
+ARGS_NYC = back-end/tripsNYC_1m.csv back-end/zonesNYCv2.csv
+ARGS_CHI = back-end/tripsCHI_1m.csv back-end/zonesCHI.csv
+
+.PHONY: all
+
+all: taxiNYC taxiCHI
+
+# Compilación
+
 taxiNYC:
 	$(CC) $(CFLAGS) -DNYC -o taxiNYC $(FRONT) $(BACK)
 
 taxiCHI:
 	$(CC) $(CFLAGS) -DCHI -o taxiCHI $(FRONT) $(BACK)
+
+# Ejecución
+
+run-nyc: taxiNYC
+	./taxiNYC $(ARGS_NYC)
+
+run-chi: taxiCHI
+	./taxiCHI $(ARGS_CHI)
