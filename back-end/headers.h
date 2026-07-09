@@ -9,5 +9,9 @@
 #include <string.h>
 #include <ctype.h>
 #include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include "csvLoader.h"
+#include "taxiADT.h"
 
 #endif

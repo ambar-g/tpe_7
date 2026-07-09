@@ -1,8 +1,7 @@
 #ifndef __taxiADT_h__
 #define __taxiADT_h__
 
-#include <stddef.h>
-#include <stdlib.h>
+#include <headers.h>
 
 typedef struct taxiCDT * taxiADT;
 
@@ -22,8 +21,7 @@ int addZone(taxiADT ts, size_t id, const char * name, const char * borough, cons
 
 // Agrega un viaje al sistema (se lee desde tripsNYC.csv y tripsCHI.csv)
 // Si la zona de inicio o fin no existe en el sistema, debe ignorar el viaje
-int processTrip(taxiADT ts, int hour, double distance, size_t puId, size_t doId, int hasTips, int hasTolls, int hasExtra, double totalAmount, const char * dateStr);
-
+int addTrip(taxiADT ts, int hour, double distance, size_t puId, size_t doId, int hasTips, int hasTolls, int hasExtra, double totalAmount, const char * dateStr);
 
 /* Funciones de iteración */
 

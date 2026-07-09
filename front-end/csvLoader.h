@@ -1,7 +1,7 @@
 #ifndef __csvLoader_h__
 #define __csvLoader_h__
 
-#include "taxiADT.h"
+#include <headers.h>
 
 #define MAXLINE 1024
 
@@ -9,6 +9,6 @@
 
 void loadZones(FILE *fp, taxiADT taxi);
 
-void processTrips(FILE *fp, taxiADT taxi);
+void loadTrips(FILE *fp, taxiADT taxi);
 
 #endif
