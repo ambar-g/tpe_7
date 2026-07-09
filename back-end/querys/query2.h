@@ -1,3 +1,7 @@
+#ifndef QUERY2
+#define QUERY2  
+
+
 typedef struct info
 {
     char* llegada;
@@ -39,3 +43,4 @@ void guardar_archivo(vec_max_dist* max_dist,char* nom_guardado);
 //libera la estructura y la memoria asociada
 void liberar_vec_max_dist (vec_max_dist* max_dist);
 
+#endif

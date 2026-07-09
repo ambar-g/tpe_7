@@ -1,3 +1,7 @@
+#ifndef QUERY2
+#define QUERY2  
+
+
 typedef struct par_viajes_monto
 {
     double monto_total;
@@ -38,4 +42,4 @@ void guardar_csv(vec_barrios* barrios, char* nom_guardado);
 //libera la estructura del query 3
 void liberar_vec_barrios(vec_barrios* barrios);
 
-
+#endif

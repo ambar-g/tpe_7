@@ -229,7 +229,7 @@ void registrar_dist(vec_max_dist* max_dist,char* elem, info* data,float dist)  /
     return; 
 }
 
-void guardar_archivo(vec_max_dist* max_dist,char* nom_guardado)  //de vuelta, es casi un calco de la de la de visualiza
+void guardar_query2(vec_max_dist* max_dist,char* nom_guardado)  //de vuelta, es casi un calco de la de la de visualiza
 {
     FILE* archivo=fopen(nom_guardado,"w");
     if (archivo==NULL)

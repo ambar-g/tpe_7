@@ -1,3 +1,6 @@
+#ifndef QUERY1
+#define QUERY1  
+
 typedef struct vec_strings
 {
     char* nombre;   //nombre de cada celda
@@ -33,3 +36,5 @@ void guardar_datos(super_vec_strings* super,char* nom_archivo);
 
 //libera la memoria ocupada por la estructura
 void liberar_super(super_vec_strings* super);
+
+#endif 

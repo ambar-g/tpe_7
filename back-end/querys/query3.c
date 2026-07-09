@@ -146,7 +146,7 @@ void liberar_vec_barrios(vec_barrios* barrios)
     return;
 }
 
-void guardar_csv(vec_barrios* barrios, char* nom_guardado)
+void guardar_query3(vec_barrios* barrios, char* nom_guardado)
 {
     FILE* archivo=fopen(nom_guardado,"w");
     if (archivo==NULL)
