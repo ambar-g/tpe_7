@@ -80,4 +80,6 @@ int addTrip(statsADT stats, TripData trip){
     free(pickupPoint);
     free(dropOffPoint);
     return OK;  
+}
+
 
