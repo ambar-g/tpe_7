@@ -281,14 +281,63 @@ void leer_archivo(vec_max_dist* max_dist,char* nom_archivo)
     return;
 }
 
-void liberar_vec_max_dist (vec_max_dist* max_dist)
+void guardar_archivo(vec_max_dist* max_dist,char* nom_guardado)  //de vuelta, es casi un calco de la de la de visualiza
 {
+    FILE* archivo=fopen(nom_guardado,"w");
+    if (archivo==NULL)
+    {
+        puts("ERROR AL ABRIR EL ARCHIVO DE GUARDADO");
+        exit(1);
+    }
+    fputs("PARTIDA;LLEGADA;DIA;MES;AÑO;HORA;MINUTO;SEGUNDO;DISTANCIA_RECORRIDA\n",archivo);  //los encabezados
     for (int i=0; i < max_dist->cant_vec_principal;i++)
     {
+        viaje_largo* temp=&(max_dist->vec_principal[i]);
+        fprintf(archivo,"%s;%s;%02d/%02d/%04d %02d:%02d:%02d;%.2f\n",temp->salida,temp->data.llegada,temp->data.dia,temp->data.mes,temp->data.año,temp->data.hora,temp->data.minuto,temp->data.segundo,floor(temp->dist_max*100)/100);
 
+    // char* llegada;
+    // int dia;
+    // int mes;
+    // int año;
+    // int hora;
+    // int minuto;
+    // int segundo;  // DD/MM/YYYY HH:MM:SS)
+    }
+    fclose(archivo);
+
+}
+
+void liberar_vec_max_dist (vec_max_dist* max_dist)
+{
+    if (max_dist==NULL)
+    {
+        return;
     }
 
+    for (int i=0; i < max_dist->cant_vec_principal;i++)
+    {
+        viaje_largo* temp= &max_dist->vec_principal[i];
+        free(temp->salida);
+        free(temp->data.llegada);
+        
+    }
+    free(max_dist->vec_principal);
+    free(max_dist);
+
+}
+
+
+int main(void)
+{
+    vec_max_dist* max_dist=crear_vec_max_dist();
+    leer_archivo( max_dist,"data.csv");
+
+    visualizar(max_dist);
+    guardar_archivo(max_dist,"organizado.csv");
+    liberar_vec_max_dist(max_dist);
 
 
 
+
+    return 0;
 }
