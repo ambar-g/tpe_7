@@ -12,7 +12,8 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include "csvLoader.h"
+#include "csvWriter.h"
 #include "zonesADT.h"
-// #include "statsADT.h"
+#include "statsADT.h"
 
 #endif

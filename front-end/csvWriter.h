@@ -1,9 +1,7 @@
 #ifndef __csvWriter_h__
 #define __csvWriter_h__
 
-#include <stdio.h>
-#include "zonesADT.h"
-#include "statsADT.h"
+#include <headers.h>
 
 /* Escritura de los resultados */
 

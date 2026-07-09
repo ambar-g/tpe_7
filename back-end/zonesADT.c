@@ -1,7 +1,4 @@
-#include <stdlib.h>
-#include <string.h>
-#include <assert.h>
-#include "zonesADT.h"
+#include <headers.h>
 
 #define BLOCK   50
 #define ERROR   0

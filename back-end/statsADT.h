@@ -1,7 +1,7 @@
 #ifndef __statsADT_h__
 #define __statsADT_h__
 
-#include "zonesADT.h"
+#include <headers.h>
 
 #define DIM_PAYMENT 15
 
