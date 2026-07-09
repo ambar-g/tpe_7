@@ -23,8 +23,8 @@ int addZone(zonesADT z, int id, const char * name, const char * borough);
 
 typedef struct{
 
-    const char borough[BOROUGH_DIM];
-    const char name[ZONE_DIM];
+    char borough[BOROUGH_DIM];
+    char name[ZONE_DIM];
     int insideCity;
 
 } ZoneData;

@@ -1,4 +1,7 @@
-#include <headers.h>
+#include <stdlib.h>
+
+#include "statsADT.h"
+#include "zonesADT.h"
 
 // Inserte las estructruras para las queries aquí
 
