@@ -54,6 +54,7 @@ tripCols[TOLLS_COL] = 11;
 tripCols[EXTRA_CHARGES_COL] = 12;
 tripCols[FARE_COL] = 13;
 tripCols[TOTAL_COL] = 14;
+tripCols[MAX] = MAX_TRIP_FIELDS-1;
 
 #elif CHI
 
@@ -73,6 +74,7 @@ tripCols[TOLLS_COL] = 12;
 tripCols[EXTRA_CHARGES_COL] = 13;
 tripCols[FARE_COL] = 14;
 tripCols[TOTAL_COL] = 15;
+tripCols[MAX] = MAX_TRIP_FIELDS;
 
 #endif
 
