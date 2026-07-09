@@ -23,4 +23,4 @@
 
 - Micaela Salanitri: msalanitri@itba.edu.ar
 - Valentino Falczuk:
-- Ámbar Gastaminza: 
+- Ámbar Gastaminza: agastaminza@itba.edu.ar

@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include <string.h>
 
 #include "csvLoader.h"
 #include "zonesADT.h"
@@ -48,12 +49,12 @@ int loadZones(FILE *fp, zonesADT zones, Idx cols[])
     return OK;
 }
 
-void loadTrips(FILE *fp, statsADT stats, int tripCols[]){
+int loadTrips(FILE *fp, statsADT stats, int tripCols[]){
     /* Lee línea por línea el archivo .csv de viajes */
     char line[MAXLINE];
     /* Descartar encabezado */
     if (!fgets(line, sizeof(line), fp))
-        return;
+        return ERROR;
     
     char *fields[tripCols[MAX]];
 
@@ -114,4 +115,5 @@ void loadTrips(FILE *fp, statsADT stats, int tripCols[]){
         }
         addTrip(stats, trip);
     }
+    return OK;
 }

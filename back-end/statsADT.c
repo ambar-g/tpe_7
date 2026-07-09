@@ -27,7 +27,7 @@ statsADT newStats(zonesADT zones)
         puts("ERROR AL ASIGNAR MEMORIA AL newStats");
         exit(1);
     }
-    temp->q1=crear_super_vec_strings();  //inicializa un puntero a las tres estructuras que van a ir en paralelo
+    temp->q1=crear_super_vec_strings(); //inicializa un puntero a las tres estructuras que van a ir en paralelo
     temp->q2=crear_vec_max_dist();
     temp->q3=crear_vec_barrios();
     temp->zones=zones;

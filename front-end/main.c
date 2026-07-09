@@ -105,12 +105,14 @@ tripCols[MAX] = MAX_TRIP_FIELDS;
 
     FILE *tripsFile = fopen(argv[1], "r");
 
+    statsADT stats = newStats(zones);
+
     if (tripsFile == NULL) {
          fprintf(stderr, "No se pudo abrir el archivo de viajes.\n");
          return ERROR;
     }
 
-    loadTrips(tripsFile, zones, tripCols);
+    loadTrips(tripsFile, stats, tripCols);
 
     /* Liberación */
 

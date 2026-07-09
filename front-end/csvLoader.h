@@ -3,6 +3,7 @@
 
 #include <stdio.h>
 #include "zonesADT.h"
+#include "statsADT.h"
 
 typedef enum {ID_COL = 0, BOROUGH_COL = 1, NAME_COL = 2} Idx;
 
@@ -30,6 +31,6 @@ enum {
 
 int loadZones(FILE *fp, zonesADT zones, Idx cols[]);
 
-// int loadTrips(FILE *fp, statsADT stats);
+int loadTrips(FILE *fp, statsADT stats, int cols[]);
 
 #endif
