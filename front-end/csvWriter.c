@@ -1,4 +1,8 @@
-#include <headers.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+#include "zonesADT.h"
+#include "statsADT.h"
 
 
 void writeQuery1(...){

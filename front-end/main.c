@@ -1,4 +1,10 @@
-#include <headers.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+#include "zonesADT.h"
+#include "statsADT.h"
+#include "csvLoader.h"
+#include "csvWriter.h"
 
 #define EXPECTED_ARGS   3
 

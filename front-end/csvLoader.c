@@ -1,7 +1,11 @@
-#include <headers.h>
+#include <stdio.h>
+#include <stdlib.h>
 
-#define ERROR   1
-#define OK  0
+#include "csvLoader.h"
+#include "zonesADT.h"
+#include "statsADT.h"
+
+#include "common.h"
 
 #define MAXLINE 1024
 #define MAX_FIELDS 3

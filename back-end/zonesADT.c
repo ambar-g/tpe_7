@@ -1,12 +1,10 @@
-#include <headers.h>
+#include <stdlib.h>
+#include <string.h>
+#include "zonesADT.h"
+
+#include "common.h"
 
 #define BLOCK   50
-
-#define TRUE    1
-#define FALSE   0
-
-#define OK   1
-#define ERROR   0
 
 typedef struct {
 
@@ -80,19 +78,14 @@ void finalizeZones(zonesADT z){
 }
 
 /* Usa búsqueda binaria para encontrar la zona con el id dado. Si lo encuentra, retorna 1 y deja la dirección de la zona en dest. Si ese id no es válido, retorna 0 */
-static int findZone(zonesADT z, int id, Zone * dest){
-    void * aux;
-    aux = bsearch(&id, z->zones, z->zoneDim, sizeof(Zone), (int (*)(const void *, const void *))cmpZoneById);
-    if(aux == NULL){
-        return ERROR;
-    }
-    dest = (Zone *)aux;
-    return OK;
+static Zone * findZone(zonesADT z, int id){
+    return bsearch(&id, z->zones, z->zoneDim, sizeof(Zone), (int (*)(const void *, const void *))cmpZoneById);
+    // Castear la función me tira un warning, pero es como la cátedra enseñó. Lo dejamos así o nos aseguramos que no haya ningún warning?
 }
 
 int getZoneData(zonesADT z, int id, ZoneData * target){
-    Zone * dest;
-    if(!findZone(z, id, dest)){
+    Zone * dest = findZone(z, id);
+    if(dest == NULL){
         return ERROR;
     } else{
         strcpy(target->name, dest->name);
