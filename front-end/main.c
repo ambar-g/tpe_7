@@ -1,5 +1,5 @@
-#include <headers.h>
-#include "taxiADT.h"
+#include "headers.h"
+#include "zonesADT.h"
 
 #define EXPECTED_ARGS   3
 
@@ -8,9 +8,21 @@
 
 int main(int argc, char *argv[]) {
 
+    int idx[2];
+
+#ifdef NYC  //TODO: Cargar los indices correctos según cada csv.
+    int idx[0]=1;
+    int idx[1]=2;
+    char * outside = "N/A";
+#elif CHI
+    int idx[0]=1;
+    int idx[1]=2;
+    char * outside = "OUTSIDE OF CHICAGO";
+#endif
+
     /* Creación del sistema de taxis */
 
-    taxiADT taxi = createSystem();
+    zonesADT zones = newZones(outside);
 
     if (argc != EXPECTED_ARGS) {
         fprintf(stderr, "Error: cantidad incorrecta de argumentos.\n");
@@ -27,7 +39,7 @@ int main(int argc, char *argv[]) {
 
     /* Lectura del archivo */
 
-    loadZones(zonesFile, taxi);
+    loadZones(zonesFile, zones, idx);
 
     fclose(zonesFile);
 
@@ -40,11 +52,11 @@ int main(int argc, char *argv[]) {
         return ERROR;
     }
 
-    processTrips(tripsFile, taxi);
+    processTrips(tripsFile, zones);
 
     /* Liberación */
 
-    freeSystem(taxi);
+    freeZones(zones);
 
     return OK;
 }

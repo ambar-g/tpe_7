@@ -26,11 +26,7 @@ void loadZones(FILE *fp, taxiADT taxi){
         if (valid) {
         int id = atoi(idStr);
 
-#ifdef NYC
-        addZone(taxi, id, name1, name2, "N/A");
-#elif CHI
-        addZone(taxi, id, name2, name1, "OUTSIDE OF CHICAGO");
-#endif
+        addZone(...)
         }
     }
 }

@@ -27,7 +27,7 @@ struct zonesCDT {
 
 };
 
-zonesADT createSystem(char * isOutside){
+zonesADT newZones(char * isOutside){
     zonesADT new = malloc(sizeof(struct taxiCDT));
     if(new == NULL){
         return NULL;
@@ -39,46 +39,46 @@ zonesADT createSystem(char * isOutside){
     return new;
 }
 
-void freeSystem(zonesADT ts){
-    if(ts == NULL) return;
-    free(ts->zones);
-    free(ts->isOutside);
-    free(ts);
+void freeZones(zonesADT z){
+    if(z == NULL) return;
+    free(z->zones);
+    free(z->isOutside);
+    free(z);
 }
 
-int addZone(zonesADT ts, int id, const char * name, const char * borough){
+int addZone(zonesADT z, int id, const char * name, const char * borough){
     // Primero verifico si necesitamos más espacio
-    if(ts->zoneDim == ts->zoneCap){
-        ts->zoneCap += BLOCK;
+    if(z->zoneDim == z->zoneCap){
+        z->zoneCap += BLOCK;
 
-        Zone * aux = realloc(ts->zones, ts->zoneCap * sizeof(Zone));
+        Zone * aux = realloc(z->zones, z->zoneCap * sizeof(Zone));
 
         if(aux == NULL){
             return ERROR;
         }
-        ts->zones = aux;
+        z->zones = aux;
     }
     // Agrego una nueva zona al vector de zonas
-    ts->zones[ts->zoneDim].id = id;
-    strcpy(ts->zones[ts->zoneDim].borough, borough);
-    strcpy(ts->zones[ts->zoneDim].name, name);
-    ts->zoneDim++;
+    z->zones[z->zoneDim].id = id;
+    strcpy(z->zones[z->zoneDim].borough, borough);
+    strcpy(z->zones[z->zoneDim].name, name);
+    z->zoneDim++;
 
     return OK;
 }
 
-static void sortZones(zonesADT zones){
+static void sortZones(zonesADT z){
     
 }
 
-void finalizeZones(zonesADT zones){
+void finalizeZones(zonesADT z){
 
 }
 
-static findZone(zonesADT zones, int id){
+static findZone(zonesADT z, int id){
 
 }
 
-ZoneData getZoneData(zonesADT zones, int id){
+ZoneData getZoneData(zonesADT z, int id){
 
 }

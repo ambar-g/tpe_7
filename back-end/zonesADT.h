@@ -10,13 +10,13 @@ typedef struct zonesCDT * zonesADT;
 zonesADT newZones(const char * isOutside);
 
 /* Libera el zonesADT */
-void freeZones(zonesADT zones);
+void freeZones(zonesADT z);
 
 /* Manejo y acceso de datos */
 /*-------------------------*/
 
 /* Crea una nueva zona con los parámetros dados y la guarda en el sistema */
-int addZone(zonesADT zones, int id, const char * name, const char * borough);
+int addZone(zonesADT z, int id, const char * name, const char * borough);
 
 typedef struct{
 
@@ -27,7 +27,9 @@ typedef struct{
 } ZoneData;
 
 /* Termina la carga de zonas y prepara el ADT para consultas. Una vez llamada esta función no se pueden agregar más zonas */
-void finalizeZones(zonesADT zones);
+void finalizeZones(zonesADT z);
 
 /* Dado el ID de una zona, devuelve información sobre la misma. Se asume que la carga de zonas ya ha terminado */
-ZoneData getZoneData(zonesADT zones, int id);
+ZoneData getZoneData(zonesADT z, int id);
+
+#endif
