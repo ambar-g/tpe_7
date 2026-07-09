@@ -2,7 +2,7 @@
 
 #include "statsADT.h"
 #include "zonesADT.h"
-
+#include "common.h"
 
 #include "query1.h"
 #include "query2.h"
@@ -43,43 +43,50 @@ void freeStats(statsADT stats)
 }
 
 
-int addTrip(statsADT stats, TripData trip){
- 
-    ZoneData* pickupPoint=malloc(sizeof(ZoneData));  //donde se almacenará la información de la zona de salida
-    ZoneData* dropOffPoint=malloc(sizeof(ZoneData));
-    if (pickupPoint==NULL || dropOffPoint==NULL)
-    {
-        puts("ERROR MIENTRAS SE TRADUCIAN LAS LINEAS");
-        exit(1);
-    }
-    int pick=getZoneData(stats->zones, trip.pickup,pickupPoint);
-    int drop=getZoneData(stats->zones, trip.dropoff,dropOffPoint);  //ahora ya pickup point y drop of point tienen los char* y trip tiene el resto
+int addTrip(statsADT stats, TripData trip)
+{
+    ZoneData pickupPoint;
+    ZoneData dropOffPoint;
 
-    if ( !pick || !drop)
-    {
-        free(pickupPoint);
-        free(dropOffPoint);
+    int pick = getZoneData(stats->zones, trip.pickup, &pickupPoint);
+    int drop = getZoneData(stats->zones, trip.dropoff, &dropOffPoint);
+
+    if (!pick || !drop)
         return ERROR;
-    }
 
 
-    añadir_par(stats->q1, pickupPoint->name,dropOffPoint->name);  //para el query 1
-    
-    //hay que armarse un info*
-    info temp;  //se podía hacer sin malloc para evitar fugas
-    temp.llegada = dropOffPoint->name;
-    temp.dia = trip.day; temp.mes = trip.month; temp.año = trip.year;
-    temp.hora = trip.hour; temp.minuto = trip.minute; temp.segundo = trip.second;
-    
-    if (pickupPoint->insideCity)  // está adentro de la ciudad
+    añadir_par(stats->q1,
+               pickupPoint.name,
+               dropOffPoint.name);
+
+
+    info temp;
+
+    temp.llegada = dropOffPoint.name;
+    temp.dia = trip.day;
+    temp.mes = trip.month;
+    temp.año = trip.year;
+    temp.hora = trip.hour;
+    temp.minuto = trip.minute;
+    temp.segundo = trip.second;
+
+
+    if (pickupPoint.insideCity)
     {
-        registrar_dist(stats->q2,pickupPoint->name,&temp,trip.miles);  //ya está el query 2
-        registrar_viaje(stats->q3,pickupPoint->borough,trip.hour,trip.hasTips,trip.hasTolls,trip.hasExtra,trip.total); //ya está el query 3
+        registrar_dist(stats->q2,
+                       pickupPoint.name,
+                       &temp,
+                       trip.miles);
+
+        registrar_viaje(stats->q3,
+                        pickupPoint.borough,
+                        trip.hour,
+                        trip.hasTips,
+                        trip.hasTolls,
+                        trip.hasExtra,
+                        trip.total);
     }
 
-    free(pickupPoint);
-    free(dropOffPoint);
-    return OK;  
+    return OK;
 }
-
 
