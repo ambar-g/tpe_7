@@ -27,8 +27,8 @@ struct zonesCDT {
 
 };
 
-zonesADT newZones(char * isOutside){
-    zonesADT new = malloc(sizeof(struct taxiCDT));
+zonesADT newZones(const char * isOutside){
+    zonesADT new = malloc(sizeof(struct zonesCDT));
     if(new == NULL){
         return NULL;
     }
@@ -67,18 +67,18 @@ int addZone(zonesADT z, int id, const char * name, const char * borough){
     return OK;
 }
 
-static void sortZones(zonesADT z){
+// static void sortZones(zonesADT z){
     
-}
+// }
 
-void finalizeZones(zonesADT z){
+// void finalizeZones(zonesADT z){
 
-}
+// }
 
-static findZone(zonesADT z, int id){
+// static findZone(zonesADT z, int id){
 
-}
+// }
 
-ZoneData getZoneData(zonesADT z, int id){
+// ZoneData getZoneData(zonesADT z, int id){
 
-}
+// }

@@ -6,7 +6,7 @@
 #define MAXLINE 1024
 #define MAX_FIELDS 3
 
-int loadZones(FILE *fp, zonesADT zones, Idx cols)
+int loadZones(FILE *fp, zonesADT zones, Idx cols[])
 {
     char line[MAXLINE];
 
@@ -34,51 +34,52 @@ int loadZones(FILE *fp, zonesADT zones, Idx cols)
             if(!ok) return ERROR; // error de memoria
         }
     }
+    return OK;
 }
 
-void loadTrips(FILE *fp, taxiADT taxi){
-    /* Lee línea por línea el archivo .csv de viajes */
-    char line[MAXLINE];
-    /* Descartar encabezado */
-    if (!fgets(line, sizeof(line), fp))
-        return;
+// void loadTrips(FILE *fp, taxiADT taxi){
+//     /* Lee línea por línea el archivo .csv de viajes */
+//     char line[MAXLINE];
+//     /* Descartar encabezado */
+//     if (!fgets(line, sizeof(line), fp))
+//         return;
 
-    /* Leer cada línea */
-    while (fgets(line, sizeof(line), fp) != NULL) {
-        bool valid = true;
-        /* Deberíamos verificar que los datos del csv sean válidos? */
-        char *pickup_day = strtok(line, ";");
-        char *pickup_month = strtok(NULL, ";");
-        char *pickup_year = strtok(NULL, ";");
-        char *pickup_hour = strtok(NULL, ";");
-        char *pickup_minute = strtok(NULL, ";");
-        char *pickup_second = strtok(NULL, ";");
-        char *duration_minutes = strtok(NULL, ";");
-        char *trip_distance = strtok(NULL, ";");
-        char *pu_location_id = strtok(NULL, ";");
-        char *do_location_id = strtok(NULL, ";");
-        char *payment_type = strtok(NULL, ";");
-        char *has_tips = strtok(NULL, ";");
-        char *has_tolls = strtok(NULL, ";");
-        char *has_extra_charges = strtok(NULL, ";");
-        char *fare_amount = strtok(NULL, ";");
-        char *total_amount = strtok(NULL, ";");
+//     /* Leer cada línea */
+//     while (fgets(line, sizeof(line), fp) != NULL) {
+//         bool valid = true;
+//         /* Deberíamos verificar que los datos del csv sean válidos? */
+//         char *pickup_day = strtok(line, ";");
+//         char *pickup_month = strtok(NULL, ";");
+//         char *pickup_year = strtok(NULL, ";");
+//         char *pickup_hour = strtok(NULL, ";");
+//         char *pickup_minute = strtok(NULL, ";");
+//         char *pickup_second = strtok(NULL, ";");
+//         char *duration_minutes = strtok(NULL, ";");
+//         char *trip_distance = strtok(NULL, ";");
+//         char *pu_location_id = strtok(NULL, ";");
+//         char *do_location_id = strtok(NULL, ";");
+//         char *payment_type = strtok(NULL, ";");
+//         char *has_tips = strtok(NULL, ";");
+//         char *has_tolls = strtok(NULL, ";");
+//         char *has_extra_charges = strtok(NULL, ";");
+//         char *fare_amount = strtok(NULL, ";");
+//         char *total_amount = strtok(NULL, ";");
         
-        if (!pickup_day || !pickup_month || !pickup_hour || !pickup_year || !pickup_second || !pickup_minute || !duration_minutes || !trip_distance || !pu_location_id || !do_location_id || !payment_type || !has_tips || !has_tolls || !has_extra_charges || !fare_amount || !total_amount){
-            valid = false;
-        }
+//         if (!pickup_day || !pickup_month || !pickup_hour || !pickup_year || !pickup_second || !pickup_minute || !duration_minutes || !trip_distance || !pu_location_id || !do_location_id || !payment_type || !has_tips || !has_tolls || !has_extra_charges || !fare_amount || !total_amount){
+//             valid = false;
+//         }
 
-        /* Faltan las transformaciones de datos, que varían de acuerdo a la ciudad (ya estoy trabajando en eso) */
+//         /* Faltan las transformaciones de datos, que varían de acuerdo a la ciudad (ya estoy trabajando en eso) */
 
-        if (valid){
-            // falta pasar los argumentos a addTrip para NY y para CHI
+//         if (valid){
+//             // falta pasar los argumentos a addTrip para NY y para CHI
 
-            #ifdef NY
-                addTrip();
-            #endif
-            #ifdef CHI
-                addTrip();
-            #endif
-        }
-    }
-}
+//             #ifdef NY
+//                 addTrip();
+//             #endif
+//             #ifdef CHI
+//                 addTrip();
+//             #endif
+//         }
+//     }
+// }

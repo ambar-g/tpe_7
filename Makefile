@@ -1,11 +1,10 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -pedantic -std=c23 -fsanitize=address -g
-TARGET = taxi
-FRONT = main.c
-BACK = taxiCDT.c
+CFLAGS = -Wall -Wextra -pedantic -std=c23 -fsanitize=address -g -I./front-end -I./back-end
+FRONT = front-end/main.c front-end/csvLoader.c
+BACK = back-end/zonesADT.c
 
 taxiNYC:
-$(COMPILER) -DNYC $(FLAGS) -o $(TARGET)NYC $(FRONT) $(BACK)
+	$(CC) $(CFLAGS) -DNYC -o taxiNYC $(FRONT) $(BACK)
 
 taxiCHI:
-$(COMPILER) -DCHI $(FLAGS) -o $(TARGET)CHI $(FRONT) $(BACK)
+	$(CC) $(CFLAGS) -DCHI -o taxiCHI $(FRONT) $(BACK)

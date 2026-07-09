@@ -49,20 +49,22 @@ outside = "OUTSIDE OF CHICAGO";
 
     fclose(zonesFile);
 
-    /* Procesamiento del archivo trips */
+    // /* Procesamiento del archivo trips */
 
-    FILE *tripsFile = fopen(argv[1], "r");
+    // FILE *tripsFile = fopen(argv[1], "r");
 
-    if (tripsFile == NULL) {
-        fprintf(stderr, "No se pudo abrir el archivo de viajes.\n");
-        return ERROR;
-    }
+    // if (tripsFile == NULL) {
+    //     fprintf(stderr, "No se pudo abrir el archivo de viajes.\n");
+    //     return ERROR;
+    // }
 
-    loadTrips(tripsFile, zones);
+    // loadTrips(tripsFile, zones);
 
     /* Liberación */
 
     freeZones(zones);
+
+    puts("OK!");
 
     return OK;
 }
