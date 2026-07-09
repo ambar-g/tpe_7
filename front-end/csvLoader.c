@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 #include "csvLoader.h"
 #include "zonesADT.h"
@@ -113,5 +114,6 @@ void loadTrips(FILE *fp, statsADT stats, int tripCols[]){
                 trip.miles = atoi(fields[tripCols[DISTANCE_COL]]) / FEET_TO_MILES;
             #endif
         }
+        addTrip(stats, trip);
     }
 }
