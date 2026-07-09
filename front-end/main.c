@@ -1,16 +1,43 @@
-#include <headers.h>
-#include "taxiADT.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+#include <assert.h>
+
+#include "zonesADT.h"
+#include "statsADT.h"
+#include "csvLoader.h"
+#include "csvWriter.h"
 
 #define EXPECTED_ARGS   3
 
 #define ERROR   1
 #define OK  0
 
-int main(int argc, char *argv[]) {
+int main(int argc, char *argv[]){
+
+Idx cols[3];
+const char * outside;
+
+#ifdef NYC  //TODO: Cargar los indices correctos según cada csv.
+
+cols[ID_COL] = 0;
+cols[BOROUGH_COL] = 1;
+cols[NAME_COL] = 2;
+outside = "N/A";
+
+#elif CHI
+
+cols[ID_COL] = 0;
+cols[BOROUGH_COL] = 2;
+cols[NAME_COL] = 1;
+outside = "OUTSIDE OF CHICAGO";
+
+#endif
 
     /* Creación del sistema de taxis */
 
-    taxiADT taxi = createSystem();
+    zonesADT zones = newZones(outside);
 
     if (argc != EXPECTED_ARGS) {
         fprintf(stderr, "Error: cantidad incorrecta de argumentos.\n");
@@ -27,7 +54,7 @@ int main(int argc, char *argv[]) {
 
     /* Lectura del archivo */
 
-    loadZones(zonesFile, taxi);
+    loadZones(zonesFile, zones, cols);
 
     fclose(zonesFile);
 
@@ -40,11 +67,11 @@ int main(int argc, char *argv[]) {
         return ERROR;
     }
 
-    processTrips(tripsFile, taxi);
+    loadTrips(tripsFile, zones);
 
     /* Liberación */
 
-    freeSystem(taxi);
+    freeZones(zones);
 
     return OK;
 }

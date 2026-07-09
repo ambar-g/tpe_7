@@ -1,14 +1,16 @@
 #ifndef __csvLoader_h__
 #define __csvLoader_h__
 
-#include "taxiADT.h"
+#include <stdio.h>
+#include "zonesADT.h"
+#include "statsADT.h"
 
-#define MAXLINE 1024
+typedef enum {ID_COL = 0, BOROUGH_COL = 1, NAME_COL = 2} Idx;
 
-/* Carga de datos (tanto para NYC como para CHI) */
+/* Carga de datos */
 
-void loadZones(FILE *fp, taxiADT taxi);
+int loadZones(FILE *fp, zonesADT zones, Idx cols);
 
-void processTrips(FILE *fp, taxiADT taxi);
+int loadTrips(FILE *fp, statsADT stats);
 
 #endif
