@@ -80,23 +80,39 @@ void freeStats(statsADT stats)
 int addTrip(statsADT stats, TripData trip){
  
     ZoneData* pickupPoint=malloc(sizeof(ZoneData));  //donde se almacenará la información de la zona de salida
-    ZoneData* dropOffPoint=malloc(sizeof(ZoneData))
-    getZoneData(stats->zone, trip.pickup,pickupPoint);
-    getZoneData(stats->zone, trip.dropoff,dropOffPoint);  //ahora ya pickup point y drop of point tienen los char* y trip tiene el resto
+    ZoneData* dropOffPoint=malloc(sizeof(ZoneData));
+    if (pickupPoint==NULL || dropOffPoint==NULL)
+    {
+        puts("ERROR MIENTRAS SE TRADUCIAN LAS LINEAS");
+        exit(1);
+    }
+    int pick=getZoneData(stats->zones, trip.pickup,pickupPoint);
+    int drop=getZoneData(stats->zones, trip.dropoff,dropOffPoint);  //ahora ya pickup point y drop of point tienen los char* y trip tiene el resto
+
+    if ( !pick || !drop)
+    {
+        free(pickupPoint);
+        free(dropOffPoint);
+        return ERROR;
+    }
+
 
     añadir_par(stats->q1, pickupPoint->name,dropOffPoint->name);  //para el query 1
     
     //hay que armarse un info*
     info temp;  //se podía hacer sin malloc para evitar fugas
-    temp.llegada = dropOffPoint.name;
+    temp.llegada = dropOffPoint->name;
     temp.dia = trip.day; temp.mes = trip.month; temp.año = trip.year;
     temp.hora = trip.hour; temp.minuto = trip.minute; temp.segundo = trip.second;
     
-    if (pickupPoint->insideCity)  //ambos puntos están adentro de la ciudad
+    if (pickupPoint->insideCity)  // está adentro de la ciudad
     {
-        registrar_dist(stats->q2,pickupPoint->borough,temp,trip.miles);  //ya está el query 2
+        registrar_dist(stats->q2,pickupPoint->name,&temp,trip.miles);  //ya está el query 2
         registrar_viaje(stats->q3,pickupPoint->borough,trip.hour,trip.hasTips,trip.hasTolls,trip.hasExtra,trip.total); //ya está el query 3
     }
-    return 0;  //que debería devolver?
+
+    free(pickupPoint);
+    free(dropOffPoint);
+    return OK;  //que debería devolver?
 }
 
