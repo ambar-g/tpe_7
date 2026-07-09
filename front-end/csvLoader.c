@@ -2,35 +2,45 @@
 #include <stdlib.h>
 #include <string.h>
 #include <assert.h>
+
+#include "zonesADT.h"
+#include "statsADT.h"
 #include "csvLoader.h"
 
-void loadZones(FILE *fp, taxiADT taxi){
-    /* Queda por ver qué es mejor para "line": un vector estático o uno dinámico. Para el dataset zones.c la longitud definida es suficiente, pero tal vez habría que preveer el caso de que se agrandara la base de datos. */
+#define ERROR   1
+#define OK  0
+
+#define MAXLINE 1024
+#define MAX_FIELDS 3
+
+int loadZones(FILE *fp, zonesADT zones, Idx cols)
+{
     char line[MAXLINE];
+
     /* Descartar encabezado */
     if (!fgets(line, sizeof(line), fp))
-        return;
+        return ERROR;
+
+    char *fields[MAX_FIELDS];
 
     /* Leer cada línea */
     while (fgets(line, sizeof(line), fp) != NULL) {
-        int valid = 1;
 
-        char *idStr = strtok(line, ";");
-        char *name1 = strtok(NULL, ";");
-        char *name2 = strtok(NULL, ";\n");
+        fields[0] = strtok(line, ";");
+        fields[1] = strtok(NULL, ";");
+        fields[2] = strtok(NULL, ";\n");
         
-        if (!idStr || !name1 || !name2){
-            valid = 0;
-        }
+        if (fields[0] == NULL || fields[1] == NULL || fields[2] == NULL){
 
-        if (valid) {
-        int id = atoi(idStr);
+            fprintf(stderr, "Línea inválida.\n");
 
-        addZone(...)
+        } else{
+
+            int id = atoi(fields[cols[ID_COL]]);
+            int ok = addZone(zones, id, fields[cols[NAME_COL]], fields[cols[BOROUGH_COL]]);
+            if(!ok) return ERROR; // error de memoria
         }
     }
 }
 
-void processTrips(FILE *fp, taxiADT taxi){
-    /* Lee línea por línea el archivo .csv de viajes */
-}
+int loadTrips(FILE *fp, statsADT stats);

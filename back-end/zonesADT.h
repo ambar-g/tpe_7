@@ -15,7 +15,7 @@ void freeZones(zonesADT z);
 /* Manejo y acceso de datos */
 /*-------------------------*/
 
-/* Crea una nueva zona con los parámetros dados y la guarda en el sistema */
+/* Crea una nueva zona con los parámetros dados y la guarda en el sistema. Devuelve 0 si falta espacio en memeoria, 1 si no hubo errores */
 int addZone(zonesADT z, int id, const char * name, const char * borough);
 
 typedef struct{
