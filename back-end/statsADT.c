@@ -43,40 +43,6 @@ void freeStats(statsADT stats)
 }
 
 
-
-
-
-// struct statsCDT{
-    
-//     zonesADT zones;
-
-//     super_vec_strings* q1;  //la estructura del query 1
-//     vec_max_dist* q2;  //la estructura del query 2
-//     vec_barrios* q3;  //la estructura del query 3
-
-// };
-
-// typedef struct{
-
-//     int day, month, year;
-//     int hour, minute, second;
-//     int duration;
-//     double miles;
-
-//     int pickup;
-//     int dropoff;
-
-//     char payment[PAYMENT_DIM];
-//     int hasTips;
-//     int hasTolls;
-//     int hasExtra;
-//     double fare;
-//     double total;
-
-// } TripData;
-
-
-
 int addTrip(statsADT stats, TripData trip){
  
     ZoneData* pickupPoint=malloc(sizeof(ZoneData));  //donde se almacenará la información de la zona de salida
@@ -113,6 +79,5 @@ int addTrip(statsADT stats, TripData trip){
 
     free(pickupPoint);
     free(dropOffPoint);
-    return OK;  //que debería devolver?
-}
+    return OK;  
 

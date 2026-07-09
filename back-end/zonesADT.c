@@ -68,19 +68,21 @@ int addZone(zonesADT z, int id, const char * name, const char * borough){
     return OK;
 }
 
-static int cmpZoneById(const Zone z1, const Zone z2){
-    return z1.id - z2.id;
+static int cmpZoneById(const void* a, const void* b){
+    const Zone* z1=a;
+    const Zone* z2=b;
+    return z1->id - z2->id;
 }
+
 
 void finalizeZones(zonesADT z){
     z->finalized = TRUE;
-    qsort(z->zones, z->zoneDim, sizeof(Zone), (int (*)(const void *, const void *))cmpZoneById);
+    qsort(z->zones, z->zoneDim, sizeof(Zone), cmpZoneById);
 }
 
 /* Usa búsqueda binaria para encontrar la zona con el id dado. Si lo encuentra, retorna 1 y deja la dirección de la zona en dest. Si ese id no es válido, retorna 0 */
 static Zone * findZone(zonesADT z, int id){
-    return bsearch(&id, z->zones, z->zoneDim, sizeof(Zone), (int (*)(const void *, const void *))cmpZoneById);
-    // Castear la función me tira un warning, pero es como la cátedra enseñó. Lo dejamos así o nos aseguramos que no haya ningún warning?
+    return bsearch(&id, z->zones, z->zoneDim, sizeof(Zone), cmpZoneById);
 }
 
 int getZoneData(zonesADT z, int id, ZoneData * target){
