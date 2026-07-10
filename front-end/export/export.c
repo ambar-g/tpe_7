@@ -1,11 +1,12 @@
 #include <stdio.h>
 #include "htmlTable.h"
-#include "query1.h"
+#include "statsADT.h"
 #include "common.h"
 
-#define DIGITS 10
+#define DIGITS 20
+#define HOUR_LENGTH 3
 
-int exportQuery1(TQuery1 q1, char *fileName)
+int exportQuery1(Query1Row *q1, char *fileName)
 {
     if (q1 == NULL || fileName == NULL)
         return ERROR;
@@ -23,19 +24,66 @@ int exportQuery1(TQuery1 q1, char *fileName)
 
     char tripsStr[DIGITS];
 
-    for (size_t i = 0; i < q1->puDim; i++)
+    size_t pickUpCount = getPickUpCount(q1);
+
+    for (size_t i = 0; i < pickUpCount; i++)
     {
-        for (size_t j = 0; j < q1->puVec[i].doDim; j++)
+        size_t dropOffCount = getDropOffCount(q1, i);
+
+        for (size_t j = 0; j < dropOffCount; j++)
         {
-            sprintf(tripsStr, "%zu", q1->puVec[i].doVec[j].trips);
+            Query1Row row = getQuery1Row(q1, i, j);
+
+            sprintf(tripsStr, "%zu", row.totalTrips);
 
             addHTMLRow(
                 table,
-                q1->puVec[i].puName,
-                q1->puVec[i].doVec[j].doName,
+                row.pickUpZone,
+                row.dropOffZone,
                 tripsStr
             );
         }
+    }
+
+    closeHTMLTable(table);
+
+    return OK;
+}
+
+int exportQuery2(Query2Row *q2, char *fileName)
+{
+    if (q2 == NULL || fileName == NULL)
+        return ERROR;
+
+    htmlTable table = newTable(
+        fileName,
+        4,
+        "pickUpZone",
+        "dropOffZone",
+        "longestTripDate",
+        "longestTripMiles"
+    );
+
+    if (table == NULL)
+        return ERROR;
+
+    char milesStr[DIGITS];
+
+    size_t dim = getLongestTripsCount(q2);
+
+    for (size_t i = 0; i < dim; i++)
+    {
+        Query2Row row = getQuery2Row(q2, i);
+
+        sprintf(milesStr, "%.2f", row.miles);
+
+        addHTMLRow(
+            table,
+            row.pickUpZone,
+            row.dropOffZone,
+            row.date,
+            milesStr
+        );
     }
 
     closeHTMLTable(table);
