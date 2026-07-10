@@ -47,10 +47,10 @@ size_t getDropOffCount(statsADT stats, int pickUpPos);
 typedef struct {
     char * pickUpZone;
     char * dropOffZone;
-    size_t totalTrips
+    size_t totalTrips;
 } Query1Row;
 
-Query1Row * getQuery1Row(statsADT stats, int pickUpPos, int dropOffPos);
+int getQuery1Row(statsADT stats, int pickUpPos, int dropOffPos, Query1Row * row);
 
 /*-----*/
 size_t getLongestTripsCount(statsADT stats);
@@ -69,7 +69,7 @@ typedef struct{
     double miles;
 } Query2Row;
 
-Query2Row * getQuery2Row(statsADT stats, int longestTripPos);
+int getQuery2Row(statsADT stats, int longestTripPos, Query2Row * row);
 
 /*-----*/
 size_t getBoroughCount(statsADT stats);
@@ -90,6 +90,6 @@ typedef struct{
 
 } Query3Row;
 
-Query3Row * getQuery3Row(statsADT stats, int boroughPos);
+int getQuery3Row(statsADT stats, int boroughPos, int hour, Query3Row * row);
 
 #endif

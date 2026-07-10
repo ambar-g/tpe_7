@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
 #include <math.h>
 
 #include "statsADT.h"
@@ -631,40 +632,86 @@ int addTrip(statsADT stats, TripData trip)
     return OK;
 }
 
+static int validIdx(int idx, int maxDim){
+    return (idx < maxDim && idx >= 0);
+}
+
 size_t getPickUpCount(statsADT stats){
     return stats->q1->puDim;
 }
 
 size_t getDropOffCount(statsADT stats, int pickUpPos){
+    if(!validIdx(pickUpPos, stats->q1->puDim)){
+        return 0;
+    }
     return stats->q1->puVec[pickUpPos].doCap;
 }
 
-Query1Row * getQuery1Row(statsADT stats, int pickUpPos, int dropOffPos){
-    if(pickUpPos >= stats->q1->puDim || dropOffPos >= stats->q1->puVec[pickUpPos].doDim){
-        return NULL;
+int getQuery1Row(statsADT stats, int pickUpPos, int dropOffPos, Query1Row * row){
+    if(!validIdx(pickUpPos, stats->q1->puDim) || !validIdx(dropOffPos, stats->q1->puVec[pickUpPos].doDim)){
+        return ERROR;
     }
-    Query1Row * row;
     row->pickUpZone = stats->q1->puVec[pickUpPos].puName;
     row->dropOffZone = stats->q1->puVec[pickUpPos].doVec[dropOffPos].doName;
     row->totalTrips = stats->q1->puVec[pickUpPos].doVec[dropOffPos].trips;
-    return row;
+    return OK;
 }
 
-size_t getLongestTripsCount(statsADT stats);
+size_t getLongestTripsCount(statsADT stats){
+    return stats->q2->longTripDim;
+}
 
-Query2Row getQuery2Row(statsADT stats, int longestTripPos);
+int getQuery2Row(statsADT stats, int longestTripPos, Query2Row * row){
+    if(!validIdx(longestTripPos, stats->q2->longTripDim)){
+        return ERROR;
+    }
+    row->pickUpZone = stats->q2->longTripVec[longestTripPos].pickUpZone;
+    row->dropOffZone = stats->q2->longTripVec[longestTripPos].data.dropOffZone;
+    row->year = stats->q2->longTripVec[longestTripPos].data.year;
+    row->month = stats->q2->longTripVec[longestTripPos].data.month;
+    row->day = stats->q2->longTripVec[longestTripPos].data.day;
+    row->hour = stats->q2->longTripVec[longestTripPos].data.hour;
+    row->minute = stats->q2->longTripVec[longestTripPos].data.minute;
+    row->second = stats->q2->longTripVec[longestTripPos].data.second;
+    row->miles = floor(stats->q2->longTripVec[longestTripPos].maxMiles * 100) / 100;
+    return OK;
+}
 
-size_t getBoroughCount(statsADT stats);
+size_t getBoroughCount(statsADT stats){
+    return stats->q3->boroughDim;
+}
 
-Query3Row getQuery3Row(statsADT stats, int boroughPos){
+static double avgTruncated(double sum, size_t qty){
+    return floor(100 * sum / qty) / 100;
+}
 
-    // CALCULO DEL PROMEDIO
-    // fprintf(file, "%s;%d;", row->pickUpBorough, j);
-    //            (row->tips.totalTrips) ? (fprintf(file, "%.2f;", floor(100 * row->tips.totalSum / row->tips.totalTrips) / 100)) : (fprintf(file, "N/A;"));  //hay propina
-    //            (row->tolls.totalTrips) ? (fprintf(file, "%.2f;", floor(100 * row->tolls.totalSum / row->tolls.totalTrips) / 100)) : (fprintf(file, "N/A;"));  //hay aduana 
-    //            (row->extra.totalTrips) ? (fprintf(file, "%.2f\n", floor(100 * row->extra.totalSum / row->extra.totalTrips) / 100)) : (fprintf(file, "N/A\n"));  //hay extra y el espacio final
-    //         }
-
-
+int getQuery3Row(statsADT stats, int boroughPos, int hour, Query3Row * row){
+    if(!validIdx(boroughPos, stats->q3->boroughDim)){
+        return ERROR;
+    }
+    row->pickUpBorough = stats->q3->boroughVec[boroughPos].boroughName;
+    row->hour = hour;
+    if(stats->q3->boroughVec[boroughPos].hours[hour].tips.totalTrips == 0){
+        row->tips.hasData = FALSE;
+        row->tips.average = 0;
+    } else{
+        row->tips.hasData = TRUE;
+        row->tips.average = avgTruncated(stats->q3->boroughVec[boroughPos].hours[hour].tips.totalSum, stats->q3->boroughVec[boroughPos].hours[hour].tips.totalTrips);
+    }
+    if(stats->q3->boroughVec[boroughPos].hours[hour].tolls.totalTrips == 0){
+        row->tolls.hasData = FALSE;
+        row->tolls.average = 0;
+    } else{
+        row->tolls.hasData = TRUE;
+        row->tolls.average = avgTruncated(stats->q3->boroughVec[boroughPos].hours[hour].tolls.totalSum, stats->q3->boroughVec[boroughPos].hours[hour].tolls.totalTrips);
+    }
+    if(stats->q3->boroughVec[boroughPos].hours[hour].extra.totalTrips == 0){
+        row->extra.hasData = FALSE;
+        row->extra.average = 0;
+    } else{
+        row->extra.hasData = TRUE;
+        row->extra.average = avgTruncated(stats->q3->boroughVec[boroughPos].hours[hour].extra.totalSum, stats->q3->boroughVec[boroughPos].hours[hour].extra.totalTrips);
+    }
+    return OK;
 }
 
