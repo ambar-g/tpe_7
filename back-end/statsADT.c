@@ -5,12 +5,6 @@
 #include "zonesADT.h"
 #include "common.h"
 
-/* Estructura de las queries */
-
-#include "query1.h"
-#include "query2.h"
-#include "query3.h"
-
 struct statsCDT{
     
     zonesADT zones;
@@ -77,3 +71,14 @@ int addTrip(statsADT stats, TripData trip)
     return OK;
 }
 
+TQuery1 getQuery1Data(statsADT stats){
+    return stats->q1;
+}
+
+TQuery2 getQuery2Data(statsADT stats){
+    return stats->q2;
+}
+
+TQuery3 getQuery3Data(statsADT stats){
+    return stats->q3;
+}

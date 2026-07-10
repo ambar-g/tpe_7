@@ -5,7 +5,7 @@
 #include "zonesADT.h"
 #include "statsADT.h"
 
-typedef enum {ID_COL = 0, BOROUGH_COL = 1, NAME_COL = 2} Idx;
+typedef enum {ID_COL = 0, BOROUGH_COL, NAME_COL, ZONE_COLS} Idx;
 
 enum {
     PICKUP_DAY_COL = 0,
@@ -24,7 +24,7 @@ enum {
     EXTRA_CHARGES_COL,
     FARE_COL,
     TOTAL_COL,
-    MAX
+    TRIP_COLS
 };
 
 /* Carga de datos */

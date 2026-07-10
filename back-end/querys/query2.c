@@ -158,7 +158,7 @@ int writeQuery2(TQuery2 q2, char * fileName)  //de vuelta, es casi un calco de l
     return OK;
 }
 
-void freeQuery1(TQuery2 q2)
+void freeQuery2(TQuery2 q2)
 {
     if (q2 == NULL) return;
 

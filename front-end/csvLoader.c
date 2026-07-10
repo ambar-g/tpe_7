@@ -13,8 +13,6 @@
 #define FEET_TO_MILES 5280.0
 
 #define MAXLINE 1024
-#define MAX_FIELDS 3
-#define MAX_TRIP_FIELDS 16
 
 int loadZones(FILE *fp, zonesADT zones, Idx cols[])
 {
@@ -24,7 +22,7 @@ int loadZones(FILE *fp, zonesADT zones, Idx cols[])
     if (!fgets(line, sizeof(line), fp))
         return ERROR;
 
-    char *fields[MAX_FIELDS];
+    char *fields[ZONE_COLS];
 
     /* Leer cada línea */
     while (fgets(line, sizeof(line), fp) != NULL) {
@@ -57,7 +55,7 @@ int loadTrips(FILE *fp, statsADT stats, int tripCols[]){
     if (!fgets(line, sizeof(line), fp))
         return ERROR;
     
-    char *fields[tripCols[MAX]];
+    char *fields[TIPS_COL];
 
     /* Leer cada línea */
     while (fgets(line, sizeof(line), fp) != NULL) {
@@ -71,7 +69,7 @@ int loadTrips(FILE *fp, statsADT stats, int tripCols[]){
             token = strtok(NULL, ";");
         }
 
-        if(i < tripCols[MAX])
+        if(i < tripCols[TRIP_COLS])
             valid = false;
 
         TripData trip;

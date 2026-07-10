@@ -4,9 +4,9 @@
 #include "zonesADT.h"
 #include "statsADT.h"
 #include "csvLoader.h"
-#include "csvWriter.h"
-
-#define MAX_TRIP_FIELDS 16
+#include "query1.h"
+#include "query2.h"
+#include "query3.h"
 
 #define EXPECTED_ARGS   3
 
@@ -15,7 +15,7 @@
 
 int main(int argc, char *argv[]){
 
-Idx cols[3];
+Idx cols[ZONE_COLS];
 const char * outside;
 
 #ifdef NYC  //TODO: Cargar los indices correctos según cada csv.
@@ -34,7 +34,7 @@ outside = "OUTSIDE OF CHICAGO";
 
 #endif
 
-int tripCols[MAX_TRIP_FIELDS];
+int tripCols[TRIP_COLS];
 
 #ifdef NYC
 
@@ -54,7 +54,6 @@ tripCols[TOLLS_COL] = 11;
 tripCols[EXTRA_CHARGES_COL] = 12;
 tripCols[FARE_COL] = 13;
 tripCols[TOTAL_COL] = 14;
-tripCols[MAX] = MAX_TRIP_FIELDS-1;
 
 #elif CHI
 
@@ -74,7 +73,6 @@ tripCols[TOLLS_COL] = 12;
 tripCols[EXTRA_CHARGES_COL] = 13;
 tripCols[FARE_COL] = 14;
 tripCols[TOTAL_COL] = 15;
-tripCols[MAX] = MAX_TRIP_FIELDS;
 
 #endif
 
@@ -114,6 +112,12 @@ tripCols[MAX] = MAX_TRIP_FIELDS;
 
     loadTrips(tripsFile, stats, tripCols);
    
+    /* Creación de archivos csv */
+
+    writeQuery1(getQuery1Data(stats), "query1.csv");
+    writeQuery2(getQuery2Data(stats), "query2.csv");
+    writeQuery3(getQuery3Data(stats), "query3.csv");
+
     /* Liberación */
 
     freeZones(zones);
