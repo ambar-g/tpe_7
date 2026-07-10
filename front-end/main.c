@@ -126,5 +126,5 @@ tripCols[TOTAL_COL] = 15;
 
     puts("OK!");
 
-    return OK;
+    return 0;
 }
