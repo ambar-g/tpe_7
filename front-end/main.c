@@ -26,8 +26,8 @@ chiFlag = FALSE;
 cols[ID_COL] = 0;
 cols[BOROUGH_COL] = 1;
 cols[NAME_COL] = 2;
-outside = "N/A";
-
+outside = "Outside of NYC";  //este el chequeo correcto
+ 
 expectedFieldCount = 16;
 
 tripCols[PICKUP_DAY_COL] = 0;
@@ -54,7 +54,7 @@ chiFlag = TRUE;
 cols[ID_COL] = 0;
 cols[BOROUGH_COL] = 2;
 cols[NAME_COL] = 1;
-outside = "OUTSIDE OF CHICAGO";
+outside = "Outside of Chicago";  //este el el chequeo regional correcto
 
 expectedFieldCount = 15;
 
