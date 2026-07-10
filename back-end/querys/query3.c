@@ -4,176 +4,157 @@
 #include <ctype.h>
 #include <math.h>
 
+#include "query3.h"
 #include "common.h"
+#include "queryCommon.h"
 
-typedef struct par_viajes_monto
-{
-    double monto_total;
-    size_t viajes_total;
-
-}par_viajes_monto;
-
-typedef struct par_horario_barrio
-{
-    par_viajes_monto propina;
-    par_viajes_monto aduana;
-    par_viajes_monto extra;
-} par_horario_barrio;
-
-typedef struct vec_horarios
-{
-   par_horario_barrio franjas_horarias[24];  //la poscicion ya te dice la hora
-   char* nombre;  //el nombre del barrio 
-}vec_horarios;
-
-typedef struct vec_barrios
-{
-    vec_horarios* vec_principal;  //vector de pares barrio / vec_horarios
-    int cant_elem_principal;  //me havía un underflow cuando usaba size_t
-    int dim_elem_principal;
-}vec_barrios;
-
-vec_barrios* crear_vec_barrios(void)
+TQuery3 initQuery3(void)
 {   //iniciliza la estructura
-    vec_barrios* temp=calloc(1,sizeof(vec_barrios));
-    if (temp==NULL)
+    TQuery3 new = calloc(1, sizeof(struct query3));
+    if (new == NULL)
     {
         return NULL;
     }
-    return temp;
+    return new;
 }
 
-static int busqueda_bin_vec_barrios(vec_barrios* barrios,char* elem,int* indice)  //devuelve el índice o sino -1 si es que hay que ampliar
-{
-    int izq=0, der=barrios->cant_elem_principal-1;
+static int findBorough(TQuery3 q3, char * borough, int * idx)  //devuelve el índice o sino -1 si es que hay que ampliar
+{   
+    if(q3->boroughDim == 0){
+        *idx = 0;
+        return NOT_FOUND;
+    }
+    int left = 0, right = q3->boroughDim - 1;
 
-    while (izq<=der)
+    while (left <= right)
     {   
-        int medio=(izq+der)/2;
-        int comp=strcmp(elem,barrios->vec_principal[medio].nombre);
-        if (comp==0)
+        int mid = (left + right) / 2;
+        int cmp = strcmp(borough,q3->boroughVec[mid].boroughName);
+        if (cmp == 0)
         {
             //se encontró
-            return medio;
+            return mid;
         }
-        if (comp < 0)  //hay que pasar la mitad inferior
+        if (cmp < 0)  //hay que pasar la mitad inferior
         {
-            der=medio-1;
+            right = mid - 1;
         }
         else  //hay que pasar la derecha superior
         {
-            izq=medio+1;
+            left = mid + 1;
         }
 
     }//no está dentro, paso su ubicación por indice
-    *indice=izq;  //este es el índice al cual hay que añadirle y desplazar todo el resto a la derecha
-    return -1;
+    *idx = left;  //este es el índice al cual hay que añadirle y desplazar todo el resto a la derecha
+    return NOT_FOUND;
 }
 
-static int expandir_vec_barrios(vec_barrios* barrios,char* elem,int indice)
+static int addBorough(TQuery3 q3, char * borough, int idx)
 {
-    if (barrios->cant_elem_principal==barrios->dim_elem_principal)
+    if (q3->boroughDim == q3->boroughCap)
     {
-        if (barrios->dim_elem_principal==0)
+        size_t newCap;
+        if (q3->boroughCap == 0)
         {
-            barrios->dim_elem_principal=1;
+            newCap = INITIAL_CAP;
         }
         else
         {
-            barrios->dim_elem_principal*=2;  //duplica la memoria alocada
+            newCap = q3->boroughCap * 2;  //duplica la memoria alocada
         }
-        vec_horarios * aux = realloc(barrios->vec_principal,barrios->dim_elem_principal * sizeof(vec_horarios));
+        Borough * aux = realloc(q3->boroughVec,q3->boroughCap * sizeof(Borough));
         if (aux == NULL){
             return ERROR;
         }
-        barrios->vec_principal = aux;
+        q3->boroughCap = newCap;
+        q3->boroughVec = aux;
     }  //ya hay memoria, ahora hay que deplazar todo uno a la derecha
-    for (size_t i=barrios->cant_elem_principal; i>indice;i--)
+    for (size_t i = q3->boroughDim; i > idx; i--)
     {
-        barrios->vec_principal[i]=barrios->vec_principal[i-1];  //deplazo todo uno a la derecha abriendo el espacio "indice"
+        q3->boroughVec[i] = q3->boroughVec[i - 1];  //deplazo todo uno a la derecha abriendo el espacio "indice"
     }
-    barrios->vec_principal[indice].nombre=strdup(elem);   
-    par_horario_barrio vacio={0};  //trucaso que encontré para evitar hacer todo manualmente y hacer un quilombo de código,  setea todo en cero
-    for (int j=0; j < 24 ;j++)  // 24 celdas horarias con todo inicializado en 0
+    q3->boroughVec[idx].boroughName = strdup(borough);   
+    HourStats empty = {0};  //trucaso que encontré para evitar hacer todo manualmente y hacer un quilombo de código,  setea todo en cero
+    for (size_t j = 0; j < CANT_HOURS; j++)  // 24 celdas horarias con todo inicializado en 0
     {
-        barrios->vec_principal[indice].franjas_horarias[j]=vacio;
+        q3->boroughVec[idx].hours[j] = empty;
     }
-    barrios->cant_elem_principal++;
+    q3->boroughDim++;
     return OK;
 }
 
-void registrar_viaje(vec_barrios* barrios, char* elem, int hora,int propina,int aduana,int extra,double monto)  //el contenido a buscar/añadir y las tres banderas
+void doQuery3(TQuery3 q3, char * borough, int hour, int hasTips, int hasTolls, int hasExtraCharges, double total)  //el contenido a buscar/añadir y las tres banderas
 {
     //viaje ya está registrado,  hay que sumarle nomas ahora
-    int indice, num;  
-    num=busqueda_bin_vec_barrios(barrios,elem,&indice);
-    if (num==-1)
+    int idx, num;
+    num = findBorough(q3, borough, &idx);
+    if (num == NOT_FOUND)
     {   //hay que ampliar
-        expandir_vec_barrios(barrios,elem,indice);
-        num=indice;
+        addBorough(q3, borough, idx);
+        num = idx;
     }
 
     //ahora vienen las sumas
-    if (propina)
+    if (hasTips)
     {
-        barrios->vec_principal[num].franjas_horarias[hora].propina.monto_total+=monto;
-        barrios->vec_principal[num].franjas_horarias[hora].propina.viajes_total++;
+        q3->boroughVec[num].hours[hour].tips.totalSum += total;
+        q3->boroughVec[num].hours[hour].tips.totalTrips++;
     }
-    if (aduana)
+    if (hasTolls)
     {
-        barrios->vec_principal[num].franjas_horarias[hora].aduana.monto_total+=monto;
-        barrios->vec_principal[num].franjas_horarias[hora].aduana.viajes_total++;
+        q3->boroughVec[num].hours[hour].tolls.totalSum += total;
+        q3->boroughVec[num].hours[hour].tolls.totalTrips++;
     }
-    if (extra)
+    if (hasExtraCharges)
     {
-        barrios->vec_principal[num].franjas_horarias[hora].extra.monto_total+=monto;
-        barrios->vec_principal[num].franjas_horarias[hora].extra.viajes_total++;
+        q3->boroughVec[num].hours[hour].extra.totalSum += total;
+        q3->boroughVec[num].hours[hour].extra.totalTrips++;
     }
     return;
 }
 
-void liberar_vec_barrios(vec_barrios* barrios)
+void freeQuery3(TQuery3 q3)
 {
-    if (barrios==NULL)
+    if (q3 == NULL)
     {
         return;
     }
-    for (int i=0; i < barrios->cant_elem_principal;i++)
+    for (size_t i = 0; i < q3->boroughDim; i++)
     {
-        free(barrios->vec_principal[i].nombre);
+        free(q3->boroughVec[i].boroughName);
     }
-    free(barrios->vec_principal);
-    free(barrios);
+    free(q3->boroughVec);
+    free(q3);
     return;
 }
 
-int guardar_query3(vec_barrios* barrios, char* nom_guardado)
+int writeQuery3(TQuery3 q3, char * fileName)
 {
-    FILE* archivo=fopen(nom_guardado,"w");
-    if (archivo==NULL)
+    FILE* file = fopen(fileName,"w");
+    if (file == NULL)
     {
         return ERROR;
     }
-    fputs("SALIDA;HORA_SALIDA;PROM_TIPS;PROM_TOLLS;PROM_EXTRA_CHARGES\n",archivo);  //el encabezado
+    fputs("pickUpBorough;pickUpHour;avgTotalWithTips;avgTotalWithTolls;avgTotalWithExtraCharges\n",file);  //el encabezado
 
-    for (int i=0; i<barrios->cant_elem_principal;i++)  //copiado del visualizador
+    for (size_t i = 0; i < q3->boroughDim; i++)  //copiado del visualizador
     {   //para iterar por la principal,  
 
-        for (int j=0; j < 24; j++)  //una por cada hora
+        for (size_t j=0; j < CANT_HOURS; j++)  //una por cada hora
         {
-            par_horario_barrio* temp=&( barrios->vec_principal[i].franjas_horarias[j]);  //la dirección de memoria de la celda actual a inspeccionar
-            if (temp->propina.viajes_total!=0  || temp->aduana.viajes_total!=0 || temp->extra.viajes_total!=0)   //no está vacío así que hay que escribir aunque sea un campo
+            HourStats* temp = &( q3->boroughVec[i].hours[j]);  //la dirección de memoria de la celda actual a inspeccionar
+            if (temp->tips.totalTrips != 0 || temp->tolls.totalTrips != 0 || temp->extra.totalTrips != 0)   //no está vacío así que hay que escribir aunque sea un campo
             {  //me rompia la cabeza con como hacerlo limpio (dado que uno es %d y el otro %s) pero me acordé que printf (y fprintf) solo graban 
                //el final de linea cuando yo lo digo asó que puedo correr tres condicionales y recién al final poner el salto de linea
-               fprintf(archivo,"%s;%d;",barrios->vec_principal[i].nombre,j);
-               (temp->propina.viajes_total) ?  (fprintf(archivo,"%.2f;",floor(100*temp->propina.monto_total/temp->propina.viajes_total)/100)) : (fprintf(archivo,"N/A;"));  //hay propina
-               (temp->aduana.viajes_total) ?  (fprintf(archivo,"%.2f;",floor(100*temp->aduana.monto_total/temp->aduana.viajes_total)/100)) : (fprintf(archivo,"N/A;"));  //hay aduana 
-               (temp->extra.viajes_total) ?  (fprintf(archivo,"%.2f\n",floor(100*temp->extra.monto_total/temp->extra.viajes_total)/100)) : (fprintf(archivo,"N/A\n"));  //hay extra y el espacio final
+               fprintf(file, "%s;%d;", q3->boroughVec[i].boroughName, j);
+               (temp->tips.totalTrips) ? (fprintf(file, "%.2f;", floor(100 * temp->tips.totalSum / temp->tips.totalTrips) / 100)) : (fprintf(file, "N/A;"));  //hay propina
+               (temp->tolls.totalTrips) ? (fprintf(file, "%.2f;", floor(100 * temp->tolls.totalSum / temp->tolls.totalTrips) / 100)) : (fprintf(file, "N/A;"));  //hay aduana 
+               (temp->extra.totalTrips) ? (fprintf(file, "%.2f\n", floor(100 * temp->extra.totalSum / temp->extra.totalTrips) / 100)) : (fprintf(file, "N/A\n"));  //hay extra y el espacio final
             }
             //else, hay que saltear la linea
         }
     }
-    fclose(archivo);
+    fclose(file);
     return OK;
 }
 

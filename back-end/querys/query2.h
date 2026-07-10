@@ -1,5 +1,5 @@
-#ifndef QUERY2
-#define QUERY2  
+#ifndef __query2_h__
+#define __query2_h__  
 
 struct tripInfo
 {
@@ -23,8 +23,8 @@ typedef struct longTripInfo
 struct query2{
 
     longTrip * longTripVec;   //vector dinámico de los struct viaje_largo
-    int longTripDim;
-    int longTripCap;
+    size_t longTripDim;
+    size_t longTripCap;
 
 };
 

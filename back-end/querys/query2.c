@@ -6,12 +6,11 @@
 
 #include "query2.h"
 #include "common.h"
-
-#define INITIAL_CAP    16
+#include "queryCommon.h"
 
 TQuery2 initQuery2(void)
 {   
-    TQuery2 new=calloc(1,sizeof(struct query2));
+    TQuery2 new = calloc(1, sizeof(struct query2));
     if (new == NULL)
     {
         return NULL;
@@ -21,6 +20,10 @@ TQuery2 initQuery2(void)
 
 static int findLongTrip(TQuery2 q2, char * name, int * idx)  //la misma función, devuelve el indice o -1 (y el real por argumento)
 {
+    if(q2->longTripDim == 0){
+        *idx = 0;
+        return NOT_FOUND;
+    }
     int left = 0, right=q2->longTripDim - 1;
     while(left <= right)
     {
@@ -44,10 +47,10 @@ static int findLongTrip(TQuery2 q2, char * name, int * idx)  //la misma función
 
     }
     *idx = left;  //es acá donde hay que expandir,  igual la funcion de añadir va a ser un poco distinta
-    return -1;
+    return NOT_FOUND;
 }
 
-static int addNewTrip(TQuery2 q2, char* name, int idx, struct tripInfo* data, float maxMiles)
+static int addNewTrip(TQuery2 q2, char * name, int idx, struct tripInfo * data, float maxMiles)
 {   //crea el nodo, y le copia toda la data.
     if (q2->longTripDim == q2->longTripCap)
     {
@@ -71,9 +74,9 @@ static int addNewTrip(TQuery2 q2, char* name, int idx, struct tripInfo* data, fl
 
     for (int i = q2->longTripDim; i > idx; i--)
     {
-        q2->longTripVec[i] = q2->longTripVec[i-1];  //los muevo todos para dejar indice libre
+        q2->longTripVec[i] = q2->longTripVec[i - 1];  //los muevo todos para dejar indice libre
     }
-    q2->longTripVec[idx].data=*data;  //para hacerlo de facil lectura
+    q2->longTripVec[idx].data =* data;  //para hacerlo de facil lectura
     q2->longTripVec[idx].data.dropOffZone = strdup(data->dropOffZone);  //para que tenga su propio espacio de memoria
     q2->longTripVec[idx].pickUpZone = strdup(name);
     q2->longTripVec[idx].maxMiles = maxMiles;  //le metí toda la info
@@ -82,7 +85,7 @@ static int addNewTrip(TQuery2 q2, char* name, int idx, struct tripInfo* data, fl
     return OK;
 }
 
-static int compareDates(struct tripInfo* data1, struct tripInfo* data2) //devuelve 0 si la fecha de data1 es menor o igual que el de data2, 1 en caso contrario
+static int compareDates(struct tripInfo * data1, struct tripInfo * data2) //devuelve 0 si la fecha de data1 es menor o igual que el de data2, 1 en caso contrario
 {
     if(data1->year != data2->year){ 
         return data1->year > data2->year;
@@ -114,12 +117,12 @@ static int compareTrips(TQuery2 q2, int idx, struct tripInfo * data, float miles
 }
 
 // Obs: se podría hacer que devuelva int, 1 cuando actualiza y 0 si no
-void doQuery2(TQuery2 q2, char* name, struct tripInfo * data, float miles)  //busca añadir o modificar un elemento
+void doQuery2(TQuery2 q2, char * name, struct tripInfo * data, float miles)  //busca añadir o modificar un elemento
 {
     int idx;
     int num = findLongTrip(q2, name, &idx);
 
-    if (num == -1)  //hay que expandir
+    if (num == NOT_FOUND)  //hay que expandir
     {
         addNewTrip(q2, name, idx, data, miles);  //acá expande y lo inserta de una
     }
@@ -136,7 +139,7 @@ void doQuery2(TQuery2 q2, char* name, struct tripInfo * data, float miles)  //bu
     } 
 }
 
-int writeQuery2(TQuery2 q2, char* fileName)  //de vuelta, es casi un calco de la de la de visualiza
+int writeQuery2(TQuery2 q2, char * fileName)  //de vuelta, es casi un calco de la de la de visualiza
 {
     FILE* file = fopen(fileName,"w");
     if (file == NULL)

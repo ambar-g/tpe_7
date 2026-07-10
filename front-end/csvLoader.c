@@ -50,6 +50,10 @@ int loadZones(FILE *fp, zonesADT zones, Idx cols[])
     return OK;
 }
 
+static int parseBool(const char *s) {
+    return s[0] == '1' || s[0] == 'Y';
+}
+
 int loadTrips(FILE *fp, statsADT stats, int tripCols[]){
     /* Lee línea por línea el archivo .csv de viajes */
     char line[MAXLINE];
@@ -99,18 +103,14 @@ int loadTrips(FILE *fp, statsADT stats, int tripCols[]){
         strcpy(trip.payment, fields[tripCols[PAYMENT_COL]]);
 
         if (valid) {
-            // No debería hacer falta hacer esto acá porque ya separamos en main
+            trip.hasTips = parseBool(fields[tripCols[TIPS_COL]]);
+            trip.hasTolls = parseBool(fields[tripCols[TOLLS_COL]]);
+            trip.hasExtra = parseBool(fields[tripCols[EXTRA_CHARGES_COL]]);
             #ifdef NY
-                trip.hasTips = atoi(fields[tripCols[TIPS_COL]]);
-                trip.hasTolls = atoi(fields[tripCols[TOLLS_COL]]);
-                trip.hasExtra = atoi(fields[tripCols[EXTRA_CHARGES_COL]]);
                 trip.miles = atof(fields[tripCols[DISTANCE_COL]]);
             #endif
 
             #ifdef CHI
-                trip.hasTips = (fields[tripCols[TIPS_COL]][0] == 'Y');
-                trip.hasTolls = (fields[tripCols[TOLLS_COL]][0] == 'Y');
-                trip.hasExtra = (fields[tripCols[EXTRA_CHARGES_COL]][0] == 'Y');
                 trip.miles = atoi(fields[tripCols[DISTANCE_COL]]) / FEET_TO_MILES;
             #endif
         }
