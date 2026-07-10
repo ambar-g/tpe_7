@@ -72,16 +72,33 @@ static int cmpZoneById(const Zone z1, const Zone z2){
     return z1.id - z2.id;
 }
 
+// función "wrapper" para adaptar los parámetros
+static int cmpZoneByIdWrapper(const void *a, const void *b){
+    const Zone *z1 = a;
+    const Zone *z2 = b;
 
+    return cmpZoneById(*z1, *z2);
+}
 
 void finalizeZones(zonesADT z){
     z->finalized = TRUE;
-    qsort(z->zones, z->zoneDim, sizeof(Zone),(int (*)(const void *, const void *))  cmpZoneById);
+    qsort(z->zones, z->zoneDim, sizeof(Zone), cmpZoneByIdWrapper);
+}
+
+static int cmpZoneKeyWrapper(const void *key, const void *elem){
+    int id = *(const int *)key;
+    const Zone *z = elem;
+
+    if (id < z->id)
+        return -1;
+    if (id > z->id)
+        return 1;
+    return 0;
 }
 
 /* Usa búsqueda binaria para encontrar la zona con el id dado. Si lo encuentra, retorna 1 y deja la dirección de la zona en dest. Si ese id no es válido, retorna 0 */
 static Zone * findZone(zonesADT z, int id){
-    return bsearch(&id, z->zones, z->zoneDim, sizeof(Zone),(int (*)(const void *, const void *)) cmpZoneById);
+    return bsearch(&id, z->zones, z->zoneDim, sizeof(Zone), cmpZoneKeyWrapper);
 }
 
 int getZoneData(zonesADT z, int id, ZoneData * target){
