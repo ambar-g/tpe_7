@@ -53,10 +53,12 @@ int exportQuery1(statsADT stats, char *fileName)
     return OK;
 }
 
-int exportQuery2(Query2Row *q2, char *fileName)
+int exportQuery2(statsADT stats, char * fileName)
 {
-    if (q2 == NULL || fileName == NULL)
+    if (stats == NULL || fileName == NULL)
+    {
         return ERROR;
+    }
 
     htmlTable table = newTable(
         fileName,
@@ -68,23 +70,42 @@ int exportQuery2(Query2Row *q2, char *fileName)
     );
 
     if (table == NULL)
+    {
         return ERROR;
+    }
 
     char milesStr[DIGITS];
+    char dateStr[DIGITS];
 
-    size_t dim = getLongestTripsCount(q2);
+    size_t dim = getLongestTripsCount(stats);
 
     for (size_t i = 0; i < dim; i++)
     {
-        Query2Row row = getQuery2Row(q2, i);
+        Query2Row *row = getQuery2Row(stats, i);
 
-        sprintf(milesStr, "%.2f", row.miles);
+        // Armo la fecha: DD/MM/YYYY HH:MM:SS
+        sprintf(
+            dateStr,
+            "%02d/%02d/%04d %02d:%02d:%02d",
+            row->day,
+            row->month,
+            row->year,
+            row->hour,
+            row->minute,
+            row->second
+        );
+
+        sprintf(
+            milesStr,
+            "%.2f",
+            row->miles
+        );
 
         addHTMLRow(
             table,
-            row.pickUpZone,
-            row.dropOffZone,
-            row.date,
+            row->pickUpZone,
+            row->dropOffZone,
+            dateStr,
             milesStr
         );
     }
@@ -94,63 +115,3 @@ int exportQuery2(Query2Row *q2, char *fileName)
     return OK;
 }
 
-int exportQuery3(Query3Row *q3, char *fileName)
-{
-    if (q3 == NULL || fileName == NULL)
-        return ERROR;
-
-    htmlTable table = newTable(
-        fileName,
-        5,
-        "pickUpBorough",
-        "pickUpHour",
-        "avgTotalWithTips",
-        "avgTotalWithTolls",
-        "avgTotalWithExtraCharges"
-    );
-
-    if (table == NULL)
-        return ERROR;
-
-    char hourStr[HOUR_LENGTH];
-    char tipsStr[DIGITS];
-    char tollsStr[DIGITS];
-    char extraStr[DIGITS];
-
-    size_t dim = getBoroughCount(q3);
-
-    for (size_t i = 0; i < dim; i++)
-    {
-        Query3Row row = getQuery3Row(q3, i);
-
-        sprintf(hourStr, "%d", row.hour);
-
-        if (row.avgWithTips >= 0)
-            sprintf(tipsStr, "%.2f", row.avgWithTips);
-        else
-            strcpy(tipsStr, "N/A");
-
-        if (row.avgWithTolls >= 0)
-            sprintf(tollsStr, "%.2f", row.avgWithTolls);
-        else
-            strcpy(tollsStr, "N/A");
-
-        if (row.avgWithExtra >= 0)
-            sprintf(extraStr, "%.2f", row.avgWithExtra);
-        else
-            strcpy(extraStr, "N/A");
-
-        addHTMLRow(
-            table,
-            row.pickUpBorough,
-            hourStr,
-            tipsStr,
-            tollsStr,
-            extraStr
-        );
-    }
-
-    closeHTMLTable(table);
-
-    return OK;
-}
