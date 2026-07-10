@@ -113,12 +113,13 @@ tripCols[MAX] = MAX_TRIP_FIELDS;
     }
 
     loadTrips(tripsFile, stats, tripCols);
-
+   
     /* Liberación */
 
     freeZones(zones);
+    freeStats(stats);
 
-    // puts("OK!");
+    puts("OK!");
 
     return OK;
 }

@@ -25,8 +25,7 @@ statsADT newStats(zonesADT zones)
     statsADT temp=malloc(sizeof(struct statsCDT));
     if (temp==NULL)
     {
-        puts("ERROR AL ASIGNAR MEMORIA AL newStats");
-        exit(1);
+        return NULL;
     }
     temp->q1=crear_super_vec_strings(); //inicializa un puntero a las tres estructuras que van a ir en paralelo
     temp->q2=crear_vec_max_dist();
