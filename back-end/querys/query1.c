@@ -5,8 +5,7 @@
 
 #include "query1.h"
 #include "common.h"
-
-#define INITIAL_CAP    16
+#include "queryCommon.h"
 
 //se va a hacer la expansión multiplicando por 2
 
@@ -20,9 +19,13 @@ TQuery1 initQuery1(void)
     return new;
 } 
 
-static int findPickUp(TQuery1 q1, char * name, int* idx)  //devuelve el indice donde se encontró o si no lo hizo devuelve -1 y por indice donde debería estar 
+static int findPickUp(TQuery1 q1, char * name, int * idx)  //devuelve el indice donde se encontró o si no lo hizo devuelve -1 y por indice donde debería estar 
 {   //de forma binaria busca a elem en el string
-    int left = 0, right = q1->puDim -1;
+    if(q1->puDim == 0){
+        *idx = 0;
+        return NOT_FOUND;
+    }
+    int left = 0, right = q1->puDim - 1;
     while (left <= right)
     {
         int mid = (left+right)/2;
@@ -82,8 +85,12 @@ static int addPickUp(TQuery1 q1, char * name, int idx)
     return OK;
 } 
 
-static int findDropOff(puZone* puVec, char * name, int* idx) //devuelve 1 si lo encontró (y suma al contador),  -1 si no y por indice donde lo debería encontrar
+static int findDropOff(puZone * puVec, char * name, int * idx) //devuelve 1 si lo encontró (y suma al contador),  -1 si no y por indice donde lo debería encontrar
 {
+    if(puVec->doDim == 0){
+        *idx = 0;
+        return NOT_FOUND;
+    }
     int left = 0, right=puVec->doDim - 1;
 
     while (left <= right)
@@ -111,7 +118,7 @@ static int findDropOff(puZone* puVec, char * name, int* idx) //devuelve 1 si lo 
     return -1;
 } 
 
-static int addDropOff(puZone* puVec,char * name,size_t idx)
+static int addDropOff(puZone * puVec,char * name, int idx)
 {   //funcionalmente indéntica al de la inserción principal
 
     if (puVec->doDim == puVec->doCap)
