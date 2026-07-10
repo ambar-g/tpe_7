@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "common.h"
 #include "zonesADT.h"
 #include "statsADT.h"
 #include "csvLoader.h"
@@ -10,34 +11,24 @@
 
 #define EXPECTED_ARGS   3
 
-#define ERROR   1
-#define OK  0
-
 int main(int argc, char *argv[]){
+
+int chiFlag;
 
 ZoneIdx cols[MAX_ZONE_FIELDS];
 const char * outside;
 
+TripIdx tripCols[MAX_TRIP_FIELDS];
+int expectedFieldCount;
+
 #ifdef NYC  //TODO: Cargar los indices correctos según cada csv.
+
+chiFlag = FALSE;
 
 cols[ID_COL] = 0;
 cols[BOROUGH_COL] = 1;
 cols[NAME_COL] = 2;
 outside = "N/A";
-
-#elif CHI
-
-cols[ID_COL] = 0;
-cols[BOROUGH_COL] = 2;
-cols[NAME_COL] = 1;
-outside = "OUTSIDE OF CHICAGO";
-
-#endif
-
-TripIdx tripCols[MAX_TRIP_FIELDS];
-int expectedFieldCount;
-
-#ifdef NYC
 
 expectedFieldCount = 16;
 
@@ -59,6 +50,13 @@ tripCols[FARE_COL] = 13;
 tripCols[TOTAL_COL] = 14;
 
 #elif CHI
+
+chiFlag = TRUE;
+
+cols[ID_COL] = 0;
+cols[BOROUGH_COL] = 2;
+cols[NAME_COL] = 1;
+outside = "OUTSIDE OF CHICAGO";
 
 expectedFieldCount = 15;
 
@@ -115,7 +113,7 @@ tripCols[TOTAL_COL] = 15;
          return ERROR;
     }
 
-    loadTrips(tripsFile, stats, tripCols, expectedFieldCount);
+    loadTrips(tripsFile, stats, tripCols, expectedFieldCount, chiFlag);
    
     /* Creación de archivos csv */
 

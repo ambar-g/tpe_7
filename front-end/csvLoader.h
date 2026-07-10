@@ -33,6 +33,6 @@ typedef enum {
 
 int loadZones(FILE *fp, zonesADT zones, ZoneIdx cols[]);
 
-int loadTrips(FILE *fp, statsADT stats, TripIdx cols[], int expectedFieldCount);
+int loadTrips(FILE *fp, statsADT stats, TripIdx cols[], int expectedFieldCount, int chiFlag);
 
 #endif

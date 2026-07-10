@@ -48,7 +48,7 @@ int loadZones(FILE *fp, zonesADT zones, ZoneIdx cols[])
     return OK;
 }
 
-int loadTrips(FILE *fp, statsADT stats, TripIdx tripCols[], int expectedFieldCount){
+int loadTrips(FILE *fp, statsADT stats, TripIdx tripCols[], int expectedFieldCount, int chiFlag){
     /* Lee línea por línea el archivo .csv de viajes */
     char line[MAXLINE];
     /* Descartar encabezado */
@@ -97,20 +97,17 @@ int loadTrips(FILE *fp, statsADT stats, TripIdx tripCols[], int expectedFieldCou
         strcpy(trip.payment, fields[tripCols[PAYMENT_COL]]);
 
         if (valid) {
-            // No debería hacer falta hacer esto acá porque ya separamos en main
-            #ifdef NYC
-                trip.hasTips = atoi(fields[tripCols[TIPS_COL]]);
-                trip.hasTolls = atoi(fields[tripCols[TOLLS_COL]]);
-                trip.hasExtra = atoi(fields[tripCols[EXTRA_CHARGES_COL]]);
-                trip.miles = atof(fields[tripCols[DISTANCE_COL]]);
-            #endif
-
-            #ifdef CHI
+            if(chiFlag){
                 trip.hasTips = (fields[tripCols[TIPS_COL]][0] == 'Y');
                 trip.hasTolls = (fields[tripCols[TOLLS_COL]][0] == 'Y');
                 trip.hasExtra = (fields[tripCols[EXTRA_CHARGES_COL]][0] == 'Y');
                 trip.miles = atoi(fields[tripCols[DISTANCE_COL]]) / FEET_TO_MILES;
-            #endif
+            } else{
+                trip.hasTips = atoi(fields[tripCols[TIPS_COL]]);
+                trip.hasTolls = atoi(fields[tripCols[TOLLS_COL]]);
+                trip.hasExtra = atoi(fields[tripCols[EXTRA_CHARGES_COL]]);
+                trip.miles = atof(fields[tripCols[DISTANCE_COL]]);
+            }
         }
         addTrip(stats, trip);
     }
