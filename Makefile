@@ -16,10 +16,10 @@ all: taxiNYC taxiCHI
 # Compilación
 
 taxiNYC:
-	$(CC) $(CFLAGS) -DNYC -o taxiNYC $(FRONT) $(BACK) $(QUERIES)
+	$(CC) $(CFLAGS) -DNYC -o taxiNYC $(FRONT) $(BACK) $(QUERIES) $(LIBS)
 
 taxiCHI:
-	$(CC) $(CFLAGS) -DCHI -o taxiCHI $(FRONT) $(BACK) $(QUERIES)
+	$(CC) $(CFLAGS) -DCHI -o taxiCHI $(FRONT) $(BACK) $(QUERIES) $(LIBS)
 
 # Ejecución
 
