@@ -114,7 +114,7 @@ static int compareTrips(TQuery2 q2, int idx, struct tripInfo * data, float miles
 }
 
 // Obs: se podría hacer que devuelva int, 1 cuando actualiza y 0 si no
-void registerTripMiles(TQuery2 q2, char* name, struct tripInfo * data, float miles)  //busca añadir o modificar un elemento
+void doQuery2(TQuery2 q2, char* name, struct tripInfo * data, float miles)  //busca añadir o modificar un elemento
 {
     int idx;
     int num = findLongTrip(q2, name, &idx);

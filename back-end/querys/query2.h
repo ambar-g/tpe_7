@@ -34,7 +34,7 @@ typedef struct query2 * TQuery2;
 TQuery2 initQuery2(void);
 
 //registra un elemento a la estructura del query 2
-void registerTripMiles(TQuery2 q2, char * name, struct tripInfo* data, float miles);  
+void doQuery2(TQuery2 q2, char * name, struct tripInfo* data, float miles);  
 
 //guarda las estructura .csv con un nombre pasado por el argumento 
 int writeQuery2(TQuery2 q2, char * fileName); 
