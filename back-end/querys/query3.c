@@ -30,7 +30,7 @@ typedef struct vec_barrios
 {
     vec_horarios* vec_principal;  //vector de pares barrio / vec_horarios
     int cant_elem_principal;  //me havía un underflow cuando usaba size_t
-    size_t dim_elem_principal;
+    int dim_elem_principal;
 }vec_barrios;
 
 vec_barrios* crear_vec_barrios(void)
@@ -138,7 +138,7 @@ void liberar_vec_barrios(vec_barrios* barrios)
     {
         return;
     }
-    for (size_t i=0; i < barrios->cant_elem_principal;i++)
+    for (int i=0; i < barrios->cant_elem_principal;i++)
     {
         free(barrios->vec_principal[i].nombre);
     }
@@ -156,7 +156,7 @@ int guardar_query3(vec_barrios* barrios, char* nom_guardado)
     }
     fputs("SALIDA;HORA_SALIDA;PROM_TIPS;PROM_TOLLS;PROM_EXTRA_CHARGES\n",archivo);  //el encabezado
 
-    for (size_t i=0; i<barrios->cant_elem_principal;i++)  //copiado del visualizador
+    for (int i=0; i<barrios->cant_elem_principal;i++)  //copiado del visualizador
     {   //para iterar por la principal,  
 
         for (int j=0; j < 24; j++)  //una por cada hora
