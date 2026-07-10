@@ -15,7 +15,7 @@
 
 int main(int argc, char *argv[]){
 
-Idx cols[MAX_ZONE_FIELDS];
+ZoneIdx cols[MAX_ZONE_FIELDS];
 const char * outside;
 
 #ifdef NYC  //TODO: Cargar los indices correctos según cada csv.
@@ -34,7 +34,7 @@ outside = "OUTSIDE OF CHICAGO";
 
 #endif
 
-int tripCols[MAX_TRIP_FIELDS];
+TripIdx tripCols[MAX_TRIP_FIELDS];
 int expectedFieldCount;
 
 #ifdef NYC
@@ -115,7 +115,7 @@ tripCols[TOTAL_COL] = 15;
          return ERROR;
     }
 
-    loadTrips(tripsFile, stats, tripCols);
+    loadTrips(tripsFile, stats, tripCols, expectedFieldCount);
    
     /* Creación de archivos csv */
 

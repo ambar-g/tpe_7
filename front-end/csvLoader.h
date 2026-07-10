@@ -8,9 +8,9 @@
 #define MAX_ZONE_FIELDS 3
 #define MAX_TRIP_FIELDS 16
 
-typedef enum {ID_COL = 0, BOROUGH_COL, NAME_COL} Idx;
+typedef enum {ID_COL = 0, BOROUGH_COL, NAME_COL} ZoneIdx;
 
-enum {
+typedef enum {
     PICKUP_DAY_COL = 0,
     PICKUP_MONTH_COL,
     PICKUP_YEAR_COL,
@@ -27,12 +27,12 @@ enum {
     EXTRA_CHARGES_COL,
     FARE_COL,
     TOTAL_COL,
-};
+} TripIdx;
 
 /* Carga de datos */
 
-int loadZones(FILE *fp, zonesADT zones, Idx cols[]);
+int loadZones(FILE *fp, zonesADT zones, ZoneIdx cols[]);
 
-int loadTrips(FILE *fp, statsADT stats, int cols[]);
+int loadTrips(FILE *fp, statsADT stats, TripIdx cols[], int expectedFieldCount);
 
 #endif

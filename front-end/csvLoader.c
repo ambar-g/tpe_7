@@ -14,7 +14,7 @@
 
 #define MAXLINE 1024
 
-int loadZones(FILE *fp, zonesADT zones, Idx cols[])
+int loadZones(FILE *fp, zonesADT zones, ZoneIdx cols[])
 {
     char line[MAXLINE];
 
@@ -48,7 +48,7 @@ int loadZones(FILE *fp, zonesADT zones, Idx cols[])
     return OK;
 }
 
-int loadTrips(FILE *fp, statsADT stats, int tripCols[], int expectedFieldCount){
+int loadTrips(FILE *fp, statsADT stats, TripIdx tripCols[], int expectedFieldCount){
     /* Lee línea por línea el archivo .csv de viajes */
     char line[MAXLINE];
     /* Descartar encabezado */
