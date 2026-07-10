@@ -115,3 +115,78 @@ int exportQuery2(statsADT stats, char * fileName)
     return OK;
 }
 
+int exportQuery3(statsADT stats, char *fileName)
+{
+    if (stats == NULL || fileName == NULL)
+        return ERROR;
+
+    htmlTable table = newTable(
+        fileName,
+        5,
+        "pickUpBorough",
+        "pickUpHour",
+        "avgTotalWithTips",
+        "avgTotalWithTolls",
+        "avgTotalWithExtraCharges"
+    );
+
+    if (table == NULL)
+        return ERROR;
+
+
+    char hourStr[HOUR_LENGTH];
+    char tipsStr[DIGITS];
+    char tollsStr[DIGITS];
+    char extraStr[DIGITS];
+
+
+    size_t dim = getBoroughCount(stats);
+
+
+    for (size_t i = 0; i < dim; i++)
+    {
+        Query3Row *row = getQuery3Row(stats, i);
+
+        if (row == NULL)
+            return ERROR;
+
+
+        sprintf(hourStr, "%d", row->hour);
+
+
+        if (row->tips.hasData)
+            sprintf(tipsStr, "%.2f", row->tips.average);
+        else
+            strcpy(tipsStr, "N/A");
+
+
+        if (row->tolls.hasData)
+            sprintf(tollsStr, "%.2f", row->tolls.average);
+        else
+            strcpy(tollsStr, "N/A");
+
+
+        if (row->extra.hasData)
+            sprintf(extraStr, "%.2f", row->extra.average);
+        else
+            strcpy(extraStr, "N/A");
+
+
+        addHTMLRow(
+            table,
+            row->pickUpBorough,
+            hourStr,
+            tipsStr,
+            tollsStr,
+            extraStr
+        );
+
+
+        free(row);
+    }
+
+
+    closeHTMLTable(table);
+
+    return OK;
+}
