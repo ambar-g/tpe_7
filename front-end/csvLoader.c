@@ -22,7 +22,7 @@ int loadZones(FILE *fp, zonesADT zones, Idx cols[])
     if (!fgets(line, sizeof(line), fp))
         return ERROR;
 
-    char *fields[ZONE_COLS];
+    char *fields[MAX_ZONE_FIELDS];
 
     /* Leer cada línea */
     while (fgets(line, sizeof(line), fp) != NULL) {
@@ -48,14 +48,14 @@ int loadZones(FILE *fp, zonesADT zones, Idx cols[])
     return OK;
 }
 
-int loadTrips(FILE *fp, statsADT stats, int tripCols[]){
+int loadTrips(FILE *fp, statsADT stats, int tripCols[], int expectedFieldCount){
     /* Lee línea por línea el archivo .csv de viajes */
     char line[MAXLINE];
     /* Descartar encabezado */
     if (!fgets(line, sizeof(line), fp))
         return ERROR;
     
-    char *fields[TIPS_COL];
+    char *fields[MAX_TRIP_FIELDS];
 
     /* Leer cada línea */
     while (fgets(line, sizeof(line), fp) != NULL) {
@@ -69,7 +69,7 @@ int loadTrips(FILE *fp, statsADT stats, int tripCols[]){
             token = strtok(NULL, ";");
         }
 
-        if(i < tripCols[TRIP_COLS])
+        if(i < expectedFieldCount)
             valid = false;
 
         TripData trip;
@@ -98,7 +98,7 @@ int loadTrips(FILE *fp, statsADT stats, int tripCols[]){
 
         if (valid) {
             // No debería hacer falta hacer esto acá porque ya separamos en main
-            #ifdef NY
+            #ifdef NYC
                 trip.hasTips = atoi(fields[tripCols[TIPS_COL]]);
                 trip.hasTolls = atoi(fields[tripCols[TOLLS_COL]]);
                 trip.hasExtra = atoi(fields[tripCols[EXTRA_CHARGES_COL]]);

@@ -15,7 +15,7 @@
 
 int main(int argc, char *argv[]){
 
-Idx cols[ZONE_COLS];
+Idx cols[MAX_ZONE_FIELDS];
 const char * outside;
 
 #ifdef NYC  //TODO: Cargar los indices correctos según cada csv.
@@ -34,9 +34,12 @@ outside = "OUTSIDE OF CHICAGO";
 
 #endif
 
-int tripCols[TRIP_COLS];
+int tripCols[MAX_TRIP_FIELDS];
+int expectedFieldCount;
 
 #ifdef NYC
+
+expectedFieldCount = 16;
 
 tripCols[PICKUP_DAY_COL] = 0;
 tripCols[PICKUP_MONTH_COL] = 1;
@@ -56,6 +59,8 @@ tripCols[FARE_COL] = 13;
 tripCols[TOTAL_COL] = 14;
 
 #elif CHI
+
+expectedFieldCount = 15;
 
 tripCols[PICKUP_DAY_COL] = 0;
 tripCols[PICKUP_MONTH_COL] = 1;
