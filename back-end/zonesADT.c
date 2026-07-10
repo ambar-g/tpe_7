@@ -68,11 +68,9 @@ int addZone(zonesADT z, int id, const char * name, const char * borough){
     return OK;
 }
 
-static int cmpZoneById(const Zone z1, const Zone z2){
-    return z1.id - z2.id;
+static int cmpZoneById(const Zone * z1, const Zone * z2){
+    return z1->id - z2->id;
 }
-
-
 
 void finalizeZones(zonesADT z){
     z->finalized = TRUE;

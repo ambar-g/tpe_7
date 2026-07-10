@@ -233,18 +233,20 @@ static int addDropOff(puZone * puVec,char * name, int idx)
 
     if (puVec->doDim == puVec->doCap)
     {
+        size_t newCap;
         if (puVec->doCap == 0)  //hay que inicializarlo
         {
-            puVec->doCap = 1; 
+            newCap = INITIAL_CAP; 
         }
         else
         {
-            puVec->doCap *= 2;  //la multiplico por dos
+            newCap = puVec->doCap * 2;  //la multiplico por dos
         }
-        doZone * aux = realloc(puVec->doVec,puVec->doCap*sizeof(doZone));  //recién ahora caigo en lo tonto que es el nombre vec_strings, sorry, lo corrijo después
+        doZone * aux = realloc(puVec->doVec, newCap * sizeof(doZone));  //recién ahora caigo en lo tonto que es el nombre vec_strings, sorry, lo corrijo después
         if (aux == NULL){
             return ERROR; // error por falta de memoria
         }
+        puVec->doCap = newCap;
         puVec->doVec = aux;
     }  //ya ahora si puedo insertar tranquilo
 
@@ -509,7 +511,7 @@ static int addBorough(TQuery3 q3, char * borough, int idx)
         {
             newCap = q3->boroughCap * 2;  //duplica la memoria alocada
         }
-        Borough * aux = realloc(q3->boroughVec,q3->boroughCap * sizeof(Borough));
+        Borough * aux = realloc(q3->boroughVec, newCap * sizeof(Borough));
         if (aux == NULL){
             return ERROR;
         }

@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdbool.h>
 #include <string.h>
 
 #include "csvLoader.h"
@@ -59,7 +58,7 @@ int loadTrips(FILE *fp, statsADT stats, TripIdx tripCols[], int expectedFieldCou
 
     /* Leer cada línea */
     while (fgets(line, sizeof(line), fp) != NULL) {
-        bool valid = true;
+        int valid = TRUE;
         /* Separar campos */
         char *token = strtok(line, ";");
 
@@ -69,9 +68,10 @@ int loadTrips(FILE *fp, statsADT stats, TripIdx tripCols[], int expectedFieldCou
             token = strtok(NULL, ";");
         }
 
-        if(i < expectedFieldCount)
-            valid = false;
-
+        if(i < expectedFieldCount){
+            valid = FALSE;
+        }
+        
         TripData trip;
 
         trip.day = atoi(fields[tripCols[PICKUP_DAY_COL]]);
@@ -108,8 +108,8 @@ int loadTrips(FILE *fp, statsADT stats, TripIdx tripCols[], int expectedFieldCou
                 trip.hasExtra = atoi(fields[tripCols[EXTRA_CHARGES_COL]]);
                 trip.miles = atof(fields[tripCols[DISTANCE_COL]]);
             }
+            addTrip(stats, trip);
         }
-        addTrip(stats, trip);
     }
     return OK;
 }
