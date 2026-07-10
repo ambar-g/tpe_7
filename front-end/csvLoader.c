@@ -99,7 +99,7 @@ int loadTrips(FILE *fp, statsADT stats, int tripCols[]){
         strcpy(trip.payment, fields[tripCols[PAYMENT_COL]]);
 
         if (valid) {
-
+            // No debería hacer falta hacer esto acá porque ya separamos en main
             #ifdef NY
                 trip.hasTips = atoi(fields[tripCols[TIPS_COL]]);
                 trip.hasTolls = atoi(fields[tripCols[TOLLS_COL]]);

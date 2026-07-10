@@ -3,35 +3,12 @@
 #include <string.h>
 #include <ctype.h>
 
+#include "query1.h"
 #include "common.h"
 
+#define INITIAL_CAP    16
+
 //se va a hacer la expansión multiplicando por 2
-typedef struct dropOffInfo{
-
-    char * doName;   //nombre de cada celda
-    size_t trips;  //cantida de viajes para determinada salida y llegada
-
-} doZone;
-
-typedef struct pickUpInfo{
-
-    char * puName;  //nombre de cada elemento
-    doZone* doVec;  //el vector que guarda a vec_strings
-    size_t doDim;
-    size_t doCap;
-
-} puZone;  //esta es una sola celda
-
-
-struct query1{
-
-    puZone* puVec;
-    size_t puDim;
-    size_t puCap;
-
-};
-
-typedef struct query1 * TQuery1;
 
 TQuery1 initQuery1(void)
 {
@@ -43,24 +20,24 @@ TQuery1 initQuery1(void)
     return new;
 } 
 
-static int findPickUp(TQuery1 q1, char * elem, int* idx)  //devuelve el indice donde se encontró o si no lo hizo devuelve -1 y por indice donde debería estar 
+static int findPickUp(TQuery1 q1, char * name, int* idx)  //devuelve el indice donde se encontró o si no lo hizo devuelve -1 y por indice donde debería estar 
 {   //de forma binaria busca a elem en el string
     int left = 0, right = q1->puDim -1;
     while (left <= right)
     {
         int mid = (left+right)/2;
-        int cmp = strcmp(elem,q1->puVec[mid].puName);
+        int cmp = strcmp(name,q1->puVec[mid].puName);
         if (cmp == 0)
         {
             return mid;  //se encontró
         }
         if (cmp < 0)
         {
-            right = mid-1;  //reajusto los límites
+            right = mid - 1;  //reajusto los límites
         }
         else //comp > 0
         {
-            left = mid+1;
+            left = mid + 1;
         }
     }
     //esto es que faló y dbería ir en una posición "intermedia",  indice devuelve donde debería estar
@@ -69,32 +46,34 @@ static int findPickUp(TQuery1 q1, char * elem, int* idx)  //devuelve el indice d
     return -1; 
 } //fijarse si devuelve o no -1, en base a eso llamar a addPickUp
 
-static int addPickUp(TQuery1 q1,char * elem,int idx)
+static int addPickUp(TQuery1 q1, char * name, int idx)
 {
     //en caso de ser nescesario amplia el vector (duplica su tamaño actual)
     // deplaza todos los elementos un nodo a la derecha y inserta al elemento
     if (q1->puDim == q1->puCap) //hay que ampliar, lo duplico
     {
+        size_t newCap;
         if (q1->puCap == 0)
         {
-            q1->puCap = 1;  //le da su primer valor
+            newCap = INITIAL_CAP;  //le da su primer valor
         }
         else
         {
-            q1->puCap* = 2;
+            newCap = q1->puCap * 2;
         }
-        puZone * aux = realloc(q1->puVec,q1->puCap*sizeof(puZone));//ya se actualizo la dim,duplica el tamaño alocado
+        puZone * aux = realloc(q1->puVec, newCap * sizeof(puZone));//ya se actualizo la dim,duplica el tamaño alocado
         if (aux == NULL){
             return ERROR; // error por falta de memoria
         }
+        q1->puCap = newCap;
         q1->puVec = aux;
     }
 
     for (int i = q1->puDim; i > idx; i--)
     {
-        q1->puVec[i] = q1->puVec[i-1];  //mueve todo un lugar a la derecha
+        q1->puVec[i] = q1->puVec[i - 1];  //mueve todo un lugar a la derecha
     }
-    q1->puVec[idx].puName = strdup(elem);  //pone en la posición prescisa
+    q1->puVec[idx].puName = strdup(name);  //pone en la posición prescisa
     q1->puVec[idx].doVec = NULL;
     q1->puVec[idx].doDim = 0;
     q1->puVec[idx].doCap = 0;
@@ -103,14 +82,14 @@ static int addPickUp(TQuery1 q1,char * elem,int idx)
     return OK;
 } 
 
-static int findDropOff(puZone* puVec, char * elem, int* idx) //devuelve 1 si lo encontró (y suma al contador),  -1 si no y por indice donde lo debería encontrar
+static int findDropOff(puZone* puVec, char * name, int* idx) //devuelve 1 si lo encontró (y suma al contador),  -1 si no y por indice donde lo debería encontrar
 {
-    int left = 0, right=puVec->doDim-1;
+    int left = 0, right=puVec->doDim - 1;
 
     while (left <= right)
     {
         int mid = (left + right) / 2;
-        int cmp = strcmp(elem,puVec->doVec[mid].doName);
+        int cmp = strcmp(name,puVec->doVec[mid].doName);
 
         if (cmp == 0)  //se encontró, hay que sumarle al contador
         {
@@ -120,11 +99,11 @@ static int findDropOff(puZone* puVec, char * elem, int* idx) //devuelve 1 si lo 
 
         if (cmp < 0 )  //esta en la primera mitad 
         {
-            right=mid-1;  //ajusto limite superior
+            right = mid - 1;  //ajusto limite superior
         }
         else  //comp > 0
         {
-            left=mid+1;
+            left = mid + 1;
         }
     }
     //significa que no lo encontró.  hay que pasar por argumento donde debería de estar
@@ -132,7 +111,7 @@ static int findDropOff(puZone* puVec, char * elem, int* idx) //devuelve 1 si lo 
     return -1;
 } 
 
-static int addDropOff(puZone* puVec,char * elem,size_t idx)
+static int addDropOff(puZone* puVec,char * name,size_t idx)
 {   //funcionalmente indéntica al de la inserción principal
 
     if (puVec->doDim == puVec->doCap)
@@ -143,7 +122,7 @@ static int addDropOff(puZone* puVec,char * elem,size_t idx)
         }
         else
         {
-            puVec->doCap* = 2;  //la multiplico por dos
+            puVec->doCap *= 2;  //la multiplico por dos
         }
         doZone * aux = realloc(puVec->doVec,puVec->doCap*sizeof(doZone));  //recién ahora caigo en lo tonto que es el nombre vec_strings, sorry, lo corrijo después
         if (aux == NULL){
@@ -159,7 +138,7 @@ static int addDropOff(puZone* puVec,char * elem,size_t idx)
     }  //ya ahora se copio la información, falta insertar al nuevo elemento
 
     //falta copiar la info nomás
-    puVec->doVec[idx].doName = strdup(elem);
+    puVec->doVec[idx].doName = strdup(name);
     puVec->doVec[idx].trips = 1;  //es el primer viaje
     puVec->doDim++;
 
@@ -194,9 +173,9 @@ void freeQuery1(TQuery1 q1)
         return;
     }
 
-    for(size_t i=0; i< q1->puDim;i++)
+    for(size_t i = 0; i < q1->puDim; i++)
     {
-        for (size_t j=0;j < q1->puVec[i].doDim;j++)
+        for (size_t j = 0; j < q1->puVec[i].doDim; j++)
         {
             free(q1->puVec[i].doVec[j].doName);  //libera todos los nombres
 
@@ -210,8 +189,6 @@ void freeQuery1(TQuery1 q1)
     free(q1);
 }
 
-
-
 //ahora solo falta nomas una función que gaurde en el almacenamiento todos los datos,  es practicente identica a la de visualización
 int writeQuery1(TQuery1 q1, char * fileName)
 {
@@ -223,11 +200,11 @@ int writeQuery1(TQuery1 q1, char * fileName)
 
     fputs("pickUpZone;dropOffZone;totalTrips\n",file); //el nombre de las columnas
 
-    for (size_t i=0; i< q1->puDim;i++)
+    for (size_t i = 0; i < q1->puDim; i++)
     {
-        for (size_t j=0; j <q1->puVec[i].doDim;j++)
+        for (size_t j = 0; j < q1->puVec[i].doDim; j++)
         {
-            fprintf(file,"%s;%s;%zu\n",q1->puVec[i].puName,q1->puVec[i].doVec[j].doName,q1->puVec[i].doVec[j].trips);
+            fprintf(file, "%s;%s;%zu\n", q1->puVec[i].puName, q1->puVec[i].doVec[j].doName, q1->puVec[i].doVec[j].trips);
         }
     }
     fclose(file);

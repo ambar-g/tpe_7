@@ -1,40 +1,42 @@
 #ifndef QUERY1
 #define QUERY1  
 
-typedef struct vec_strings
-{
-    char* nombre;   //nombre de cada celda
-    size_t contador;  //cantida de viajes para determinada salida y llegada
-}vec_strings;
+typedef struct dropOffInfo{
 
-typedef struct nodo_vec_strings
-{
-    char* nombre;  //nombre de cada elemento
-    vec_strings* sub_estructura;  //el vector que guarda a vec_strings
-    size_t cant_elem_secundaria;
-    size_t dim_secundaria;
+    char * doName;   //nombre de cada celda
+    size_t trips;  //cantida de viajes para determinada salida y llegada
 
-}nodo_vec_strings;  //esta es una sola celda
+} doZone;
 
-typedef struct super_vec_strings
-{
-    nodo_vec_strings* vec_principal;
-    size_t cant_elem_principal;
-    size_t dim_elem_principal;
+typedef struct pickUpInfo{
 
-}super_vec_strings;
+    char * puName;  //nombre de cada elemento
+    doZone* doVec;  //el vector que guarda a vec_strings
+    size_t doDim;
+    size_t doCap;
+
+} puZone;  //esta es una sola celda
+
+struct query1{
+
+    puZone* puVec;
+    size_t puDim;
+    size_t puCap;
+
+};
+
+typedef struct query1 * TQuery1;
 
 //crea la estructura en la cual se guardara la estructura generada por el query1
-super_vec_strings* crear_super_vec_strings(void);
+TQuery1 initQuery1(void);
 
 //agreaga los elementos a la estructura
-void añadir_par(super_vec_strings* super, char* salida,char* llegada);  
-
+void doQuery1(TQuery1 q1, char * pickUpZone, char * dropOffZone);
 
 //Almacena los datos en una archivo cuyo nombre se pasa por argumento
-void guardar_datos(super_vec_strings* super,char* nom_archivo);
+int writeQuery1(TQuery1 q1, char * fileName);
 
 //libera la memoria ocupada por la estructura
-void liberar_super(super_vec_strings* super);
+void freeQuery1(TQuery1 q1);
 
-#endif 
+#endif
