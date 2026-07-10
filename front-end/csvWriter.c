@@ -46,7 +46,7 @@ int writeQuery2(statsADT stats, char * fileName)  //de vuelta, es casi un calco 
     {
         Query2Row row; 
         getQuery2Row(stats, i, &row);
-        fprintf(file, "%s;%s;%02d/%02d/%04d %02d:%02d:%02d;%.2f\n", row.pickUpZone, row.dropOffZone, row.day, row.month, row.year, row.hour, row.minute, row.second, floor(row.miles * 100) / 100);
+        fprintf(file, "%s;%s;%02d/%02d/%04d %02d:%02d:%02d;%.2f\n", row.pickUpZone, row.dropOffZone, row.day, row.month, row.year, row.hour, row.minute, row.second, row.miles);
     }
 
     fclose(file);

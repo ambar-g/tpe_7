@@ -47,7 +47,7 @@ size_t getDropOffCount(statsADT stats, int pickUpPos);
 typedef struct {
     char * pickUpZone;
     char * dropOffZone;
-    size_t totalTrips
+    size_t totalTrips;
 } Query1Row;
 
 int getQuery1Row(statsADT stats, int pickUpPos, int dropOffPos, Query1Row * row);

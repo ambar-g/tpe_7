@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
 #include <math.h>
 
 #include "statsADT.h"
@@ -672,7 +673,7 @@ int getQuery2Row(statsADT stats, int longestTripPos, Query2Row * row){
     row->hour = stats->q2->longTripVec[longestTripPos].data.hour;
     row->minute = stats->q2->longTripVec[longestTripPos].data.minute;
     row->second = stats->q2->longTripVec[longestTripPos].data.second;
-    row->miles = stats->q2->longTripVec[longestTripPos].maxMiles;
+    row->miles = floor(stats->q2->longTripVec[longestTripPos].maxMiles * 100) / 100;
     return OK;
 }
 
@@ -680,7 +681,7 @@ size_t getBoroughCount(statsADT stats){
     return stats->q3->boroughDim;
 }
 
-static avgTruncated(double sum, size_t qty){
+static double avgTruncated(double sum, size_t qty){
     return floor(100 * sum / qty) / 100;
 }
 

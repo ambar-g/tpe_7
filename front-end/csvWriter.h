@@ -8,8 +8,10 @@
 
 /* Escritura de los resultados */
 
-void writeQuery1(...);
-void writeQuery2(...);
-void writeQuery3(...);
+int writeQuery1(statsADT stats, char * fileName);
+
+int writeQuery2(statsADT stats, char * fileName);
+
+int writeQuery3(statsADT stats, char * fileName);
 
 #endif

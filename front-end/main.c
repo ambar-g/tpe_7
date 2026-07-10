@@ -5,9 +5,7 @@
 #include "zonesADT.h"
 #include "statsADT.h"
 #include "csvLoader.h"
-#include "query1.h"
-#include "query2.h"
-#include "query3.h"
+#include "csvWriter.h"
 
 #define EXPECTED_ARGS   3
 
@@ -117,9 +115,9 @@ tripCols[TOTAL_COL] = 15;
    
     /* Creación de archivos csv */
 
-    writeQuery1(getQuery1Data(stats), "query1.csv");
-    writeQuery2(getQuery2Data(stats), "query2.csv");
-    writeQuery3(getQuery3Data(stats), "query3.csv");
+    writeQuery1(stats, "query1.csv");
+    writeQuery2(stats, "query2.csv");
+    writeQuery3(stats, "query3.csv");
 
     /* Liberación */
 
