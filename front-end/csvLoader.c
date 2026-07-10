@@ -10,6 +10,7 @@
 #include "common.h"
 
 #define NONE -1
+#define FEET_TO_MILES 5280.0
 
 #define MAXLINE 1024
 #define MAX_FIELDS 3
