@@ -3,11 +3,8 @@
 #include <string.h>
 #include <ctype.h>
 #include <math.h>
-<<<<<<< HEAD
 
 #include "common.h"
-=======
->>>>>>> refs/remotes/origin/main
 
 typedef struct par_viajes_monto
 {
