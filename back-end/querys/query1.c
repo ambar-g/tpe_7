@@ -7,6 +7,30 @@
 #include "common.h"
 #include "queryCommon.h"
 
+typedef struct dropOffInfo{
+
+    char * doName;   //nombre de cada celda
+    size_t trips;  //cantida de viajes para determinada salida y llegada
+
+} doZone;
+
+typedef struct pickUpInfo{
+
+    char * puName;  //nombre de cada elemento
+    doZone* doVec;  //el vector que guarda a vec_strings
+    size_t doDim;
+    size_t doCap;
+
+} puZone;  //esta es una sola celda
+
+struct query1{
+
+    puZone* puVec;
+    size_t puDim;
+    size_t puCap;
+
+};
+
 //se va a hacer la expansión multiplicando por 2
 
 TQuery1 initQuery1(void)
@@ -195,28 +219,4 @@ void freeQuery1(TQuery1 q1)
     free(q1->puVec);
     free(q1);
 }
-
-//ahora solo falta nomas una función que gaurde en el almacenamiento todos los datos,  es practicente identica a la de visualización
-int writeQuery1(TQuery1 q1, char * fileName)
-{
-    FILE* file=fopen(fileName,"w");
-    if (file == NULL)
-    {
-        return ERROR; // error al escribir el file
-    }
-
-    fputs("pickUpZone;dropOffZone;totalTrips\n",file); //el nombre de las columnas
-
-    for (size_t i = 0; i < q1->puDim; i++)
-    {
-        for (size_t j = 0; j < q1->puVec[i].doDim; j++)
-        {
-            fprintf(file, "%s;%s;%zu\n", q1->puVec[i].puName, q1->puVec[i].doVec[j].doName, q1->puVec[i].doVec[j].trips);
-        }
-    }
-    fclose(file);
-    return OK;
-}
-
-//unicas 4 funciones de acceso por fuera:  Inicializar, añadir, guardar en csv y liberar
 

@@ -3,35 +3,6 @@
 
 #define CANT_HOURS  24
 
-typedef struct trips
-{
-    double totalSum;
-    size_t totalTrips;
-
-} AverageData;
-
-typedef struct hour
-{
-    AverageData tips;
-    AverageData tolls;
-    AverageData extra;
-
-} HourStats;
-
-typedef struct boroughInfo
-{
-    char * boroughName;  //el nombre del barrio 
-    HourStats hours[CANT_HOURS];  //la poscicion ya te dice la hora
-
-} Borough;
-
-struct query3
-{
-    Borough* boroughVec;  //vector de pares barrio / vec_horarios
-    size_t boroughDim;
-    size_t boroughCap;
-};
-
 typedef struct query3 * TQuery3;
 
 //crea la estructura del query 3

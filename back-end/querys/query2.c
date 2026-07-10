@@ -8,6 +8,33 @@
 #include "common.h"
 #include "queryCommon.h"
 
+struct tripInfo
+{
+    char * dropOffZone;
+    int day;
+    int month;
+    int year;
+    int hour;
+    int minute;
+    int second;  // DD/MM/YYYY HH:MM:SS)
+};
+
+typedef struct longTripInfo
+{
+    char* pickUpZone;  //por donde se ordena
+    struct tripInfo data;  //todo lo que no se va a comparar
+    float maxMiles;
+} longTrip; //se tiene que buscar por "salida"
+
+
+struct query2{
+
+    longTrip * longTripVec;   //vector dinámico de los struct viaje_largo
+    size_t longTripDim;
+    size_t longTripCap;
+
+};
+
 TQuery2 initQuery2(void)
 {   
     TQuery2 new = calloc(1, sizeof(struct query2));
@@ -139,25 +166,6 @@ void doQuery2(TQuery2 q2, char * name, struct tripInfo * data, float miles)  //b
     } 
 }
 
-int writeQuery2(TQuery2 q2, char * fileName)  //de vuelta, es casi un calco de la de la de visualiza
-{
-    FILE* file = fopen(fileName,"w");
-    if (file == NULL)
-    {
-        return ERROR;
-    }
-    fputs("pickUpZone;dropOffZone;longestTripDate;longestTripMiles\n",file);  //los encabezados
-    for (int i = 0; i < q2->longTripDim; i++)
-    {
-        longTrip* temp = &(q2->longTripVec[i]);
-        fprintf(file, "%s;%s;%02d/%02d/%04d %02d:%02d:%02d;%.2f\n", temp->pickUpZone, temp->data.dropOffZone, temp->data.day, temp->data.month, temp->data.year, temp->data.hour, temp->data.minute, temp->data.second, floor(temp->maxMiles * 100) / 100);
-    }
-
-    fclose(file);
-
-    return OK;
-}
-
 void freeQuery1(TQuery2 q2)
 {
     if (q2 == NULL) return;
@@ -172,5 +180,3 @@ void freeQuery1(TQuery2 q2)
     free(q2->longTripVec);
     free(q2);
 }
-
-//unicas 4 funciones de acceso por fuera:  Inicializar, añadir, guardar en csv y liberar

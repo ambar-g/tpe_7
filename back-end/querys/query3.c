@@ -8,6 +8,35 @@
 #include "common.h"
 #include "queryCommon.h"
 
+typedef struct trips
+{
+    double totalSum;
+    size_t totalTrips;
+
+} AverageData;
+
+typedef struct hour
+{
+    AverageData tips;
+    AverageData tolls;
+    AverageData extra;
+
+} HourStats;
+
+typedef struct boroughInfo
+{
+    char * boroughName;  //el nombre del barrio 
+    HourStats hours[CANT_HOURS];  //la poscicion ya te dice la hora
+
+} Borough;
+
+struct query3
+{
+    Borough* boroughVec;  //vector de pares barrio / vec_horarios
+    size_t boroughDim;
+    size_t boroughCap;
+};
+
 TQuery3 initQuery3(void)
 {   //iniciliza la estructura
     TQuery3 new = calloc(1, sizeof(struct query3));
@@ -127,36 +156,3 @@ void freeQuery3(TQuery3 q3)
     free(q3);
     return;
 }
-
-int writeQuery3(TQuery3 q3, char * fileName)
-{
-    FILE* file = fopen(fileName,"w");
-    if (file == NULL)
-    {
-        return ERROR;
-    }
-    fputs("pickUpBorough;pickUpHour;avgTotalWithTips;avgTotalWithTolls;avgTotalWithExtraCharges\n",file);  //el encabezado
-
-    for (size_t i = 0; i < q3->boroughDim; i++)  //copiado del visualizador
-    {   //para iterar por la principal,  
-
-        for (size_t j=0; j < CANT_HOURS; j++)  //una por cada hora
-        {
-            HourStats* temp = &( q3->boroughVec[i].hours[j]);  //la dirección de memoria de la celda actual a inspeccionar
-            if (temp->tips.totalTrips != 0 || temp->tolls.totalTrips != 0 || temp->extra.totalTrips != 0)   //no está vacío así que hay que escribir aunque sea un campo
-            {  //me rompia la cabeza con como hacerlo limpio (dado que uno es %d y el otro %s) pero me acordé que printf (y fprintf) solo graban 
-               //el final de linea cuando yo lo digo asó que puedo correr tres condicionales y recién al final poner el salto de linea
-               fprintf(file, "%s;%d;", q3->boroughVec[i].boroughName, j);
-               (temp->tips.totalTrips) ? (fprintf(file, "%.2f;", floor(100 * temp->tips.totalSum / temp->tips.totalTrips) / 100)) : (fprintf(file, "N/A;"));  //hay propina
-               (temp->tolls.totalTrips) ? (fprintf(file, "%.2f;", floor(100 * temp->tolls.totalSum / temp->tolls.totalTrips) / 100)) : (fprintf(file, "N/A;"));  //hay aduana 
-               (temp->extra.totalTrips) ? (fprintf(file, "%.2f\n", floor(100 * temp->extra.totalSum / temp->extra.totalTrips) / 100)) : (fprintf(file, "N/A\n"));  //hay extra y el espacio final
-            }
-            //else, hay que saltear la linea
-        }
-    }
-    fclose(file);
-    return OK;
-}
-
-
-//unicas 4 funciones de acceso por fuera:  Inicializar, añadir, guardar en csv y liberar
