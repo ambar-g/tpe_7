@@ -68,12 +68,17 @@ tripCols[DURATION_COL] = 5;
 tripCols[DISTANCE_COL] = 6;
 tripCols[PU_LOCATION_COL] = 7;
 tripCols[DO_LOCATION_COL] = 8;
-tripCols[PAYMENT_COL] = 9;
+tripCols[FARE_COL] = 9;
 tripCols[TIPS_COL] = 10;
 tripCols[TOLLS_COL] = 11;
 tripCols[EXTRA_CHARGES_COL] = 12;
-tripCols[FARE_COL] = 13;
-tripCols[TOTAL_COL] = 14;
+tripCols[TOTAL_COL] = 13;
+tripCols[PAYMENT_COL] = 14;
+
+
+
+
+
 
 #endif
 
