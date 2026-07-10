@@ -72,6 +72,7 @@ int loadTrips(FILE *fp, statsADT stats, TripIdx tripCols[], int expectedFieldCou
             valid = FALSE;
         }
         
+        if (valid) {
         TripData trip;
 
         trip.day = atoi(fields[tripCols[PICKUP_DAY_COL]]);
@@ -96,7 +97,7 @@ int loadTrips(FILE *fp, statsADT stats, TripIdx tripCols[], int expectedFieldCou
         
         strcpy(trip.payment, fields[tripCols[PAYMENT_COL]]);
 
-        if (valid) {
+        
             if(chiFlag){
                 trip.hasTips = (fields[tripCols[TIPS_COL]][0] == 'Y');
                 trip.hasTolls = (fields[tripCols[TOLLS_COL]][0] == 'Y');
