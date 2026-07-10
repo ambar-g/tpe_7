@@ -1,5 +1,5 @@
-#ifndef QUERY2
-#define QUERY2  
+#ifndef QUERY3
+#define QUERY3  
 
 
 typedef struct par_viajes_monto
