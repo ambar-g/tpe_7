@@ -75,11 +75,18 @@ Query2Row * getQuery2Row(statsADT stats, int longestTripPos);
 size_t getBoroughCount(statsADT stats);
 
 typedef struct{
+
+    int hasData;
+    double average;
+
+} AverageResult;
+
+typedef struct{
     char * pickUpBorough;
     int hour;
-    double avgWithTips;
-    double avgWithTolls;
-    double avgWithExtra;
+    AverageResult tips;
+    AverageResult tolls;
+    AverageResult extra;
 
 } Query3Row;
 

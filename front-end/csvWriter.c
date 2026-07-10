@@ -65,16 +65,16 @@ int writeQuery3(statsADT stats, char * fileName)
     for (size_t i = 0; i < boroughCount; i++)  //copiado del visualizador
     {   //para iterar por la principal,  
 
-        for (size_t j=0; j < CANT_HOURS; j++)  //una por cada hora
+        for (size_t j = 0; j < CANT_HOURS; j++)  //una por cada hora
         {
-            Query3Row * row = getQuery3Row;  //la dirección de memoria de la celda actual a inspeccionar
-            if (temp->tips.totalTrips != 0 || temp->tolls.totalTrips != 0 || temp->extra.totalTrips != 0)   //no está vacío así que hay que escribir aunque sea un campo
+            Query3Row * row = getQuery3Row(stats, i);  //la dirección de memoria de la celda actual a inspeccionar
+            if (row->tips.hasData != 0 || row->tolls.hasData != 0 || row->extra.hasData != 0)   //no está vacío así que hay que escribir aunque sea un campo
             {  //me rompia la cabeza con como hacerlo limpio (dado que uno es %d y el otro %s) pero me acordé que printf (y fprintf) solo graban 
                //el final de linea cuando yo lo digo asó que puedo correr tres condicionales y recién al final poner el salto de linea
-               fprintf(file, "%s;%d;", q3->boroughVec[i].boroughName, j);
-               (temp->tips.totalTrips) ? (fprintf(file, "%.2f;", floor(100 * temp->tips.totalSum / temp->tips.totalTrips) / 100)) : (fprintf(file, "N/A;"));  //hay propina
-               (temp->tolls.totalTrips) ? (fprintf(file, "%.2f;", floor(100 * temp->tolls.totalSum / temp->tolls.totalTrips) / 100)) : (fprintf(file, "N/A;"));  //hay aduana 
-               (temp->extra.totalTrips) ? (fprintf(file, "%.2f\n", floor(100 * temp->extra.totalSum / temp->extra.totalTrips) / 100)) : (fprintf(file, "N/A\n"));  //hay extra y el espacio final
+               fprintf(file, "%s;%d;", row->pickUpBorough, j);
+               (row->tips.hasData) ? (fprintf(file, "%.2f;", row->tips.average)) : (fprintf(file, "N/A;"));  //hay propina
+               (row->tolls.hasData) ? (fprintf(file, "%.2f;", row->tolls.average)) : (fprintf(file, "N/A;"));  //hay aduana 
+               (row->extra.hasData) ? (fprintf(file, "%.2f\n", row->extra.average)) : (fprintf(file, "N/A\n"));  //hay extra y el espacio final
             }
             //else, hay que saltear la linea
         }

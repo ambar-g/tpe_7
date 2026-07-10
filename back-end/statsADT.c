@@ -656,5 +656,15 @@ Query2Row getQuery2Row(statsADT stats, int longestTripPos);
 
 size_t getBoroughCount(statsADT stats);
 
-Query3Row getQuery3Row(statsADT stats, int boroughPos);
+Query3Row getQuery3Row(statsADT stats, int boroughPos){
+
+    // CALCULO DEL PROMEDIO
+    // fprintf(file, "%s;%d;", row->pickUpBorough, j);
+    //            (row->tips.totalTrips) ? (fprintf(file, "%.2f;", floor(100 * row->tips.totalSum / row->tips.totalTrips) / 100)) : (fprintf(file, "N/A;"));  //hay propina
+    //            (row->tolls.totalTrips) ? (fprintf(file, "%.2f;", floor(100 * row->tolls.totalSum / row->tolls.totalTrips) / 100)) : (fprintf(file, "N/A;"));  //hay aduana 
+    //            (row->extra.totalTrips) ? (fprintf(file, "%.2f\n", floor(100 * row->extra.totalSum / row->extra.totalTrips) / 100)) : (fprintf(file, "N/A\n"));  //hay extra y el espacio final
+    //         }
+
+
+}
 
