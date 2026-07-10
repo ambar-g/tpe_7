@@ -5,43 +5,43 @@
 #include "zonesADT.h"
 #include "common.h"
 
+/* Estructura de las queries */
+
 #include "query1.h"
 #include "query2.h"
 #include "query3.h"
-// Inserte las estructruras para las queries aquí
 
 struct statsCDT{
     
     zonesADT zones;
 
-    super_vec_strings* q1;  //la estructura del query 1
-    vec_max_dist* q2;  //la estructura del query 2
-    vec_barrios* q3;  //la estructura del query 3
+    TQuery1 q1;  //la estructura del query 1
+    TQuery2 q2;  //la estructura del query 2
+    TQuery3 q3;  //la estructura del query 3
 
 };
 
 statsADT newStats(zonesADT zones)
 {
-    statsADT temp=malloc(sizeof(struct statsCDT));
-    if (temp==NULL)
+    statsADT new = malloc(sizeof(struct statsCDT));
+    if (new == NULL)
     {
         return NULL;
     }
-    temp->q1=crear_super_vec_strings(); //inicializa un puntero a las tres estructuras que van a ir en paralelo
-    temp->q2=crear_vec_max_dist();
-    temp->q3=crear_vec_barrios();
-    temp->zones=zones;
-    return temp;
+    new->q1=initQuery1(); //inicializa las tres queries que van a ir en paralelo
+    new->q2=initQuery2();
+    new->q3=initQuery3();
+    new->zones = zones;
+    return new;
 }
 
 void freeStats(statsADT stats)
 {
-    liberar_super(stats->q1);  //el puntero a la estructura del query 1
-    liberar_vec_max_dist(stats->q2);  //el puntero a la estructura del query 2
-    liberar_vec_barrios(stats->q3);  //libera la estructura del query 3
+    freeQuery1(stats->q1);
+    freeQuery2(stats->q2);
+    freeQuery3(stats->q3);
     free(stats);  //que se libere a si mismo
 }
-
 
 int addTrip(statsADT stats, TripData trip)
 {
@@ -51,40 +51,27 @@ int addTrip(statsADT stats, TripData trip)
     int pick = getZoneData(stats->zones, trip.pickup, &pickupPoint);
     int drop = getZoneData(stats->zones, trip.dropoff, &dropOffPoint);
 
-    if (!pick || !drop)
+    if (!pick || !drop){ // Si alguna de las zonas no existe, error
         return ERROR;
+    }
+    /* Llamamos a la query 1 */
+    doQuery1(stats->q1, pickupPoint.name, dropOffPoint.name);
 
+    struct tripInfo temp;
 
-    añadir_par(stats->q1,
-               pickupPoint.name,
-               dropOffPoint.name);
+    temp.dropOffZone = dropOffPoint.name;
+    temp.day = trip.day;
+    temp.month = trip.month;
+    temp.year = trip.year;
+    temp.hour = trip.hour;
+    temp.minute = trip.minute;
+    temp.second = trip.second;
 
-
-    info temp;
-
-    temp.llegada = dropOffPoint.name;
-    temp.dia = trip.day;
-    temp.mes = trip.month;
-    temp.año = trip.year;
-    temp.hora = trip.hour;
-    temp.minuto = trip.minute;
-    temp.segundo = trip.second;
-
-
-    if (pickupPoint.insideCity)
+    /* Llamamos a la query 2 y a la query 3 */
+    if (pickupPoint.insideCity) // Solo si están dentro de la ciudad
     {
-        registrar_dist(stats->q2,
-                       pickupPoint.name,
-                       &temp,
-                       trip.miles);
-
-        registrar_viaje(stats->q3,
-                        pickupPoint.borough,
-                        trip.hour,
-                        trip.hasTips,
-                        trip.hasTolls,
-                        trip.hasExtra,
-                        trip.total);
+        doQuery2(stats->q2, pickupPoint.name, &temp, trip.miles);
+        doQuery3(stats->q3, pickupPoint.borough, trip.hour, trip.hasTips, trip.hasTolls, trip.hasExtra, trip.total);
     }
 
     return OK;
