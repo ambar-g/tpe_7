@@ -6,9 +6,9 @@
 #define DIGITS 20
 #define HOUR_LENGTH 3
 
-int exportQuery1(Query1Row *q1, char *fileName)
+int exportQuery1(statsADT stats, char *fileName)
 {
-    if (q1 == NULL || fileName == NULL)
+    if (stats == NULL || fileName == NULL)
         return ERROR;
 
     htmlTable table = newTable(
@@ -24,22 +24,25 @@ int exportQuery1(Query1Row *q1, char *fileName)
 
     char tripsStr[DIGITS];
 
-    size_t pickUpCount = getPickUpCount(q1);
+    size_t pickUpCount = getPickUpCount(stats);
 
     for (size_t i = 0; i < pickUpCount; i++)
     {
-        size_t dropOffCount = getDropOffCount(q1, i);
+        size_t dropOffCount = getDropOffCount(stats, i);
 
         for (size_t j = 0; j < dropOffCount; j++)
         {
-            Query1Row row = getQuery1Row(q1, i, j);
+            Query1Row *row = getQuery1Row(stats, i, j);
 
-            sprintf(tripsStr, "%zu", row.totalTrips);
+            if (row == NULL)
+                continue;
+
+            sprintf(tripsStr, "%zu", row->totalTrips);
 
             addHTMLRow(
                 table,
-                row.pickUpZone,
-                row.dropOffZone,
+                row->pickUpZone,
+                row->dropOffZone,
                 tripsStr
             );
         }
