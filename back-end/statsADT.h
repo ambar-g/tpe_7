@@ -39,33 +39,40 @@ typedef struct{
 /* Agrega un viaje al sistema para ser analizado por las distintas queries */
 int addTrip(statsADT stats, TripData trip);
 
-size_t getPickUpCount(TQuery1 q1);
-
-size_t getDropOffCount(TQuery1 q1, char * pickUp);
-
 /*-----*/
+size_t getPickUpCount(statsADT stats);
+
+size_t getDropOffCount(statsADT stats, int pickUpPos);
+
 typedef struct {
     char * pickUpZone;
     char * dropOffZone;
     size_t totalTrips
 } Query1Row;
 
-Query1Row getQuery1Row(TQuery1 q1, int pickUpPos, int dropOffPos);
+Query1Row * getQuery1Row(statsADT stats, int pickUpPos, int dropOffPos);
 
 /*-----*/
-size_t getLongestTripsCount(TQuery2 q2);
+size_t getLongestTripsCount(statsADT stats);
 
 typedef struct{
     char * pickUpZone;
     char * dropOffZone;
-    char * date;
+    
+    int year;
+    int month;
+    int day;
+    int hour;
+    int minute;
+    int second;
+
     double miles;
 } Query2Row;
 
-Query2Row getQuery2Row(TQuery2 q2, int longestTripPos);
+Query2Row * getQuery2Row(statsADT stats, int longestTripPos);
 
 /*-----*/
-size_t getBoroughCount(TQuery3 q3);
+size_t getBoroughCount(statsADT stats);
 
 typedef struct{
     char * pickUpBorough;
@@ -76,6 +83,6 @@ typedef struct{
 
 } Query3Row;
 
-Query3Row getQuery3Row(TQuery3 q3, int boroughPos);
+Query3Row * getQuery3Row(statsADT stats, int boroughPos);
 
 #endif

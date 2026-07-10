@@ -631,4 +631,30 @@ int addTrip(statsADT stats, TripData trip)
     return OK;
 }
 
+size_t getPickUpCount(statsADT stats){
+    return stats->q1->puDim;
+}
+
+size_t getDropOffCount(statsADT stats, int pickUpPos){
+    return stats->q1->puVec[pickUpPos].doCap;
+}
+
+Query1Row * getQuery1Row(statsADT stats, int pickUpPos, int dropOffPos){
+    if(pickUpPos >= stats->q1->puDim || dropOffPos >= stats->q1->puVec[pickUpPos].doDim){
+        return NULL;
+    }
+    Query1Row * row;
+    row->pickUpZone = stats->q1->puVec[pickUpPos].puName;
+    row->dropOffZone = stats->q1->puVec[pickUpPos].doVec[dropOffPos].doName;
+    row->totalTrips = stats->q1->puVec[pickUpPos].doVec[dropOffPos].trips;
+    return row;
+}
+
+size_t getLongestTripsCount(statsADT stats);
+
+Query2Row getQuery2Row(statsADT stats, int longestTripPos);
+
+size_t getBoroughCount(statsADT stats);
+
+Query3Row getQuery3Row(statsADT stats, int boroughPos);
 
