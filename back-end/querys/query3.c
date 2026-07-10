@@ -8,6 +8,37 @@
 #include "common.h"
 #include "queryCommon.h"
 
+#define CANT_HOURS  24
+
+typedef struct trips
+{
+    double totalSum;
+    size_t totalTrips;
+
+} AverageData;
+
+typedef struct hour
+{
+    AverageData tips;
+    AverageData tolls;
+    AverageData extra;
+
+} HourStats;
+
+typedef struct boroughInfo
+{
+    char * boroughName;  //el nombre del barrio 
+    HourStats hours[CANT_HOURS];  //la poscicion ya te dice la hora
+
+} Borough;
+
+struct query3
+{
+    Borough* boroughVec;  //vector de pares barrio / vec_horarios
+    size_t boroughDim;
+    size_t boroughCap;
+};
+
 TQuery3 initQuery3(void)
 {   //iniciliza la estructura
     TQuery3 new = calloc(1, sizeof(struct query3));
@@ -56,8 +87,7 @@ static int addBorough(TQuery3 q3, char * borough, int idx)
         size_t newCap;
         if (q3->boroughCap == 0)
         {
-            newCap = INITIAL_CAP;
-        }
+            newCap = INITIAL_CAP; }
         else
         {
             newCap = q3->boroughCap * 2;  //duplica la memoria alocada
@@ -157,6 +187,7 @@ int writeQuery3(TQuery3 q3, char * fileName)
     fclose(file);
     return OK;
 }
+       
 
 
 //unicas 4 funciones de acceso por fuera:  Inicializar, añadir, guardar en csv y liberar

@@ -8,6 +8,33 @@
 #include "common.h"
 #include "queryCommon.h"
 
+struct tripInfo
+{
+    char * dropOffZone;
+    int day;
+    int month;
+    int year;
+    int hour;
+    int minute;
+    int second;  // DD/MM/YYYY HH:MM:SS)
+};
+
+typedef struct longTripInfo
+{
+    char* pickUpZone;  //por donde se ordena
+    struct tripInfo data;  //todo lo que no se va a comparar
+    float maxMiles;
+} longTrip; //se tiene que buscar por "salida"
+
+
+struct query2{
+
+    longTrip * longTripVec;   //vector dinámico de los struct viaje_largo
+    size_t longTripDim;
+    size_t longTripCap;
+
+};
+
 TQuery2 initQuery2(void)
 {   
     TQuery2 new = calloc(1, sizeof(struct query2));

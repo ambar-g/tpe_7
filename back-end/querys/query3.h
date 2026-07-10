@@ -1,37 +1,6 @@
 #ifndef __query3_h__
 #define __query3_h__  
 
-#define CANT_HOURS  24
-
-typedef struct trips
-{
-    double totalSum;
-    size_t totalTrips;
-
-} AverageData;
-
-typedef struct hour
-{
-    AverageData tips;
-    AverageData tolls;
-    AverageData extra;
-
-} HourStats;
-
-typedef struct boroughInfo
-{
-    char * boroughName;  //el nombre del barrio 
-    HourStats hours[CANT_HOURS];  //la poscicion ya te dice la hora
-
-} Borough;
-
-struct query3
-{
-    Borough* boroughVec;  //vector de pares barrio / vec_horarios
-    size_t boroughDim;
-    size_t boroughCap;
-};
-
 typedef struct query3 * TQuery3;
 
 //crea la estructura del query 3
@@ -46,5 +15,18 @@ int writeQuery3(TQuery3 q3, char * fileName);
 
 //libera la estructura del query 3
 void freeQuery3(TQuery3 q3);
+
+size_t getBoroughCount(TQuery3 q3);
+
+typedef struct{
+    char * pickUpBorough;
+    int hour;
+    double avgWithTips;
+    double avgWithTolls;
+    double avgWithExtra;
+
+} Query3Row;
+
+Query3Row getQuery3Row(TQuery3 q3, int boroughPos);
 
 #endif

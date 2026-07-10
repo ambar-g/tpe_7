@@ -7,6 +7,30 @@
 #include "common.h"
 #include "queryCommon.h"
 
+typedef struct dropOffInfo{
+
+    char * doName;   //nombre de cada celda
+    size_t trips;  //cantida de viajes para determinada salida y llegada
+
+} doZone;
+
+typedef struct pickUpInfo{
+
+    char * puName;  //nombre de cada elemento
+    doZone* doVec;  //el vector que guarda a vec_strings
+    size_t doDim;
+    size_t doCap;
+
+} puZone;  //esta es una sola celda
+
+struct query1{
+
+    puZone* puVec;
+    size_t puDim;
+    size_t puCap;
+
+};
+
 //se va a hacer la expansión multiplicando por 2
 
 TQuery1 initQuery1(void)

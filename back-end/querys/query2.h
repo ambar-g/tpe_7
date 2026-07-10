@@ -1,33 +1,6 @@
 #ifndef __query2_h__
 #define __query2_h__  
 
-struct tripInfo
-{
-    char * dropOffZone;
-    int day;
-    int month;
-    int year;
-    int hour;
-    int minute;
-    int second;  // DD/MM/YYYY HH:MM:SS)
-};
-
-typedef struct longTripInfo
-{
-    char* pickUpZone;  //por donde se ordena
-    struct tripInfo data;  //todo lo que no se va a comparar
-    float maxMiles;
-} longTrip; //se tiene que buscar por "salida"
-
-
-struct query2{
-
-    longTrip * longTripVec;   //vector dinámico de los struct viaje_largo
-    size_t longTripDim;
-    size_t longTripCap;
-
-};
-
 typedef struct query2 * TQuery2;
 
 //crea la estructura del query 2
@@ -41,5 +14,16 @@ int writeQuery2(TQuery2 q2, char * fileName);
 
 //libera la estructura y la memoria asociada
 void freeQuery2(TQuery2 q2);
+
+size_t getLongestTripsCount(TQuery2 q2);
+
+typedef struct{
+    char * pickUpZone;
+    char * dropOffZone;
+    char * date;
+    double miles;
+} Query2Row;
+
+Query2Row getQuery2Row(TQuery2 q2, int longestTripPos);
 
 #endif
