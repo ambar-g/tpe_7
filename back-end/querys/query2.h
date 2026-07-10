@@ -1,5 +1,5 @@
-#ifndef QUERY2
-#define QUERY2  
+#ifndef __query2_h__
+#define __query2_h__  
 
 struct tripInfo
 {

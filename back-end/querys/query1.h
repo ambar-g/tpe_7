@@ -1,5 +1,5 @@
-#ifndef QUERY1
-#define QUERY1  
+#ifndef __query1_h__
+#define __query1_h__  
 
 typedef struct dropOffInfo{
 
