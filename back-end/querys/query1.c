@@ -3,6 +3,8 @@
 #include <string.h>
 #include <ctype.h>
 
+#include "common.h"
+
 //se va a hacer la expansión multiplicando por 2
 typedef struct vec_strings
 {
@@ -32,10 +34,9 @@ typedef struct super_vec_strings
 super_vec_strings* crear_super_vec_strings(void)
 {
     super_vec_strings* temp=malloc(sizeof(super_vec_strings));
-    if (temp==NULL)
+    if (temp == NULL)
     {
-        puts("NO ENCONTRÓ MEMORIA PARA CREAR EL SUPER_VEC_STRINGS");
-        exit(1);
+        return NULL;
     }
     temp->vec_principal=NULL;
     temp->cant_elem_principal=0;
@@ -69,7 +70,7 @@ static int bin_search(super_vec_strings* super,char* elem,int* indice)  //devuel
     return -1; 
 } //fijarse si devuelve o no -1, en base a eso llamar a add_principal
 
-static void add_principal(super_vec_strings* super,char* elem,int indice)
+static int add_principal(super_vec_strings* super,char* elem,int indice)
 {
     //en caso de ser nescesario amplia el vector (duplica su tamaño actual)
     // deplaza todos los elementos un nodo a la derecha y inserta al elemento
@@ -83,12 +84,11 @@ static void add_principal(super_vec_strings* super,char* elem,int indice)
         {
             super->dim_elem_principal*=2;
         }
-        super->vec_principal=realloc(super->vec_principal,super->dim_elem_principal*sizeof(nodo_vec_strings));//ya se actualizo la dim,duplica el tamaño alocado
-        if (super->vec_principal==NULL)
-        {
-            puts("ERROR AL AGRANDAR EL VECTOR PRINCIPAL");
-            exit(1);
+        nodo_vec_strings * aux = realloc(super->vec_principal,super->dim_elem_principal*sizeof(nodo_vec_strings));//ya se actualizo la dim,duplica el tamaño alocado
+        if (aux == NULL){
+            return ERROR; // error por falta de memoria
         }
+        super->vec_principal = aux;
     }
 
     for (int i=super->cant_elem_principal; i > indice; i--)
@@ -101,8 +101,7 @@ static void add_principal(super_vec_strings* super,char* elem,int indice)
     super->vec_principal[indice].dim_secundaria=0;
     
     super->cant_elem_principal++;
-    return;
-
+    return OK;
 } 
 
 static int secondary_bin_search(nodo_vec_strings* nodo, char* elem, int* indice) //devuelve 1 si lo encontró (y suma al contador),  -1 si no y por indice donde lo debería encontrar
@@ -134,7 +133,7 @@ static int secondary_bin_search(nodo_vec_strings* nodo, char* elem, int* indice)
     return -1;
 } 
 
-static void add_secondary(nodo_vec_strings* nodo,char* elem,size_t indice)
+static int add_secondary(nodo_vec_strings* nodo,char* elem,size_t indice)
 {   //funcionalmente indéntica al de la inserción principal
 
     if (nodo->cant_elem_secundaria==nodo->dim_secundaria)
@@ -147,12 +146,11 @@ static void add_secondary(nodo_vec_strings* nodo,char* elem,size_t indice)
         {
             nodo->dim_secundaria*=2;  //la multiplico por dos
         }
-        nodo->sub_estructura=realloc(nodo->sub_estructura,nodo->dim_secundaria*sizeof(vec_strings));  //recién ahora caigo en lo tonto que es el nombre vec_strings, sorry, lo corrijo después
-        if (nodo->sub_estructura==NULL)
-        {
-            puts("ERROR AL AMPLIAR EL VECTOR SECUNDARIO");
-            exit(1);
+        vec_strings * aux = realloc(nodo->sub_estructura,nodo->dim_secundaria*sizeof(vec_strings));  //recién ahora caigo en lo tonto que es el nombre vec_strings, sorry, lo corrijo después
+        if (aux == NULL){
+            return ERROR; // error por falta de memoria
         }
+        nodo->sub_estructura = aux;
     }  //ya ahora si puedo insertar tranquilo
 
     
@@ -165,7 +163,7 @@ static void add_secondary(nodo_vec_strings* nodo,char* elem,size_t indice)
     nodo->sub_estructura[indice].nombre=strdup(elem);
     nodo->sub_estructura[indice].contador=1;  //es el primer viaje
     nodo->cant_elem_secundaria++;
-    return;  //copiado hecho
+    return OK;  //copiado hecho
 }
 
 void add_query1(super_vec_strings* super, char* salida,char* llegada)  //le llegan el lugar de salida y de llegada y lo guarda en un super_vec_string
@@ -215,13 +213,12 @@ void free_super(super_vec_strings* super)
 
 
 //ahora solo falta nomas una función que gaurde en el almacenamiento todos los datos,  es practicente identica a la de visualización
-void save_query1(super_vec_strings* super,char* nom_archivo)
+int save_query1(super_vec_strings* super,char* nom_archivo)
 {
     FILE* archivo=fopen(nom_archivo,"w");
     if (archivo==NULL)
     {
-        puts("ERROR AL ESCRIBIR AL ARCHIVO");
-        exit(1);
+        return ERROR; // error al escribir el archivo
     }
 
     fputs("SALIDA;LLEGADA;CANT_VIAJES\n",archivo); //el nombre de las columnas
@@ -234,6 +231,7 @@ void save_query1(super_vec_strings* super,char* nom_archivo)
         }
     }
     fclose(archivo);
+    return OK;
 }
 
 //unicas 4 funciones de acceso por fuera:  Inicializar, añadir, guardar en csv y liberar

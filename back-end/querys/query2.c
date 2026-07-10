@@ -4,6 +4,7 @@
 #include <ctype.h>
 #include <math.h>  //solo para el truncamiento
 
+#include "common.h"
 
 typedef struct info
 {
@@ -37,8 +38,7 @@ vec_max_dist* crear_vec_max_dist(void)
     vec_max_dist* temp=calloc(1,sizeof(vec_max_dist));
     if (temp==NULL)
     {
-        puts("ERROR AL ALOCAR MEMORIA PARA EL VEC_MAX_DIST");
-        exit(1);
+        return NULL;
     }
     return temp;  //todo en 0/NULL
 }
@@ -71,7 +71,7 @@ static int busqueda_bin_vec_max_dist(vec_max_dist* max_dist, char* elem,int* ind
     return -1;
 }
 
-static void expandir_vec_max_dist(vec_max_dist* max_dist, char* elem, int indice, info* data, float dist_max)
+static int expandir_vec_max_dist(vec_max_dist* max_dist, char* elem, int indice, info* data, float dist_max)
 {   //crea el nodo, y le copia toda la data.
     if (max_dist->cant_vec_principal==max_dist->dim_vec_principal)
     {
@@ -83,12 +83,11 @@ static void expandir_vec_max_dist(vec_max_dist* max_dist, char* elem, int indice
         {
             max_dist->dim_vec_principal*=2;  // lo duplica para hacerlo rápido
         }
-        max_dist->vec_principal=realloc(max_dist->vec_principal, max_dist->dim_vec_principal * sizeof(viaje_largo));
-        if (max_dist->vec_principal==NULL)
-        {
-            puts("ERROR AL EXPANDIR EL VECTOR PRINCIPAL");
-            exit(1);
+        viaje_largo * aux = realloc(max_dist->vec_principal, max_dist->dim_vec_principal * sizeof(viaje_largo));
+        if (aux == NULL){
+            return ERROR;
         }
+        max_dist->vec_principal = aux;
         //ya ahora puedo acceder tranquilo
     }
 
@@ -102,7 +101,7 @@ static void expandir_vec_max_dist(vec_max_dist* max_dist, char* elem, int indice
     max_dist->vec_principal[indice].dist_max=dist_max;  //le metí toda la info
     max_dist->cant_vec_principal++;
 
-    return;
+    return OK;
 }
 
 static int comparar_horarios(info* data1, info* data2)  //devuelve 0 si el horario data 1 es menor o igual que el de data 2, 1 en caso contrario
@@ -229,13 +228,11 @@ void registrar_dist(vec_max_dist* max_dist,char* elem, info* data,float dist)  /
     return; 
 }
 
-void guardar_query2(vec_max_dist* max_dist,char* nom_guardado)  //de vuelta, es casi un calco de la de la de visualiza
+int guardar_query2(vec_max_dist* max_dist,char* nom_guardado)  //de vuelta, es casi un calco de la de la de visualiza
 {
     FILE* archivo=fopen(nom_guardado,"w");
-    if (archivo==NULL)
-    {
-        puts("ERROR AL ABRIR EL ARCHIVO DE GUARDADO");
-        exit(1);
+    if (archivo==NULL){
+        return ERROR;
     }
     fputs("PARTIDA;LLEGADA;DIA;MES;AÑO;HORA;MINUTO;SEGUNDO;DISTANCIA_RECORRIDA\n",archivo);  //los encabezados
     for (int i=0; i < max_dist->cant_vec_principal;i++)
@@ -252,7 +249,7 @@ void guardar_query2(vec_max_dist* max_dist,char* nom_guardado)  //de vuelta, es 
     // int segundo;  // DD/MM/YYYY HH:MM:SS)
     }
     fclose(archivo);
-
+    return OK;
 }
 
 void liberar_vec_max_dist (vec_max_dist* max_dist)

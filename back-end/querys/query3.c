@@ -2,6 +2,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+#include <math.h>
+
+#include "common.h"
 
 typedef struct par_viajes_monto
 {
@@ -35,8 +38,7 @@ vec_barrios* crear_vec_barrios(void)
     vec_barrios* temp=calloc(1,sizeof(vec_barrios));
     if (temp==NULL)
     {
-        puts("ERROR EN LA CREACION DE VEC_BARRIOS");
-        exit(1);
+        return NULL;
     }
     return temp;
 }
@@ -68,7 +70,7 @@ static int busqueda_bin_vec_barrios(vec_barrios* barrios,char* elem,int* indice)
     return -1;
 }
 
-static void expandir_vec_barrios(vec_barrios* barrios,char* elem,int indice)
+static int expandir_vec_barrios(vec_barrios* barrios,char* elem,int indice)
 {
     if (barrios->cant_elem_principal==barrios->dim_elem_principal)
     {
@@ -80,12 +82,11 @@ static void expandir_vec_barrios(vec_barrios* barrios,char* elem,int indice)
         {
             barrios->dim_elem_principal*=2;  //duplica la memoria alocada
         }
-        barrios->vec_principal=realloc(barrios->vec_principal,barrios->dim_elem_principal * sizeof(vec_horarios));
-        if (barrios->vec_principal==NULL)
-        {
-            puts("ERROR AL AMPLIAR EL VECTOR");
-            exit(1);
+        vec_horarios * aux = realloc(barrios->vec_principal,barrios->dim_elem_principal * sizeof(vec_horarios));
+        if (aux == NULL){
+            return ERROR;
         }
+        barrios->vec_principal = aux;
     }  //ya hay memoria, ahora hay que deplazar todo uno a la derecha
     for (size_t i=barrios->cant_elem_principal; i>indice;i--)
     {
@@ -98,7 +99,7 @@ static void expandir_vec_barrios(vec_barrios* barrios,char* elem,int indice)
         barrios->vec_principal[indice].franjas_horarias[j]=vacio;
     }
     barrios->cant_elem_principal++;
-    return;
+    return OK;
 }
 
 void registrar_viaje(vec_barrios* barrios, char* elem, int hora,int propina,int aduana,int extra,double monto)  //el contenido a buscar/añadir y las tres banderas
@@ -146,13 +147,12 @@ void liberar_vec_barrios(vec_barrios* barrios)
     return;
 }
 
-void guardar_query3(vec_barrios* barrios, char* nom_guardado)
+int guardar_query3(vec_barrios* barrios, char* nom_guardado)
 {
     FILE* archivo=fopen(nom_guardado,"w");
     if (archivo==NULL)
     {
-        puts("ERROR AL ABRIR ARCHIVO DE GUARDADO");
-        exit(1);
+        return ERROR;
     }
     fputs("SALIDA;HORA_SALIDA;PROM_TIPS;PROM_TOLLS;PROM_EXTRA_CHARGES\n",archivo);  //el encabezado
 
@@ -174,6 +174,7 @@ void guardar_query3(vec_barrios* barrios, char* nom_guardado)
         }
     }
     fclose(archivo);
+    return OK;
 }
 
 
