@@ -5,6 +5,7 @@
 
 #define DIGITS 20
 #define HOUR_LENGTH 3
+#define HOURS_COUNT 24
 
 int exportQuery1(statsADT stats, char *fileName)
 {
@@ -139,44 +140,43 @@ int exportQuery3(statsADT stats, char *fileName)
     char tollsStr[DIGITS];
     char extraStr[DIGITS];
 
-
     size_t dim = getBoroughCount(stats);
-
 
     for (size_t i = 0; i < dim; i++)
     {
-        Query3Row row;
+        for (int hour = 0; hour < HOURS_COUNT; hour++)
+        {
+            Query3Row row;
 
-        if (!getQuery3Row(stats, i, &row))
-            return ERROR;
+            if (getQuery3Row(stats, i, hour, &row) == ERROR)
+                return ERROR;
 
-        sprintf(hourStr, "%d", row.hour);
+            sprintf(hourStr, "%d", row.hour);
 
-        if (row.tips.hasData)
-            sprintf(tipsStr, "%.2f", row.tips.average);
-        else
-            strcpy(tipsStr, "N/A");
+            if (row.tips.hasData)
+                sprintf(tipsStr, "%.2f", row.tips.average);
+            else
+                strcpy(tipsStr, "N/A");
 
-        if (row.tolls.hasData)
-            sprintf(tollsStr, "%.2f", row.tolls.average);
-        else
-            strcpy(tollsStr, "N/A");
+            if (row.tolls.hasData)
+                sprintf(tollsStr, "%.2f", row.tolls.average);
+            else
+                strcpy(tollsStr, "N/A");
 
-        if (row.extra.hasData)
-            sprintf(extraStr, "%.2f", row.extra.average);
-        else
-            strcpy(extraStr, "N/A");
+            if (row.extra.hasData)
+                sprintf(extraStr, "%.2f", row.extra.average);
+            else
+                strcpy(extraStr, "N/A");
 
-        addHTMLRow(
-            table,
-            row.pickUpBorough,
-            hourStr,
-            tipsStr,
-            tollsStr,
-            extraStr
-        );
-
-        free(row);
+            addHTMLRow(
+                table,
+                row.pickUpBorough,
+                hourStr,
+                tipsStr,
+                tollsStr,
+                extraStr
+            );
+        }
     }
 
     closeHTMLTable(table);
