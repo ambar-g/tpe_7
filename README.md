@@ -22,5 +22,5 @@
 ## Autores
 
 - Micaela Salanitri: msalanitri@itba.edu.ar
-- Valentino Falczuk:
+- Valentino Falczuk: vfalczuk@itba.edu.ar
 - Ámbar Gastaminza: agastaminza@itba.edu.ar
