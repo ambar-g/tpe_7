@@ -1,5 +1,0 @@
-    //  ESTE ES UN TEST TECNICO CON UN EJEMPLO INVENTADO
-    // la idea es testear y practicar cara al Querie 1;
-    // Los elementos pueden salir y llegar desde la "A" hasta la "Z" inclusive
-    //el programa debe ver cuantos viajes se hicieron desde cada lugar a cada posición y guardarlo de forma ordenada.
-    //primero por lugar de salida, después por lugar de llegada:
