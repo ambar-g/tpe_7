@@ -10,7 +10,7 @@
 #define INITIAL_CAP    16
 #define NOT_FOUND      -1
 
-#define CANT_HOURS  24
+#define HOURS_COUNT  24
 
 /* ESTRUCTURAS DE LAS QUERIES */
 /* Query 1 */
@@ -92,7 +92,7 @@ typedef struct hour
 typedef struct boroughInfo
 {
     char * boroughName;  //el nombre del barrio 
-    HourStats hours[CANT_HOURS];  //la poscicion ya te dice la hora
+    HourStats hours[HOURS_COUNT];  //la poscicion ya te dice la hora
 
 } Borough;
 
@@ -524,7 +524,7 @@ static int addBorough(TQuery3 q3, char * borough, int idx)
     }
     q3->boroughVec[idx].boroughName = strdup(borough);   
     HourStats empty = {0};  //trucaso que encontré para evitar hacer todo manualmente y hacer un quilombo de código,  setea todo en cero
-    for (size_t j = 0; j < CANT_HOURS; j++)  // 24 celdas horarias con todo inicializado en 0
+    for (size_t j = 0; j < HOURS_COUNT; j++)  // 24 celdas horarias con todo inicializado en 0
     {
         q3->boroughVec[idx].hours[j] = empty;
     }

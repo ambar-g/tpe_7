@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -pedantic -std=c23 -fsanitize=address -g -I./front-end -I./back-end
+CFLAGS = -Wall -Wextra -pedantic -std=c23 -fsanitize=address -g -I./front-end -I./front-end/htmlExporter -I./back-end
 FRONT = front-end/main.c front-end/csvLoader.c front-end/csvWriter.c
 BACK = back-end/zonesADT.c back-end/statsADT.c
 

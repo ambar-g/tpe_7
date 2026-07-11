@@ -6,6 +6,7 @@
 #include "statsADT.h"
 #include "csvLoader.h"
 #include "csvWriter.h"
+#include "htmlExporter.h"
 
 #define EXPECTED_ARGS   3
 
@@ -75,11 +76,6 @@ tripCols[EXTRA_CHARGES_COL] = 12;
 tripCols[TOTAL_COL] = 13;
 tripCols[PAYMENT_COL] = 14;
 
-
-
-
-
-
 #endif
 
     /* Creación del sistema de taxis */
@@ -124,12 +120,16 @@ tripCols[PAYMENT_COL] = 14;
     writeQuery2(stats, "query2.csv");
     writeQuery3(stats, "query3.csv");
 
+    /* Exportación a html */
+
+    exportQuery1(stats);
+    exportQuery2(stats);
+    exportQuery3(stats);
+
     /* Liberación */
 
     freeZones(zones);
     freeStats(stats);
-
-    puts("OK!");
 
     return 0;
 }

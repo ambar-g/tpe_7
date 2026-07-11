@@ -1,7 +1,9 @@
 #include <stdio.h>
 #include "htmlTable.h"
 #include "statsADT.h"
+
 #include "common.h"
+#include "htmlExporter.h"
 
 #define DIGITS 20
 #define HOUR_LENGTH 3

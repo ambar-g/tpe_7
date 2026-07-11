@@ -5,7 +5,7 @@
 #include "statsADT.h"
 #include "common.h"
 
-#define CANT_HOURS  24
+#define HOURS_COUNT  24
 
 int writeQuery1(statsADT stats, char * fileName)
 {
@@ -67,7 +67,7 @@ int writeQuery3(statsADT stats, char * fileName)
     for (size_t i = 0; i < boroughCount; i++)  //copiado del visualizador
     {   //para iterar por la principal,  
 
-        for (size_t j = 0; j < CANT_HOURS; j++)  //una por cada hora
+        for (size_t j = 0; j < HOURS_COUNT; j++)  //una por cada hora
         {
             Query3Row row;
             getQuery3Row(stats, i, j, &row);  //la dirección de memoria de la celda actual a inspeccionar
