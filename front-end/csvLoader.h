@@ -5,9 +5,12 @@
 #include "zonesADT.h"
 #include "statsADT.h"
 
-typedef enum {ID_COL = 0, BOROUGH_COL = 1, NAME_COL = 2} Idx;
+#define MAX_ZONE_FIELDS 3
+#define MAX_TRIP_FIELDS 16
 
-enum {
+typedef enum {ID_COL = 0, BOROUGH_COL, NAME_COL} ZoneIdx;
+
+typedef enum {
     PICKUP_DAY_COL = 0,
     PICKUP_MONTH_COL,
     PICKUP_YEAR_COL,
@@ -24,13 +27,12 @@ enum {
     EXTRA_CHARGES_COL,
     FARE_COL,
     TOTAL_COL,
-    MAX
-};
+} TripIdx;
 
 /* Carga de datos */
 
-int loadZones(FILE *fp, zonesADT zones, Idx cols[]);
+int loadZones(FILE *fp, zonesADT zones, ZoneIdx cols[]);
 
-int loadTrips(FILE *fp, statsADT stats, int cols[]);
+int loadTrips(FILE *fp, statsADT stats, TripIdx cols[], int expectedFieldCount, int chiFlag);
 
 #endif

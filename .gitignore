@@ -3,3 +3,6 @@
 
 #Ignora los ejecutables terminados con .out
 *.out
+
+#Ignora los archivos .html
+*.html

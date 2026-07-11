@@ -1,8 +1,7 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -pedantic -std=c23 -fsanitize=address -g -I./front-end -I./back-end -I./back-end/querys
-FRONT = front-end/main.c front-end/csvLoader.c front-end/csvWriter.c
+CFLAGS = -Wall -Wextra -pedantic -std=c23 -fsanitize=address -g -I./front-end -I./front-end/htmlExporter -I./back-end
+FRONT = front-end/main.c front-end/csvLoader.c front-end/csvWriter.c front-end/htmlExporter/htmlExporter.c front-end/htmlExporter/htmlTable.c
 BACK = back-end/zonesADT.c back-end/statsADT.c
-QUERIES = back-end/querys/common_functions/bin_search.c back-end/querys/query1.c back-end/querys/query2.c back-end/querys/query3.c
 
 LIBS = -lm
 
