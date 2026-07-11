@@ -33,19 +33,18 @@ int exportQuery1(statsADT stats, char *fileName)
         for (size_t j = 0; j < dropOffCount; j++)
         {
             Query1Row row;
-            getQuery1Row(stats, i, j, &row);
 
-            if (row == NULL)
-                continue;
+            if (getQuery1Row(stats, i, j, &row) == OK)
+            {
+                sprintf(tripsStr, "%zu", row.totalTrips);
 
-            sprintf(tripsStr, "%zu", row.totalTrips);
-
-            addHTMLRow(
-                table,
-                row.pickUpZone,
-                row.dropOffZone,
-                tripsStr
-            );
+                addHTMLRow(
+                    table,
+                    row.pickUpZone,
+                    row.dropOffZone,
+                    tripsStr
+                );
+            }
         }
     }
 
