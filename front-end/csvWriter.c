@@ -42,7 +42,7 @@ int writeQuery2(statsADT stats, char * fileName)  //de vuelta, es casi un calco 
     fputs("pickUpZone;longestDropOffZone;longestTripDate;longestTripMiles\n",file);  //los encabezados
 
     size_t longTripCount = getLongestTripsCount(stats);
-    for (int i = 0; i < longTripCount; i++)
+    for (size_t i = 0; i < longTripCount; i++)
     {
         Query2Row row; 
         getQuery2Row(stats, i, &row);

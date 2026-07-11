@@ -201,7 +201,7 @@ static int findDropOff(puZone * puVec, char * name, int * idx) //devuelve 1 si l
         *idx = 0;
         return NOT_FOUND;
     }
-    int left = 0, right=puVec->doDim - 1;
+    int left = 0, right = puVec->doDim - 1;
 
     while (left <= right)
     {
@@ -225,7 +225,7 @@ static int findDropOff(puZone * puVec, char * name, int * idx) //devuelve 1 si l
     }
     //significa que no lo encontró.  hay que pasar por argumento donde debería de estar
     *idx = left;  //donde debería de estar
-    return -1;
+    return NOT_FOUND;
 } 
 
 static int addDropOff(puZone * puVec,char * name, int idx)
@@ -251,7 +251,7 @@ static int addDropOff(puZone * puVec,char * name, int idx)
     }  //ya ahora si puedo insertar tranquilo
 
     
-    for (size_t i = puVec->doDim; i > idx; i--)
+    for (int i = puVec->doDim; i > idx; i--)
     {
         puVec->doVec[i] = puVec->doVec[i - 1];
     }  //ya ahora se copio la información, falta insertar al nuevo elemento
@@ -430,13 +430,13 @@ static void doQuery2(TQuery2 q2, char * name, struct tripInfo * data, float mile
     }
     else  //con comparar me fijo si hay que ponerlo
     {
-        if(compareTrips(q2, idx, data, miles))
+        if(compareTrips(q2, num, data, miles))
         // si me devuelve 1, reemplazo
         {
-            free(q2->longTripVec[idx].data.dropOffZone); 
-            q2->longTripVec[idx].data = *data;  //la copio directamente, hago dos pasadas por llegada pero con tal de hacerlo legible la dejo pasar
-            q2->longTripVec[idx].data.dropOffZone = strdup(data->dropOffZone);
-            q2->longTripVec[idx].maxMiles = miles;
+            free(q2->longTripVec[num].data.dropOffZone); 
+            q2->longTripVec[num].data = *data;  //la copio directamente, hago dos pasadas por llegada pero con tal de hacerlo legible la dejo pasar
+            q2->longTripVec[num].data.dropOffZone = strdup(data->dropOffZone);
+            q2->longTripVec[num].maxMiles = miles;
         } 
     } 
 }
@@ -445,7 +445,7 @@ static void freeQuery2(TQuery2 q2)
 {
     if (q2 == NULL) return;
 
-    for (int i = 0; i < q2->longTripDim; i++)
+    for (size_t i = 0; i < q2->longTripDim; i++)
     {
         longTrip* temp = &q2->longTripVec[i];
         free(temp->pickUpZone);
@@ -518,7 +518,7 @@ static int addBorough(TQuery3 q3, char * borough, int idx)
         q3->boroughCap = newCap;
         q3->boroughVec = aux;
     }  //ya hay memoria, ahora hay que deplazar todo uno a la derecha
-    for (size_t i = q3->boroughDim; i > idx; i--)
+    for (int i = q3->boroughDim; i > idx; i--)
     {
         q3->boroughVec[i] = q3->boroughVec[i - 1];  //deplazo todo uno a la derecha abriendo el espacio "indice"
     }
@@ -646,7 +646,7 @@ size_t getDropOffCount(statsADT stats, int pickUpPos){
     if(!validIdx(pickUpPos, stats->q1->puDim)){
         return 0;
     }
-    return stats->q1->puVec[pickUpPos].doCap;
+    return stats->q1->puVec[pickUpPos].doDim;
 }
 
 int getQuery1Row(statsADT stats, int pickUpPos, int dropOffPos, Query1Row * row){
