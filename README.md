@@ -4,7 +4,7 @@
 
 ## Archivos
 
-- *Frontend*:
+- *Front-end*:
      - **`main.c`**: Contiene la función principal del programa. Inicializa las estructuras necesarias,
     configura los índices de los archivos CSV según el dataset utilizado (NYC o Chicago),
     carga las zonas y viajes mediante los loaders, genera los archivos de salida de las
