@@ -4,7 +4,7 @@
 #include "common.h"
 
 #define DIGITS 20
-#define HOUR_LENGTH 3
+#define HOUR_ARRAY_DIM 3
 #define HOURS_COUNT 24
 
 int exportQuery1(statsADT stats, char *fileName)
@@ -135,7 +135,7 @@ int exportQuery3(statsADT stats, char *fileName)
     if (table == NULL)
         return ERROR;
 
-    char hourStr[HOUR_LENGTH];
+    char hourStr[HOUR_ARRAY_DIM];
     char tipsStr[DIGITS];
     char tollsStr[DIGITS];
     char extraStr[DIGITS];
