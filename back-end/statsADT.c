@@ -375,7 +375,7 @@ static int addNewTrip(TQuery2 q2, char * name, int idx, struct tripInfo * data, 
         q2->longTripVec[i] = q2->longTripVec[i - 1];  //se hace espacio para colocar en la poscicion idx
     }
     q2->longTripVec[idx].data = *data;  //se pasa la data no comparada
-    q2->longTripVec[idx].data.dropOffZone = strdup(data->dropOffZone);  /
+    q2->longTripVec[idx].data.dropOffZone = strdup(data->dropOffZone);  
     q2->longTripVec[idx].pickUpZone = strdup(name);
     q2->longTripVec[idx].maxMiles = maxMiles;  //ya se inserto toda la info
     q2->longTripDim++;
