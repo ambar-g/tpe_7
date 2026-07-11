@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "htmlTable.h"
 #include "statsADT.h"
 

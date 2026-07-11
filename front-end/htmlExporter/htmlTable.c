@@ -58,7 +58,7 @@ closeHTMLTable(htmlTable table) {
 static void
 addNodes(const char * fatherNode, const char * childNode, htmlTable table, va_list arg) {
     fprintf(table->file, "<%s>", fatherNode);
-    for (int i = 0; i < table->columns; i++) {
+    for (unsigned int i = 0; i < table->columns; i++) {
         fprintf(table->file, "<%s>%s</%s>", childNode, va_arg(arg, char *), childNode);
     }
     va_end(arg);

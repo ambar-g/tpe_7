@@ -122,9 +122,9 @@ tripCols[PAYMENT_COL] = 14;
 
     /* Exportación a html */
 
-    exportQuery1(stats);
-    exportQuery2(stats);
-    exportQuery3(stats);
+    exportQuery1(stats, "query1.html");
+    exportQuery2(stats, "query2.html");
+    exportQuery3(stats, "query3.html");
 
     /* Liberación */
 
