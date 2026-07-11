@@ -153,8 +153,7 @@ static int findPickUp(TQuery1 q1, char * name, int * idx)  //devuelve el indice 
             left = mid + 1;
         }
     }
-    //esto es que faló y dbería ir en una posición "intermedia",  indice devuelve donde debería estar
-    //  y por extensión determina que los indices que siguen deben desplazarse uno a la deracha
+    //no encontró al elemento, retoma -1 y guadra en "idx" donde debería encontrarse
     *idx = left;
     return -1; 
 } //fijarse si devuelve o no -1, en base a eso llamar a addPickUp
@@ -162,7 +161,7 @@ static int findPickUp(TQuery1 q1, char * name, int * idx)  //devuelve el indice 
 static int addPickUp(TQuery1 q1, char * name, int idx)
 {
     //en caso de ser nescesario amplia el vector (duplica su tamaño actual)
-    // deplaza todos los elementos un nodo a la derecha y inserta al elemento
+    // deplaza todos los elementos desde idx un nodo a la derecha y inserta al elemento en idx
     if (q1->puDim == q1->puCap) //hay que ampliar, lo duplico
     {
         size_t newCap;
@@ -174,7 +173,7 @@ static int addPickUp(TQuery1 q1, char * name, int idx)
         {
             newCap = q1->puCap * 2;
         }
-        puZone * aux = realloc(q1->puVec, newCap * sizeof(puZone));//ya se actualizo la dim,duplica el tamaño alocado
+        puZone * aux = realloc(q1->puVec, newCap * sizeof(puZone));//ya se actualizo la dim
         if (aux == NULL){
             return ERROR; // error por falta de memoria
         }
@@ -186,7 +185,7 @@ static int addPickUp(TQuery1 q1, char * name, int idx)
     {
         q1->puVec[i] = q1->puVec[i - 1];  //mueve todo un lugar a la derecha
     }
-    q1->puVec[idx].puName = strdup(name);  //pone en la posición prescisa
+    q1->puVec[idx].puName = strdup(name);  //copia la información 
     q1->puVec[idx].doVec = NULL;
     q1->puVec[idx].doDim = 0;
     q1->puVec[idx].doCap = 0;
@@ -242,21 +241,20 @@ static int addDropOff(puZone * puVec,char * name, int idx)
         {
             newCap = puVec->doCap * 2;  //la multiplico por dos
         }
-        doZone * aux = realloc(puVec->doVec, newCap * sizeof(doZone));  //recién ahora caigo en lo tonto que es el nombre vec_strings, sorry, lo corrijo después
+        doZone * aux = realloc(puVec->doVec, newCap * sizeof(doZone)); 
         if (aux == NULL){
             return ERROR; // error por falta de memoria
         }
         puVec->doCap = newCap;
         puVec->doVec = aux;
-    }  //ya ahora si puedo insertar tranquilo
+    }  //ya ahora si puede insertar
 
     
     for (int i = puVec->doDim; i > idx; i--)
     {
         puVec->doVec[i] = puVec->doVec[i - 1];
-    }  //ya ahora se copio la información, falta insertar al nuevo elemento
+    }  //con la información desplazada falta el elemento principal nomás
 
-    //falta copiar la info nomás
     puVec->doVec[idx].doName = strdup(name);
     puVec->doVec[idx].trips = 1;  //es el primer viaje
     puVec->doDim++;
@@ -264,7 +262,7 @@ static int addDropOff(puZone * puVec,char * name, int idx)
     return OK;  //copiado hecho
 }
 
-static void doQuery1(TQuery1 q1, char * pickUpZone, char * dropOffZone)  //le llegan el lugar de salida y de llegada y lo guarda en un super_vec_string
+static void doQuery1(TQuery1 q1, char * pickUpZone, char * dropOffZone)  //le llegan el lugar de salida y de llegada y crea el par o aumenta el contador
 {
     int idx;
     int num1 = findPickUp(q1, pickUpZone, &idx);
@@ -276,8 +274,8 @@ static void doQuery1(TQuery1 q1, char * pickUpZone, char * dropOffZone)  //le ll
     //ya ahora num1 me dice a que celda principal pertenece
 
     //ahora hay que sumarlo a la estructura secundaria
-    int num2 = findDropOff( &q1->puVec[num1], dropOffZone, &idx);  //ya acá o le suma o crea a la vec_string nuevo (nueva combinación)
-    if (num2 == -1)  //hay que ampliar la sub_:estructura
+    int num2 = findDropOff( &q1->puVec[num1], dropOffZone, &idx);  //ya acá o le suma o crea una nueva combinación
+    if (num2 == -1)  //hay que ampliar la sub_estructura
     {
         addDropOff(&q1->puVec[num1], dropOffZone, idx);
     }
@@ -286,7 +284,7 @@ static void doQuery1(TQuery1 q1, char * pickUpZone, char * dropOffZone)  //le ll
 }
 
 
-static void freeQuery1(TQuery1 q1)
+static void freeQuery1(TQuery1 q1)  //libera toda la memoria asociada a la estructura del query 1
 {
     if (q1 == NULL){
         return;
@@ -301,8 +299,6 @@ static void freeQuery1(TQuery1 q1)
         }
         free(q1->puVec[i].doVec);  //libera al sub_vector
         free(q1->puVec[i].puName);  //Libera el espacio del nombre
-
-
     }
     free(q1->puVec);
     free(q1);
@@ -317,10 +313,10 @@ static TQuery2 initQuery2(void)
     {
         return NULL;
     }
-    return new;  //todo en 0/NULL
+    return new;  //inicializa todo en 0/NULL
 }
 
-static int findLongTrip(TQuery2 q2, char * name, int * idx)  //la misma función, devuelve el indice o -1 (y el real por argumento)
+static int findLongTrip(TQuery2 q2, char * name, int * idx)  //busca el indice por el nombre y lo devuelve.  Devuelve -1 si no lo encontró y la poscicion donde debería estar por idx 
 {
     if(q2->longTripDim == 0){
         *idx = 0;
@@ -348,11 +344,11 @@ static int findLongTrip(TQuery2 q2, char * name, int * idx)  //la misma función
         }
 
     }
-    *idx = left;  //es acá donde hay que expandir,  igual la funcion de añadir va a ser un poco distinta
+    *idx = left;  //se notifica que hay que expandir y se pasa por argumento de salida
     return NOT_FOUND;
 }
 
-static int addNewTrip(TQuery2 q2, char * name, int idx, struct tripInfo * data, float maxMiles)
+static int addNewTrip(TQuery2 q2, char * name, int idx, struct tripInfo * data, float maxMiles)  //amplia la estructura
 {   //crea el nodo, y le copia toda la data.
     if (q2->longTripDim == q2->longTripCap)
     {
@@ -371,17 +367,17 @@ static int addNewTrip(TQuery2 q2, char * name, int idx, struct tripInfo * data, 
         }
         q2->longTripCap = newCap;
         q2->longTripVec = aux;
-        //ya ahora puedo acceder tranquilo
+        //ya ahora se puede acceder
     }
 
     for (int i = q2->longTripDim; i > idx; i--)
     {
-        q2->longTripVec[i] = q2->longTripVec[i - 1];  //los muevo todos para dejar indice libre
+        q2->longTripVec[i] = q2->longTripVec[i - 1];  //se hace espacio para colocar en la poscicion idx
     }
-    q2->longTripVec[idx].data =* data;  //para hacerlo de facil lectura
-    q2->longTripVec[idx].data.dropOffZone = strdup(data->dropOffZone);  //para que tenga su propio espacio de memoria
+    q2->longTripVec[idx].data = *data;  //se pasa la data no comparada
+    q2->longTripVec[idx].data.dropOffZone = strdup(data->dropOffZone);  /
     q2->longTripVec[idx].pickUpZone = strdup(name);
-    q2->longTripVec[idx].maxMiles = maxMiles;  //le metí toda la info
+    q2->longTripVec[idx].maxMiles = maxMiles;  //ya se inserto toda la info
     q2->longTripDim++;
 
     return OK;
@@ -409,39 +405,38 @@ static int compareDates(struct tripInfo * data1, struct tripInfo * data2) //devu
 }
 
 static int compareTrips(TQuery2 q2, int idx, struct tripInfo * data, float miles)
-{   //se llama a expandir o comparar, acá se actualiza (o no) la dist_maxima y la info
+{   //se llamará a expandir o comparar, acá se actualiza (o no) la dist_maxima y la info
     if (q2->longTripVec[idx].maxMiles == miles)
-    // si la cantidad de millas es igual, hay que comparar por fecha y agarrar al mas reciente
+    // si la cantidad de millas es igual, hay que comparar por fecha y utilizar al mas reciente
     {
         return compareDates(& (q2->longTripVec[idx].data), data);
     }
-    return q2->longTripVec[idx].maxMiles < miles; // si no, simplemente me fijo si miles es mayor a maxMiles o no
+    return q2->longTripVec[idx].maxMiles < miles; // si no, simplemente se fija si es mayor a maxMiles o no
 }
 
-// Obs: se podría hacer que devuelva int, 1 cuando actualiza y 0 si no
-static void doQuery2(TQuery2 q2, char * name, struct tripInfo * data, float miles)  //busca añadir o modificar un elemento
+static void doQuery2(TQuery2 q2, char * name, struct tripInfo * data, float miles)  //busca añadir o modificar un elemento en la estructura del query 2
 {
     int idx;
     int num = findLongTrip(q2, name, &idx);
 
     if (num == NOT_FOUND)  //hay que expandir
     {
-        addNewTrip(q2, name, idx, data, miles);  //acá expande y lo inserta de una
+        addNewTrip(q2, name, idx, data, miles);  //acá expande y lo inserta en una pasada
     }
-    else  //con comparar me fijo si hay que ponerlo
+    else  //comparo para ver si hay que colocarlo
     {
         if(compareTrips(q2, num, data, miles))
-        // si me devuelve 1, reemplazo
+        // si  devuelve 1, hay que reemplazar
         {
             free(q2->longTripVec[num].data.dropOffZone); 
-            q2->longTripVec[num].data = *data;  //la copio directamente, hago dos pasadas por llegada pero con tal de hacerlo legible la dejo pasar
+            q2->longTripVec[num].data = *data;  //se copia directamente, se hacen dos pasadas por llegada pero con tal de hacerlo legible la dejo pasar
             q2->longTripVec[num].data.dropOffZone = strdup(data->dropOffZone);
             q2->longTripVec[num].maxMiles = miles;
         } 
     } 
 }
 
-static void freeQuery2(TQuery2 q2)
+static void freeQuery2(TQuery2 q2)  //se libera la memoria del query 2
 {
     if (q2 == NULL) return;
 
@@ -459,7 +454,7 @@ static void freeQuery2(TQuery2 q2)
 /* Query 3 */
 
 static TQuery3 initQuery3(void)
-{   //iniciliza la estructura
+{   //iniciliza la estructura del query 3
     TQuery3 new = calloc(1, sizeof(struct query3));
     if (new == NULL)
     {
@@ -494,12 +489,12 @@ static int findBorough(TQuery3 q3, char * borough, int * idx)  //devuelve el ín
             left = mid + 1;
         }
 
-    }//no está dentro, paso su ubicación por indice
-    *idx = left;  //este es el índice al cual hay que añadirle y desplazar todo el resto a la derecha
+    }//no está dentro, se pasa su ubicación por indice
+    *idx = left;  //este es el índice al cual hay que añadirle y desplazar todos los pre-existentes a la derecha
     return NOT_FOUND;
 }
 
-static int addBorough(TQuery3 q3, char * borough, int idx)
+static int addBorough(TQuery3 q3, char * borough, int idx)  //se añade aumenta inserta un nuevo elemento al query 3
 {
     if (q3->boroughDim == q3->boroughCap)
     {
@@ -517,14 +512,14 @@ static int addBorough(TQuery3 q3, char * borough, int idx)
         }
         q3->boroughCap = newCap;
         q3->boroughVec = aux;
-    }  //ya hay memoria, ahora hay que deplazar todo uno a la derecha
+    }  //ya hay memoria
     for (int i = q3->boroughDim; i > idx; i--)
     {
-        q3->boroughVec[i] = q3->boroughVec[i - 1];  //deplazo todo uno a la derecha abriendo el espacio "indice"
+        q3->boroughVec[i] = q3->boroughVec[i - 1];  //se desplaza todo uno a la derecha, se puede acceder a idx 
     }
     q3->boroughVec[idx].boroughName = strdup(borough);   
-    HourStats empty = {0};  //trucaso que encontré para evitar hacer todo manualmente y hacer un quilombo de código,  setea todo en cero
-    for (size_t j = 0; j < HOURS_COUNT; j++)  // 24 celdas horarias con todo inicializado en 0
+    HourStats empty = {0};  
+    for (size_t j = 0; j < HOURS_COUNT; j++)  // 24 celdas horarias con todo inicializado en 0 (de 0:00 a 23:00)
     {
         q3->boroughVec[idx].hours[j] = empty;
     }
@@ -532,18 +527,17 @@ static int addBorough(TQuery3 q3, char * borough, int idx)
     return OK;
 }
 
-static void doQuery3(TQuery3 q3, char * borough, int hour, int hasTips, int hasTolls, int hasExtraCharges, double total)  //el contenido a buscar/añadir y las tres banderas
+static void doQuery3(TQuery3 q3, char * borough, int hour, int hasTips, int hasTolls, int hasExtraCharges, double total)  //amplia o actualiza la información de la estructura del query 3 
 {
-    //viaje ya está registrado,  hay que sumarle nomas ahora
     int idx, num;
     num = findBorough(q3, borough, &idx);
-    if (num == NOT_FOUND)
+    if (num == NOT_FOUND)  //hay que sumar otro elemento a la estructura
     {   //hay que ampliar
         addBorough(q3, borough, idx);
         num = idx;
     }
 
-    //ahora vienen las sumas
+    //se revisa para ver en que categoria (de hacerlo) cae.  Puede ser de mas de en una
     if (hasTips)
     {
         q3->boroughVec[num].hours[hour].tips.totalSum += total;
@@ -562,7 +556,7 @@ static void doQuery3(TQuery3 q3, char * borough, int hour, int hasTips, int hasT
     return;
 }
 
-static void freeQuery3(TQuery3 q3)
+static void freeQuery3(TQuery3 q3)  //libera la memoria alocada a la estructura del query 3
 {
     if (q3 == NULL)
     {
@@ -578,21 +572,21 @@ static void freeQuery3(TQuery3 q3)
 }
 
 /* FUNCIONES DEL ADT */
-statsADT newStats(zonesADT zones)
+statsADT newStats(zonesADT zones)  //inicializa todas las estructura de querys
 {
     statsADT new = malloc(sizeof(struct statsCDT));
     if (new == NULL)
     {
         return NULL;
     }
-    new->q1=initQuery1(); //inicializa las tres queries que van a ir en paralelo
+    new->q1=initQuery1(); //inicializa las tres querys que van a ir en paralelo
     new->q2=initQuery2();
     new->q3=initQuery3();
     new->zones = zones;
     return new;
 }
 
-void freeStats(statsADT stats)
+void freeStats(statsADT stats)  //libera todas las estructuras de querys
 {
     freeQuery1(stats->q1);
     freeQuery2(stats->q2);
@@ -600,7 +594,7 @@ void freeStats(statsADT stats)
     free(stats);  //que se libere a si mismo
 }
 
-int addTrip(statsADT stats, TripData trip)
+int addTrip(statsADT stats, TripData trip)  //pasa la data relevante de cada linea al querye correspondiente
 {
     ZoneData pickupPoint;
     ZoneData dropOffPoint;
@@ -611,7 +605,7 @@ int addTrip(statsADT stats, TripData trip)
     if (!pick || !drop){ // Si alguna de las zonas no existe, error
         return ERROR;
     }
-    /* Llamamos a la query 1 */
+   
     doQuery1(stats->q1, pickupPoint.name, dropOffPoint.name);
 
     struct tripInfo temp;
@@ -624,8 +618,8 @@ int addTrip(statsADT stats, TripData trip)
     temp.minute = trip.minute;
     temp.second = trip.second;
 
-    /* Llamamos a la query 2 y a la query 3 */
-    if (pickupPoint.insideCity) // Solo si están dentro de la ciudad
+   
+    if (pickupPoint.insideCity) // query 2 y 3 son dependientes de si están dentro o no de la ciudad
     {
         doQuery2(stats->q2, pickupPoint.name, &temp, trip.miles);
         doQuery3(stats->q3, pickupPoint.borough, trip.hour, trip.hasTips, trip.hasTolls, trip.hasExtra, trip.total);
@@ -634,7 +628,7 @@ int addTrip(statsADT stats, TripData trip)
     return OK;
 }
 
-static int validIdx(int idx, int maxDim){
+static int validIdx(int idx, int maxDim){   
     return (idx < maxDim && idx >= 0);
 }
 
@@ -649,7 +643,7 @@ size_t getDropOffCount(statsADT stats, int pickUpPos){
     return stats->q1->puVec[pickUpPos].doDim;
 }
 
-int getQuery1Row(statsADT stats, int pickUpPos, int dropOffPos, Query1Row * row){
+int getQuery1Row(statsADT stats, int pickUpPos, int dropOffPos, Query1Row * row){  
     if(!validIdx(pickUpPos, stats->q1->puDim) || !validIdx(dropOffPos, stats->q1->puVec[pickUpPos].doDim)){
         return ERROR;
     }
