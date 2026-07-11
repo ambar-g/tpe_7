@@ -78,9 +78,7 @@ tripCols[PAYMENT_COL] = 14;
 
 #endif
 
-    /* Creación del sistema de taxis */
-
-    zonesADT zones = newZones(outside);
+    /* Lectura del archivo de zonas */
 
     if (argc != EXPECTED_ARGS) {
         fprintf(stderr, "Error: cantidad incorrecta de argumentos.\n");
@@ -95,7 +93,7 @@ tripCols[PAYMENT_COL] = 14;
         return ERROR;
     }
 
-    /* Lectura del archivo */
+    zonesADT zones = newZones(outside);
 
     loadZones(zonesFile, zones, cols);
 
@@ -105,12 +103,12 @@ tripCols[PAYMENT_COL] = 14;
 
     FILE *tripsFile = fopen(argv[1], "r");
 
-    statsADT stats = newStats(zones);
-
     if (tripsFile == NULL) {
          fprintf(stderr, "No se pudo abrir el archivo de viajes.\n");
          return ERROR;
     }
+
+    statsADT stats = newStats(zones);
 
     loadTrips(tripsFile, stats, tripCols, expectedFieldCount, chiFlag);
    
