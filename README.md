@@ -55,17 +55,17 @@ También se encuentran disponibles los comandos definidos en el Makefile:
 ```bash
    $ make run-chi
 ```
-    Durante la ejecución se generan automáticamente los archivos de salida correspondientes a las queries:
+Durante la ejecución se generan automáticamente los archivos de salida correspondientes a las queries:
 
-        query1.csv
-        query2.csv
-        query3.csv
+    query1.csv
+    query2.csv
+    query3.csv
 
-    y sus respectivas versiones en formato HTML:
+y sus respectivas versiones en formato HTML:
 
-        query1.html
-        query2.html
-        query3.html
+    query1.html
+    query2.html
+    query3.html
 
 ### Notas
 
